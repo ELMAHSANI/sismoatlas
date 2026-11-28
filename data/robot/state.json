@@ -1,1 +1,9 @@
-{}
+{
+  "2026-11-28-russia-m6-7": {
+    "event": "usgs:us6000ue3p",
+    "scope": "world",
+    "stages": {
+      "preliminaire": "2026-11-28 21:02"
+    }
+  }
+}
