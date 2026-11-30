@@ -1,1 +1,9 @@
-{}
+{
+  "2026-11-30-mexico-m6-8": {
+    "event": "usgs:us6000uei4",
+    "scope": "world",
+    "stages": {
+      "preliminaire": "2026-11-30 22:57"
+    }
+  }
+}
