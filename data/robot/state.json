@@ -1,1 +1,16 @@
-{}
+{
+  "2026-11-30-alaska-m7-4": {
+    "event": "usgs:us6000uee5",
+    "scope": "world",
+    "stages": {
+      "preliminaire": "2026-11-30 09:45"
+    }
+  },
+  "2026-11-23-vanuatu-region-m6-5": {
+    "event": "usgs:us6000ucvm",
+    "scope": "world",
+    "stages": {
+      "bilan": "2026-11-30 09:45"
+    }
+  }
+}
