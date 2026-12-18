@@ -1,6 +1,6 @@
 ---
-title: "Séisme de magnitude 6,8 : dans la région décrite par l'USGS comme « 4 km ESE of Nueva Palestina, Mexico » (30 novembre 2026)"
-description: "Rapport préliminaire sur le séisme de magnitude 6,8 du 30 novembre 2026 : paramètres, impact estimé, répliques et sources."
+title: "Séisme de magnitude 6,8 : Chiapas, Mexique (30 novembre 2026)"
+description: "Rapport sur le séisme de magnitude 6,8 du 30 novembre 2026 : paramètres, impact estimé, répliques et sources."
 date: "2026-12-07"
 updated: "2026-12-07"
 author: "SismoAtlas (robot)"
@@ -13,6 +13,11 @@ draft: false
 references:
   - citation: "USGS, page de l'événement (us6000uei4)"
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4"
+  - citation: "USGS, résumé tectonique (us2000ahv0)"
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/us2000ahv0"
+  - citation: "Hayes, G. P. et al. (2018). Slab2, a comprehensive subduction zone geometry model. Science, 362(6410), 58–61."
+    doi: "10.1126/science.aat4723"
+    url: "https://doi.org/10.1126/science.aat4723"
 eventIds:
   - "usgs:us6000uei4"
 ---
@@ -27,7 +32,7 @@ import EventMap from '../../../components/quake/EventMap.astro';
 
 Un séisme de magnitude 6,8 (mww) s'est produit le 30 novembre 2026 à 13:36 UTC (13:36, heure du Maroc), dans la région décrite par l'USGS comme « 4 km ESE of Nueva Palestina, Mexico », à une profondeur d'environ 139 km (source : USGS).
 
-[À COMPLÉTER : relire et compléter le résumé (ressenti, premiers bilans officiels)]
+Le séisme s'est produit sous l'État du Chiapas, dans le sud du Mexique, à grande profondeur (environ 130 km). Il a été largement ressenti dans le sud du pays : le questionnaire « Did You Feel It? » de l'USGS a reçu 177 témoignages, avec une intensité ressentie maximale de V. Il a fait 7 blessés et des dégâts modérés au Chiapas, en Oaxaca et au Tabasco (voir « Impact »).
 
 ## Paramètres du séisme
 
@@ -37,26 +42,20 @@ Un séisme de magnitude 6,8 (mww) s'est produit le 30 novembre 2026 à 13:36 UTC
 
 ## Contexte tectonique
 
-[À COMPLÉTER : contexte tectonique de la région, failles possibles, séismes historiques proches]
+Au large de la côte pacifique du Mexique, la **plaque Cocos plonge sous la plaque nord-américaine** le long de la fosse d'Amérique centrale, à une vitesse d'environ 76 mm par an (USGS). Sous le Chiapas, cette plaque plongeante atteint plus de 100 km de profondeur (modèle Slab2, Hayes et al., 2018). Situé à environ 130 km de profondeur, le séisme s'est donc produit **à l'intérieur de la plaque Cocos plongée**, et non au contact entre les deux plaques. Les solutions de l'USGS indiquent une **faille normale**, signe d'une extension dans la plaque qui s'enfonce.
+
+Ce type de séisme « intraplaque » à profondeur intermédiaire est fréquent dans la région : le séisme de magnitude 8,2 du 8 septembre 2017 (UTC), au large du Chiapas, était lui aussi un séisme en faille normale à l'intérieur de la plaque Cocos (USGS). Comme ici, la grande profondeur répartit les secousses sur une vaste zone, mais en atténue l'intensité à l'épicentre.
 
 ## Impact
 
-Le système PAGER de l'USGS estime un impact faible (alerte verte). Il s'agit d'un séisme fort en mer : les centres d'alerte peuvent publier une information tsunami ; ce signal ne signifie pas qu'un tsunami s'est produit.
+Le système PAGER de l'USGS estime un impact faible (alerte verte). L'USGS a activé son indicateur « tsunami » pour ce séisme : c'est un signal automatique, attribué aux séismes forts des régions océaniques ou côtières, qui invite à consulter les centres d'alerte ; il ne signifie pas qu'un tsunami s'est produit.
 
-[À COMPLÉTER : bilan humain et matériel avec sources officielles]
+Selon le résumé d'impact de l'USGS : au Chiapas, **7 blessés**, 7 maisons et 36 bâtiments endommagés, un pont détruit et des glissements de terrain ; quelques maisons et bâtiments endommagés dans la région de Salina Cruz ; un bâtiment endommagé à Oaxaca ; au moins 100 maisons endommagées au Tabasco. Le niveau PAGER vert correspond à une estimation automatique des pertes, publiée dans l'heure qui suit le séisme.
 
 ### Rapports et actualités
 
-Liens trouvés automatiquement, à vérifier avant toute citation :
-- [À COMPLÉTER : ReliefWeb non consulté : identifiant d'application (appname) à configurer]
-- [المكسيك | زلزال بقوة 6 . 8 درجة يهز جنوب المكسيك ويتسبب بانهيار جزء من سقف كنيسة في تشياباس – قناة المنار](https://www.almanar.com.lb/article/1407262/) — almanar.com.lb
-- [Erdbeben der Stärke 6 , 8 in Mexiko – auch Touristenregion betroffen](https://www.otz.de/panorama/article413822987/erdbeben-der-staerke-68-in-mexiko-menschen-rennen-in-panik-aus-haeusern.html) — otz.de
-- [墨西哥南部規模6 . 8強震 教堂牆面龜裂 、 學校停課疏散 ｜ 公視新聞 PNN](https://news.pts.org.tw/article/838058) — news.pts.org.tw
-- [Belize says there is no tsunami danger from earthquake in Mexico](https://jamaica-gleaner.com/article/world-news/20261130/belize-says-there-no-tsunami-danger-earthquake-mexico) — jamaica-gleaner.com
-- [મેક્સિકોમાં 6 . 8ની તીવ્રતાનો ભૂકંપ : રાજધાનીમાં એલર્ટ વાગ્યું , દક્ષિણ વિસ્તારમાં જોરદાર આંચકા ; જાનમાલના નુકસાનના સમાચાર નથી - Mexico Earthquake : Tremors Felt in Mexico City & Chiapas](https://www.divyabhaskar.co.in/international/news/mexico-city-earthquake-tremors-claudia-sheinbaum-latest-update-139848780.html) — divyabhaskar.co.in
-- [Powerful earthquake hits southern Mexico , Pemex halts some refinery units](https://bdnews24.com/world/cz9n3wvgxp) — bdnews24.com
-- [Tres terremotos en tres días : ¿ Qué conecta a Alaska , Los Ángeles y México ? ](https://urgente24.com/Terremotos-en-tres-dias-investigacion) — urgente24.com
-- [Pemex detiene refinería Salina Cruz tras sismo de 6 . 8 en México](https://radiomundial.com.ve/pemex-realiza-paro-en-la-refineria-salina-cruz-tras-sismo-de-magnitud-6-8-en-mexico/) — radiomundial.com.ve
+- [USGS, résumé d'impact](https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4)
+- [USGS, séisme de Tehuantepec (Chiapas) du 8 septembre 2017](https://earthquake.usgs.gov/earthquakes/eventpage/us2000ahv0)
 
 ## Répliques
 
