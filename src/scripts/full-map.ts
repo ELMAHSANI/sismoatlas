@@ -79,7 +79,7 @@ export function initFullMap(): void {
     const num = (n: string, def: number) => (Number.isFinite(parseFloat(v(n).value)) ? parseFloat(v(n).value) : def);
     return {
       hist: v('hist').checked, ref: v('ref').checked, rec: v('rec').checked,
-      y0: num('y0', 1045), y1: num('y1', maxYear), mag: num('mag', 2.5), d0: num('d0', 0), d1: num('d1', 700),
+      y0: num('y0', Number((form.elements.namedItem('y0') as HTMLInputElement).min) || 1045), y1: num('y1', maxYear), mag: num('mag', 2.5), d0: num('d0', 0), d1: num('d1', 700),
       canaries: v('canaries').checked, faults: v('faults').checked, plates: v('plates').checked, limits: v('limits').checked,
       color: ((form.elements.namedItem('color') as RadioNodeList).value as 'mag' | 'depth') || 'mag',
     };
@@ -258,6 +258,8 @@ export function initFullMap(): void {
       const input = form.elements.namedItem(name) as HTMLInputElement;
       input.checked = false;
       input.disabled = true;
+      const label = input.closest('label');
+      if (label) label.hidden = true;
     }
     const note = root!.querySelector<HTMLElement>('[data-ref-pending]');
     if (note) note.hidden = false;

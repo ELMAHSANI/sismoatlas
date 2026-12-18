@@ -79,8 +79,8 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
         <h1 id="live-title">{t('home.live.title')}</h1>
         <p class="lead">{t('home.live.intro')}</p>
       </div>
-      <p class="live-status js-only" data-status="connecting" role="status">
-        <span class="live-dot" aria-hidden="true"></span><span data-status-text>{t('live.status.connecting')}</span>
+      <p class="live-status js-only" data-status="data" role="status">
+        <span class="live-dot" aria-hidden="true"></span><span data-status-text>{t('live.status.loading')}</span>
       </p>
     </header>
 
@@ -199,7 +199,9 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
     gap: var(--space-2);
     margin: 0;
     padding: var(--space-1) var(--space-3);
-    border-radius: 999px;
+    border-radius: 1rem; /* le texte peut passer sur deux lignes sur mobile */
+    max-width: 100%;
+    line-height: 1.35;
     border: 1px solid var(--color-border);
     background: var(--color-bg);
     font-size: var(--fs-sm);
@@ -217,6 +219,9 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
   .tab[data-tab='live'] .live-dot {
     background: var(--mag-4);
     animation: live-pulse 1.8s ease-in-out infinite;
+  }
+  .live-status[data-status='data'] .live-dot {
+    background: var(--mag-4);
   }
   .live-status[data-status='offline'] .live-dot {
     background: var(--mag-3);

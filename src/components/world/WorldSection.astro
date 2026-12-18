@@ -13,8 +13,7 @@ import ar from '../../i18n/ar.json';
 import en from '../../i18n/en.json';
 import { utcTime } from '../../lib/quake';
 import { fromWorldFeature, worldItemHtml, type WorldQuake } from '../../lib/world';
-import { entrySlug } from '../../lib/content';
-import { SITE } from '../../site.config';
+import { draftVisible, entrySlug } from '../../lib/content';
 
 interface Props {
   lang: Lang;
@@ -37,7 +36,7 @@ try {
 const reports: Record<string, string> = {};
 for (const [collection, route] of [['reports', 'reports'], ['earthquakes', 'majorEarthquakes']] as const) {
   for (const e of await getCollection(collection)) {
-    if (e.data.lang !== lang || (e.data.draft && !SITE.showDrafts)) continue;
+    if (e.data.lang !== lang || (e.data.draft && !draftVisible(collection))) continue;
     for (const id of e.data.eventIds) reports[id] ??= routePath(lang, route, entrySlug(e));
   }
 }

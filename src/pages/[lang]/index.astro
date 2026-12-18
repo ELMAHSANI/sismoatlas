@@ -23,6 +23,7 @@ const latest = (
   await Promise.all(latestFrom.map(async (c) => (await getByLang(c, lang)).map((entry) => ({ entry, collection: c }))))
 )
   .flat()
+  .filter(({ entry }) => !entry.data.draft) // la page d'accueil ne met jamais un brouillon en avant
   .sort((a, b) => b.entry.data.date.getTime() - a.entry.data.date.getTime())
   .slice(0, 6);
 ---

@@ -3,7 +3,8 @@
  * - charge public/data/live/30d.geojson (fichiers régénérés toutes les 15 min) ;
  * - onglets En direct / 24 h / 7 jours / 30 jours, filtre magnitude ≥ 2,5 / tout ;
  * - temps relatif mis à jour toutes les 30 s ;
- * - direct : WebSocket EMSC, reconnexion progressive, repli sur les fichiers GeoJSON toutes les 5 min ;
+ * - direct : WebSocket EMSC, reconnexion progressive ; fichiers GeoJSON relus toutes les 5 min dans tous les cas ;
+ * - bandeau d'état : heure de la dernière mise à jour, source, mode (temps réel / actualisation), retard éventuel ;
  * - carte MapLibre chargée après le chargement de la page, quand elle est visible à l'écran (ou au clic en mode économie de données).
  */
 import {
@@ -18,6 +19,10 @@ const WINDOW_MS: Record<Exclude<Tab, 'live'>, number> = { '24h': 86_400_000, '7d
 const BBOX = { minLat: 20, maxLat: 38, minLon: -18, maxLon: 1 };
 const WS_URL = 'wss://www.seismicportal.eu/standing_order/websocket';
 const POLL_MS = 5 * 60_000;
+/** Délai maximal d'ouverture du WebSocket EMSC avant de compter un échec (sinon « connexion » sans fin). */
+const WS_OPEN_TIMEOUT_MS = 10_000;
+/** Au-delà, les fichiers (régénérés toutes les 15 min, cache GitHub Pages 10 min) sont signalés comme en retard. */
+const LATE_MS = 45 * 60_000;
 
 export function initLive(): void {
   const found = document.querySelector<HTMLElement>('[data-live]');
@@ -108,6 +113,7 @@ export function initLive(): void {
     });
     const latest = [...state.quakes.values()].filter(keep).sort((a, b) => b.time.localeCompare(a.time))[0];
     if (latest) els.stat('last').textContent = relativeTime(latest.time, lang);
+    renderStatus();
   }
 
   function openItem(id: string, fly = true, scroll = true): void {
@@ -132,8 +138,10 @@ export function initLive(): void {
       // Retire les séismes sortis de la fenêtre de 30 jours
       const limit = Date.now() - WINDOW_MS['30d'];
       for (const [id, q] of state.quakes) if (new Date(q.time).getTime() < limit) state.quakes.delete(id);
-      if (fc.metadata?.generated && els.updated) {
-        els.updated.textContent = ` ${t('live.updated', { time: localTime(fc.metadata.generated, lang) })}.`;
+      failed = false;
+      if (fc.metadata?.generated) {
+        markUpdated(fc.metadata.generated);
+        if (els.updated) els.updated.textContent = ` ${t('live.updated', { time: localTime(fc.metadata.generated, lang) })}.`;
       }
       return true;
     } catch {
@@ -154,21 +162,46 @@ export function initLive(): void {
   let retries = 0;
   let pollTimer: number | undefined;
 
-  function setStatus(s: 'connecting' | 'live' | 'offline'): void {
-    els.status.dataset.status = s;
-    els.statusText.textContent = t(`live.status.${s}`);
+  /**
+   * Bandeau d'état : heure de la dernière mise à jour, source et mode (temps réel ou actualisation),
+   * plutôt qu'un « Connexion au direct… » qui resterait affiché alors que les séismes sont déjà chargés.
+   */
+  type Mode = 'connecting' | 'live' | 'offline';
+  let mode: Mode = 'connecting';
+  let lastUpdate: string | null = null; // ISO : fichier le plus récent ou dernier message du direct
+  let failed = false;
+
+  function markUpdated(iso: string): void {
+    if (!lastUpdate || iso > lastUpdate) lastUpdate = iso;
+  }
+
+  function renderStatus(): void {
+    const late = !!lastUpdate && Date.now() - new Date(lastUpdate).getTime() > LATE_MS;
+    els.status.dataset.status = late || failed ? 'offline' : mode === 'live' ? 'live' : 'data';
+    if (!lastUpdate) {
+      els.statusText.textContent = t(failed ? 'live.status.failed' : 'live.status.loading');
+      els.status.removeAttribute('title');
+      return;
+    }
+    const parts = [t('live.status.updated', { ago: relativeTime(lastUpdate, lang) }), t('live.status.sources')];
+    if (mode === 'live') parts.push(t('live.status.realtime'));
+    else if (mode === 'offline') parts.push(t('live.status.polling'));
+    if (late) parts.push(t('live.status.late'));
+    els.statusText.textContent = parts.join(' · ');
+    els.status.title = localTime(lastUpdate, lang);
+  }
+
+  function setStatus(s: Mode): void {
+    mode = s;
+    renderStatus();
   }
 
   function startPolling(): void {
     if (pollTimer) return;
     pollTimer = window.setInterval(async () => {
       if (await loadFile('24h')) render();
+      renderStatus();
     }, POLL_MS);
-  }
-
-  function stopPolling(): void {
-    window.clearInterval(pollTimer);
-    pollTimer = undefined;
   }
 
   async function onMessage(ev: MessageEvent): Promise<void> {
@@ -207,7 +240,9 @@ export function initLive(): void {
     };
     if (msg.action === 'create' && !state.quakes.has(id)) state.newIds.add(id);
     upsert(q);
+    markUpdated(new Date().toISOString());
     render();
+    renderStatus();
   }
 
   function connect(): void {
@@ -216,17 +251,22 @@ export function initLive(): void {
       startPolling();
       return;
     }
-    setStatus('connecting');
+    if (mode !== 'offline') setStatus('connecting'); // en repli, on garde « actualisation toutes les 5 min »
     try {
       ws = new WebSocket(WS_URL);
     } catch {
       scheduleReconnect();
       return;
     }
+    const socket = ws;
+    const openTimer = window.setTimeout(() => {
+      if (socket.readyState !== WebSocket.OPEN) socket.close(); // onclose → nouvelle tentative
+    }, WS_OPEN_TIMEOUT_MS);
     ws.onopen = () => {
+      window.clearTimeout(openTimer);
       retries = 0;
       setStatus('live');
-      stopPolling();
+      // L'actualisation des fichiers continue : elle garde juste l'heure affichée et corrige les séismes révisés.
     };
     ws.onmessage = onMessage;
     ws.onclose = () => scheduleReconnect();
@@ -235,6 +275,7 @@ export function initLive(): void {
 
   function scheduleReconnect(): void {
     ws = null;
+    if (mode === 'live') setStatus('connecting');
     retries += 1;
     if (retries >= 3) {
       setStatus('offline');
@@ -339,9 +380,12 @@ export function initLive(): void {
 
   // ------------------------------------------------------------ démarrage
   setupMapLoading();
+  renderStatus();
   loadFile('30d').then((ok) => {
     if (ok) render();
-    else setStatus('offline');
+    else failed = true;
+    renderStatus();
+    startPolling(); // fichiers toutes les 5 min, avec ou sans direct
     connect();
   });
   window.setInterval(tick, 30_000);

@@ -10,10 +10,15 @@ export function entrySlug(entry: { id: string }): string {
   return entry.id.split('/').slice(1).join('/') || entry.id;
 }
 
-/** Entrées publiables d'une collection (les brouillons selon SITE.showDrafts). */
+/** Un brouillon est-il visible ? (SITE.showDrafts pour tout montrer, SITE.draftsShownIn par collection) */
+export function draftVisible(collection: ArticleCollection | 'pages'): boolean {
+  return SITE.showDrafts || SITE.draftsShownIn.includes(collection);
+}
+
+/** Entrées publiables d'une collection (les brouillons selon SITE.showDrafts et SITE.draftsShownIn). */
 export async function getPublished<C extends ArticleCollection | 'pages'>(collection: C) {
   const all = await getCollection(collection);
-  return all.filter((e) => SITE.showDrafts || !e.data.draft);
+  return all.filter((e) => !e.data.draft || draftVisible(collection));
 }
 
 /** Entrées d'une langue, des plus récentes aux plus anciennes. */

@@ -4,11 +4,17 @@
 export const SITE = {
   name: 'SismoAtlas',
   /**
-   * Afficher les contenus marqués `draft: true` (avec un badge « Brouillon »).
-   * Laissé à `true` pendant la construction du site pour voir les pages provisoires.
-   * ⚠️ À passer à `false` avant la mise en ligne publique (vérification de la phase 10).
+   * Afficher TOUS les contenus marqués `draft: true` (avec un badge « Brouillon »).
+   * `false` en ligne : un brouillon inachevé (« [À COMPLÉTER] ») ne doit pas être montré au public.
+   * Mettre `true` seulement en local, pour relire les pages provisoires.
    */
-  showDrafts: true,
+  showDrafts: false,
+  /**
+   * Collections dont les brouillons restent affichés (badge « Brouillon », noindex, hors sitemap) :
+   * le guide de sécurité et les pages légales, presque terminés et indispensables au site.
+   * Les fiches, articles « Comprendre » et « Vrai ou faux » restent masqués tant qu'ils sont en brouillon.
+   */
+  draftsShownIn: ['guide', 'pages'] as readonly string[],
   /**
    * Jetons de validation des moteurs de recherche (publics par nature : ils figurent dans la page).
    * Une variable Cloudflare PUBLIC_GOOGLE_SITE_VERIFICATION / PUBLIC_BING_SITE_VERIFICATION les remplace si elle existe.

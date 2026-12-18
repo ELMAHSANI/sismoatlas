@@ -26,6 +26,8 @@ const dict = Object.fromEntries(
 const thisYear = new Date().getFullYear();
 // Catalogue de référence publié seulement s'il est présent (accord des auteurs requis, voir data/LICENCES.md)
 const hasReference = fs.existsSync(path.join(process.cwd(), 'public', 'data', 'catalogue', 'reference.json'));
+// Sans ce catalogue, la carte ne couvre que 2006 → aujourd'hui : les filtres historiques sont remplacés par une mention claire.
+const minYear = hasReference ? 1045 : 2006;
 ---
 
 <BaseLayout lang={lang} title={t('nav.map')} description={t('section.map.intro')}>
@@ -42,17 +44,34 @@ const hasReference = fs.existsSync(path.join(process.cwd(), 'public', 'data', 'c
           <form class="fm-form" data-filters onsubmit="return false">
             <fieldset>
               <legend>{t('map.catalogs')}</legend>
-              <label><input type="checkbox" name="hist" checked /> {t('map.cat.hist')}</label>
-              <label><input type="checkbox" name="ref" checked /> {t('map.cat.ref')}</label>
+              {hasReference ? (
+                <>
+                  <label><input type="checkbox" name="hist" checked /> {t('map.cat.hist')}</label>
+                  <label><input type="checkbox" name="ref" checked /> {t('map.cat.ref')}</label>
+                </>
+              ) : (
+                <>
+                  {/* Champs conservés (invisibles, décochés) : le script lit toujours « hist » et « ref ». */}
+                  <input type="checkbox" name="hist" hidden />
+                  <input type="checkbox" name="ref" hidden />
+                </>
+              )}
               <label><input type="checkbox" name="rec" checked /> {t('map.cat.rec')}</label>
-              <p class="muted fm-pending" data-ref-pending hidden>{t('map.refPending')}</p>
+              <div class="fm-soon" data-ref-pending hidden={hasReference}>
+                <p class="fm-soon-title"><span class="fm-badge">{t('map.notYet')}</span></p>
+                <ul>
+                  <li>{t('map.cat.hist')}</li>
+                  <li>{t('map.cat.ref')}</li>
+                </ul>
+                <p class="muted">{t('map.refPending')}</p>
+              </div>
             </fieldset>
 
             <fieldset>
               <legend>{t('map.period')}</legend>
               <div class="fm-row">
-                <label>{t('map.from')} <input type="number" name="y0" min="1045" max={thisYear} value="1045" inputmode="numeric" /></label>
-                <label>{t('map.to')} <input type="number" name="y1" min="1045" max={thisYear} value={thisYear} inputmode="numeric" /></label>
+                <label>{t('map.from')} <input type="number" name="y0" min={minYear} max={thisYear} value={minYear} inputmode="numeric" /></label>
+                <label>{t('map.to')} <input type="number" name="y1" min={minYear} max={thisYear} value={thisYear} inputmode="numeric" /></label>
               </div>
             </fieldset>
 
@@ -112,7 +131,7 @@ const hasReference = fs.existsSync(path.join(process.cwd(), 'public', 'data', 'c
         </ul>
       </figure>
       <div class="fm-notes">
-        <p>{t('map.note')}</p>
+        <p>{hasReference ? t('map.note') : t('map.coverage')}</p>
         <p><a href={routePath(lang, 'dataMethods')}>{t('map.dataLink')}</a></p>
         <p class="muted small">{hasReference && 'Peláez et al. (2007) · '}EMSC-CSEM · USGS · GEM GAF (CC BY-SA 4.0) · Bird (2003, ODC-By) · Natural Earth · GeoNames · © OpenStreetMap</p>
       </div>
@@ -202,9 +221,31 @@ const hasReference = fs.existsSync(path.join(process.cwd(), 'public', 'data', 'c
     width: 1.05rem;
     height: 1.05rem;
   }
-  .fm-pending {
-    margin: 0;
+  .fm-soon {
+    margin-block-start: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
     font-size: 0.8rem;
+  }
+  .fm-soon[hidden] {
+    display: none;
+  }
+  .fm-soon p,
+  .fm-soon ul {
+    margin: 0;
+  }
+  .fm-soon ul {
+    padding-inline-start: 1.1rem;
+    margin-block: var(--space-1);
+    color: var(--color-text-muted);
+  }
+  .fm-badge {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border-radius: 999px;
+    background: var(--color-surface-2);
+    font-weight: 600;
   }
   .fm-reset {
     justify-self: start;
