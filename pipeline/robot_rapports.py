@@ -62,8 +62,8 @@ MONTHS = {
 T = {
     "fr": {
         "title_local": "Séisme de magnitude {mag} {place} ({date})",
-        "title_world": "Séisme de magnitude {mag} : {place} ({date})",
-        "description": "Rapport préliminaire sur le séisme de magnitude {mag} du {date} : paramètres, impact estimé, répliques et sources.",
+        "title_world": "Séisme de magnitude {mag} : {area} ({date})",
+        "description": "Rapport sur le séisme de magnitude {mag} du {date} : paramètres, impact estimé, répliques et sources.",
         "notice": "Rapport préparé automatiquement à partir de données publiques, vérifié par l'équipe.",
         "h_summary": "Résumé", "h_params": "Paramètres du séisme", "h_tecto": "Contexte tectonique", "h_impact": "Impact",
         "h_links": "Rapports et actualités", "h_after": "Répliques", "h_map": "Carte", "h_felt": "L'avez-vous ressenti ?",
@@ -76,7 +76,7 @@ T = {
                   "orange": "Le système PAGER de l'USGS estime un impact important (alerte orange).",
                   "red": "Le système PAGER de l'USGS estime un impact très important (alerte rouge)."},
         "pager_none": "Aucun niveau d'impact PAGER n'est publié pour ce séisme à cette heure.",
-        "tsunami": "Il s'agit d'un séisme fort en mer : les centres d'alerte peuvent publier une information tsunami ; ce signal ne signifie pas qu'un tsunami s'est produit.",
+        "tsunami": "L'USGS a activé son indicateur « tsunami » pour ce séisme : c'est un signal automatique, attribué aux séismes forts des régions océaniques ou côtières, qui invite à consulter les centres d'alerte ; il ne signifie pas qu'un tsunami s'est produit.",
         "todo_summary": "relire et compléter le résumé (ressenti, premiers bilans officiels)",
         "todo_tecto": "contexte tectonique de la région, failles possibles, séismes historiques proches",
         "todo_impact": "bilan humain et matériel avec sources officielles",
@@ -91,8 +91,8 @@ T = {
     },
     "ar": {
         "title_local": "زلزال بقوة {mag} {place} ({date})",
-        "title_world": "زلزال بقوة {mag}: {place} ({date})",
-        "description": "تقرير أولي حول الزلزال بقوة {mag} بتاريخ {date}: المعطيات، والتأثير المقدَّر، والهزات الارتدادية، والمصادر.",
+        "title_world": "زلزال بقوة {mag}: {area} ({date})",
+        "description": "تقرير حول الزلزال بقوة {mag} بتاريخ {date}: المعطيات، والتأثير المقدَّر، والهزات الارتدادية، والمصادر.",
         "notice": "تقرير أُعِدّ آليًا انطلاقًا من بيانات عمومية، وراجعه الفريق.",
         "h_summary": "ملخص", "h_params": "معطيات الزلزال", "h_tecto": "السياق التكتوني", "h_impact": "التأثير",
         "h_links": "تقارير وأخبار", "h_after": "الهزات الارتدادية", "h_map": "الخريطة", "h_felt": "هل شعرت به؟",
@@ -105,7 +105,7 @@ T = {
                   "orange": "يقدّر نظام PAGER التابع لهيئة المسح الجيولوجي الأمريكية تأثيرًا كبيرًا (إنذار برتقالي).",
                   "red": "يقدّر نظام PAGER التابع لهيئة المسح الجيولوجي الأمريكية تأثيرًا كبيرًا جدًا (إنذار أحمر)."},
         "pager_none": "لم يُنشر أي مستوى تأثير PAGER لهذا الزلزال حتى الآن.",
-        "tsunami": "يتعلق الأمر بزلزال قوي في البحر: قد تنشر مراكز الإنذار معلومة حول التسونامي، وهذه الإشارة لا تعني أن تسونامي قد وقع.",
+        "tsunami": "فعّلت هيئة المسح الجيولوجي الأمريكية مؤشر «تسونامي» لهذا الزلزال: إنها إشارة آلية تُمنح للزلازل القوية في المناطق المحيطية أو الساحلية، وتدعو إلى متابعة مراكز الإنذار، ولا تعني أن تسونامي قد وقع.",
         "todo_summary": "مراجعة الملخص واستكماله (الإحساس بالهزة، الحصيلة الرسمية الأولى)",
         "todo_tecto": "السياق التكتوني للمنطقة، الفوالق المحتملة، الزلازل التاريخية القريبة",
         "todo_impact": "الحصيلة البشرية والمادية مع المصادر الرسمية",
@@ -120,8 +120,8 @@ T = {
     },
     "en": {
         "title_local": "Magnitude {mag} earthquake {place} ({date})",
-        "title_world": "Magnitude {mag} earthquake: {place} ({date})",
-        "description": "Preliminary report on the magnitude {mag} earthquake of {date}: parameters, estimated impact, aftershocks and sources.",
+        "title_world": "Magnitude {mag} earthquake: {area} ({date})",
+        "description": "Report on the magnitude {mag} earthquake of {date}: parameters, estimated impact, aftershocks and sources.",
         "notice": "Report prepared automatically from public data, checked by the team.",
         "h_summary": "Summary", "h_params": "Earthquake parameters", "h_tecto": "Tectonic setting", "h_impact": "Impact",
         "h_links": "Reports and news", "h_after": "Aftershocks", "h_map": "Map", "h_felt": "Did you feel it?",
@@ -134,7 +134,7 @@ T = {
                   "orange": "The USGS PAGER system estimates a significant impact (orange alert).",
                   "red": "The USGS PAGER system estimates a very significant impact (red alert)."},
         "pager_none": "No PAGER impact level has been published for this earthquake so far.",
-        "tsunami": "This is a strong offshore earthquake: warning centres may issue tsunami information; this flag does not mean a tsunami occurred.",
+        "tsunami": "The USGS set its “tsunami” flag for this earthquake: an automatic signal given to strong earthquakes in oceanic or coastal regions, inviting people to check warning centres; it does not mean a tsunami occurred.",
         "todo_summary": "review and complete the summary (felt reports, first official figures)",
         "todo_tecto": "tectonic setting of the area, possible faults, nearby historical earthquakes",
         "todo_impact": "human and material toll with official sources",
@@ -290,13 +290,19 @@ def updates_block(lang: str, history: dict[str, str]) -> str:
     return f"{UPD_START}\n## {t['h_updates']}\n\n" + "\n".join(lines) + f"\n{UPD_END}"
 
 
+def world_area(raw: str) -> str:
+    """« 4 km ESE of Nueva Palestina, Mexico » → « Nueva Palestina, Mexico » (titre : sans distance ni direction en anglais)."""
+    return re.sub(r"^\s*\d+(?:\.\d+)?\s*km\s+[NSEW]{1,3}\s+of\s+", "", raw).strip() or raw
+
+
 def report_mdx(lang: str, slug: str, event: dict, data: dict, place: str, links: dict, history: dict, now: datetime) -> str:
     t = T[lang]
     main = data["shocks"][0]["usgs"]
     t0 = datetime.fromisoformat(main["time"].replace("Z", "+00:00"))
     mag = fmt_num(main["mag"], lang)
     date = long_date(t0, lang)
-    title = (t["title_local"] if event["scope"] == "local" else t["title_world"]).format(mag=mag, place=place, date=date)
+    title = (t["title_local"] if event["scope"] == "local" else t["title_world"]).format(
+        mag=mag, place=place, area=world_area(event.get("region") or ""), date=date)
     summary = t["summary"].format(
         mag=mag, magType=main.get("magType") or "?", date=date, timeUtc=t0.strftime("%H:%M"),
         timeLocal=t0.astimezone(TZ).strftime("%H:%M"), place=place, depth=fmt_num(main.get("depth"), lang, 0),
