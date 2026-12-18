@@ -1,6 +1,6 @@
 ---
-title: "Magnitude 6.7 earthquake: in the area described by the USGS as “62 km NNW of Yelizovo, Russia” (28 November 2026)"
-description: "Preliminary report on the magnitude 6.7 earthquake of 28 November 2026: parameters, estimated impact, aftershocks and sources."
+title: "Magnitude 6.7 earthquake: Kamchatka, Russia (28 November 2026)"
+description: "Report on the magnitude 6.7 earthquake of 28 November 2026: parameters, estimated impact, aftershocks and sources."
 date: "2026-12-05"
 updated: "2026-12-05"
 author: "SismoAtlas (robot)"
@@ -13,6 +13,14 @@ draft: false
 references:
   - citation: "USGS, event page (us6000ue3p)"
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p"
+  - citation: "USGS, event page (us6000qw60)"
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/us6000qw60"
+  - citation: "Hayes, G. P. et al. (2018). Slab2, a comprehensive subduction zone geometry model. Science, 362(6410), 58–61."
+    doi: "10.1126/science.aat4723"
+    url: "https://doi.org/10.1126/science.aat4723"
+  - citation: "Bird, P. (2003). An updated digital model of plate boundaries. Geochemistry, Geophysics, Geosystems, 4(3), 1027."
+    doi: "10.1029/2001GC000252"
+    url: "https://doi.org/10.1029/2001GC000252"
 eventIds:
   - "usgs:us6000ue3p"
 ---
@@ -27,7 +35,7 @@ import EventMap from '../../../components/quake/EventMap.astro';
 
 A magnitude 6.7 (mww) earthquake occurred on 28 November 2026 at 13:15 UTC (13:15 Morocco time), in the area described by the USGS as “62 km NNW of Yelizovo, Russia”, at a depth of about 191 km (source: USGS).
 
-[À COMPLÉTER : review and complete the summary (felt reports, first official figures)]
+The earthquake occurred beneath the Kamchatka Peninsula (Russia), about 60 km north-northwest of the Petropavlovsk-Kamchatsky area, at a depth of about 190 km. At this depth, surface shaking remains moderate: the USGS reports no damage.
 
 ## Earthquake parameters
 
@@ -37,17 +45,20 @@ A magnitude 6.7 (mww) earthquake occurred on 28 November 2026 at 13:15 UTC (13:1
 
 ## Tectonic setting
 
-[À COMPLÉTER : tectonic setting of the area, possible faults, nearby historical earthquakes]
+Along the east coast of Kamchatka, the **Pacific plate subducts north-westward** beneath the peninsula at the Kuril-Kamchatka Trench (Bird, 2003); it reaches several hundred kilometres depth beneath the peninsula (Slab2 model, Hayes et al., 2018). At about 190 km depth, this earthquake occurred **within the subducted Pacific plate**. USGS solutions, which differ between methods, indicate a steeply dipping fault.
+
+This subduction zone is one of the most active in the world: it produced the magnitude 8.8 earthquake of 29 July 2025 off Kamchatka (USGS).
 
 ## Impact
 
-The USGS PAGER system estimates a low impact (green alert). This is a strong offshore earthquake: warning centres may issue tsunami information; this flag does not mean a tsunami occurred.
+The USGS PAGER system estimates a low impact (green alert). The USGS set its “tsunami” flag for this earthquake: an automatic signal given to strong earthquakes in oceanic or coastal regions, inviting people to check warning centres; it does not mean a tsunami occurred.
 
-[À COMPLÉTER : human and material toll with official sources]
+No casualties or damage are reported in the USGS products consulted on 18 December 2026; no responses were collected by the “Did You Feel It?” survey.
 
 ### Reports and news
 
-- [À COMPLÉTER : ReliefWeb not queried: application name (appname) to be configured]
+- [USGS, event page](https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p)
+- [USGS, 2025 Kamchatka earthquake (M 8.8)](https://earthquake.usgs.gov/earthquakes/eventpage/us6000qw60)
 
 ## Aftershocks
 
