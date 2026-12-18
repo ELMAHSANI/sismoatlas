@@ -1,0 +1,38 @@
+# IndexNow : annonce les pages du site à Bing, Yandex, Seznam, Naver… après chaque changement de contenu.
+# Attend la fin du déploiement Cloudflare Pages (quelques minutes), puis envoie le plan du site en ligne.
+# Aucun secret nécessaire : la clé est publique (src/site.config.ts + public/<clé>.txt).
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/**"
+      - "src/pages/**"
+      - "src/i18n/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Attendre le déploiement Cloudflare Pages
+        if: github.event_name == 'push'
+        run: sleep 360
+
+      - name: Annoncer les pages
+        run: node scripts/indexnow.mjs

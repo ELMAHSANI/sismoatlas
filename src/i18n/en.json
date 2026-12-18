@@ -266,5 +266,11 @@
   "notFound.back": "Back to home",
 
   "langPicker.title": "Choose your language",
-  "langPicker.redirecting": "Redirecting…"
+  "langPicker.redirecting": "Redirecting…",
+
+  "telegram.title": "Magnitude {mag} earthquake",
+  "telegram.timeMorocco": "{time}, Morocco time",
+  "telegram.timeUtc": "{time} UTC",
+  "telegram.depth": "Depth: {km} km",
+  "telegram.link": "Map and details on SismoAtlas"
 }

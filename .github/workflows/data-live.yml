@@ -38,16 +38,26 @@ jobs:
 
       - name: Installer les dépendances du téléchargement
         # fetch_live.py n'a besoin que de « requests » (pas de géotraitement)
-        run: pip install "requests>=2.31"
+        run: pip install "requests>=2.31" "tzdata>=2026.6"
 
       - name: Télécharger les séismes récents
         # Source indisponible : la copie précédente (dans le dépôt) est conservée — avertissement, pas d'échec
         run: python pipeline/fetch_live.py || echo "::warning::Une source de données était indisponible ; copie précédente conservée."
 
+      - name: Annoncer les nouveaux séismes sur Telegram
+        # Sans les secrets TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID : ne fait rien. Une panne n'empêche pas la publication.
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          export TELEGRAM_STATE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/telegram/posted.json"
+          python pipeline/notify_telegram.py || echo "::warning::Canal Telegram : échec de l'envoi."
+
       - name: Préparer le dossier publié
         run: |
           mkdir -p _site
           cp -r public/data/live public/data/world _site/
+          if [ -d _telegram ]; then mkdir -p _site/telegram && cp _telegram/posted.json _site/telegram/; fi
           touch _site/.nojekyll
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>SismoAtlas — données</title>' \
             '<p>Données en direct de SismoAtlas (EMSC-CSEM, USGS ; villes GeoNames CC BY 4.0). Données préliminaires, révisables.</p>' \

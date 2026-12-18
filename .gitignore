@@ -47,3 +47,6 @@ public/data/catalogue/reference.json
 
 # Prototypes à valider (non publiés)
 prototypes/
+
+# Mémoire du canal Telegram (publiée sur GitHub Pages, jamais versionnée)
+_telegram/

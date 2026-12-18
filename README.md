@@ -25,7 +25,7 @@ npm run check:content  # contenus publiés sans « [À COMPLÉTER] »
 ```
 
 Pipeline de données : voir [`pipeline/README.md`](pipeline/README.md). Hébergement : [`docs/HEBERGEMENT.md`](docs/HEBERGEMENT.md).
-Robot de rapports : [`docs/ROBOT.md`](docs/ROBOT.md). Modèle de fiche : [`docs/MODELE_FICHE.md`](docs/MODELE_FICHE.md).
+Robot de rapports : [`docs/ROBOT.md`](docs/ROBOT.md). Canal Telegram : [`docs/TELEGRAM.md`](docs/TELEGRAM.md). Modèle de fiche : [`docs/MODELE_FICHE.md`](docs/MODELE_FICHE.md).
 Cahier des charges : [`CLAUDE.md`](CLAUDE.md).
 
 ## Licences

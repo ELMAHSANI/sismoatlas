@@ -35,6 +35,15 @@ Délai habituel : quelques jours à quelques semaines avant les premières appar
 2. Choisir **Importer depuis Google Search Console** (le plus simple : site et plan du site repris).
    Sinon : balise meta → variable `PUBLIC_BING_SITE_VERIFICATION` dans Cloudflare, comme pour Google.
 
+### 3. IndexNow (automatique)
+
+À chaque changement de contenu poussé sur `main`, le workflow `.github/workflows/indexnow.yml` attend la fin
+du déploiement puis annonce toutes les pages du plan du site à **Bing, Yandex, Seznam, Naver…** (protocole
+IndexNow) : indexation en quelques heures. Clé publique : `indexNowKey` dans `src/site.config.ts`, et le
+fichier `public/<clé>.txt` qui contient exactement la même valeur (les deux doivent rester identiques).
+Lancement à la main : *Actions › IndexNow › Run workflow*, ou `node scripts/indexnow.mjs`.
+**Google n'utilise pas IndexNow** : pour Google, plan du site et Search Console restent la voie normale.
+
 ## Ce qui fait vraiment monter le site
 
 1. **Du contenu publié** (sans `[À COMPLÉTER]`, `draft: false`) : la fiche Al Hoceima, le guide, les articles.

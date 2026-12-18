@@ -16,6 +16,12 @@ export const SITE = {
    */
   googleSiteVerification: 'LB6Y5hWuNaAEvaVx3kjIYxrPxf_V6hIUMVtC-z9iEoE',
   bingSiteVerification: '800A7E984458552BEE0815A1F86B7E6A',
+  /**
+   * Clé IndexNow (publique par nature) : prouve aux moteurs (Bing, Yandex, Seznam, Naver…) que les annonces
+   * de pages viennent bien du site. Le fichier public/<clé>.txt doit contenir exactement cette valeur.
+   * Utilisée par scripts/indexnow.mjs (workflow .github/workflows/indexnow.yml).
+   */
+  indexNowKey: '72ff3ba9dbf9d6135db43bafb99154b2',
   /** Adresse de contact publique du site. */
   contactEmail: 'sismoatlas@gmail.com',
   /** Licence des contenus éditoriaux. */

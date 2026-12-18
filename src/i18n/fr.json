@@ -266,5 +266,11 @@
   "notFound.back": "Retour à l'accueil",
 
   "langPicker.title": "Choisissez votre langue",
-  "langPicker.redirecting": "Redirection en cours…"
+  "langPicker.redirecting": "Redirection en cours…",
+
+  "telegram.title": "Séisme de magnitude {mag}",
+  "telegram.timeMorocco": "{time}, heure du Maroc",
+  "telegram.timeUtc": "{time} UTC",
+  "telegram.depth": "Profondeur : {km} km",
+  "telegram.link": "Carte et détails sur SismoAtlas"
 }

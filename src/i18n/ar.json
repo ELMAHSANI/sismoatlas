@@ -266,5 +266,11 @@
   "notFound.back": "العودة إلى الصفحة الرئيسية",
 
   "langPicker.title": "اختر لغتك",
-  "langPicker.redirecting": "جارٍ التحويل…"
+  "langPicker.redirecting": "جارٍ التحويل…",
+
+  "telegram.title": "زلزال بقوة {mag}",
+  "telegram.timeMorocco": "{time} بتوقيت المغرب",
+  "telegram.timeUtc": "{time} بالتوقيت العالمي",
+  "telegram.depth": "العمق: {km} كلم",
+  "telegram.link": "الخريطة والتفاصيل على SismoAtlas"
 }
