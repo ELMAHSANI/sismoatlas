@@ -3,14 +3,34 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
 import { draftPaths } from './scripts/draft-paths.mjs';
+import { sitemapLastmod } from './scripts/sitemap-lastmod.mjs';
+import { SITE } from './src/site.config.ts';
 
 // Adresse publique du site : variable SITE_URL (Cloudflare Pages), sinon l'adresse provisoire.
 // À remplacer par le domaine définitif (ex. https://sismoatlas.com) quand il sera acheté.
 const SITE_URL = process.env.SITE_URL || 'https://sismoatlas.pages.dev';
 
-// Brouillons : jamais dans le sitemap (ils portent aussi « noindex » tant qu'ils sont affichés).
-const DRAFTS = draftPaths(fileURLToPath(new URL('./src/content/', import.meta.url)));
+// Brouillons masqués : jamais dans le sitemap. Ceux des rubriques affichées malgré tout (guide, pages légales)
+// sont publics et indexables, donc présents.
+const DRAFTS = draftPaths(fileURLToPath(new URL('./src/content/', import.meta.url)), [...SITE.draftsShownIn]);
+// <lastmod> : date réelle de dernière modification de chaque page (frontmatter, sinon git)
+const lastmodOf = sitemapLastmod(fileURLToPath(new URL('.', import.meta.url)), { hiddenDrafts: DRAFTS });
+
+/** Copie le plan du site sous l'adresse classique /sitemap.xml (celle donnée à Search Console et robots.txt). */
+const sitemapXml = {
+  name: 'sitemap-xml',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const out = fileURLToPath(dir);
+      const chunks = fs.readdirSync(out).filter((f) => /^sitemap-\d+\.xml$/.test(f));
+      // Un seul fichier : la liste des URL elle-même ; sinon l'index (Google accepte les deux)
+      const src = chunks.length === 1 ? chunks[0] : 'sitemap-index.xml';
+      fs.copyFileSync(`${out}/${src}`, `${out}/sitemap.xml`);
+    },
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -25,11 +45,21 @@ export default defineConfig({
         const p = new URL(page).pathname;
         return p !== '/' && !p.includes('/404') && !DRAFTS.has(p);
       },
+      // Mêmes codes hreflang que dans les pages (fr / ar / en)
       i18n: {
         defaultLocale: 'fr',
-        locales: { fr: 'fr-MA', ar: 'ar-MA', en: 'en' },
+        locales: { fr: 'fr', ar: 'ar', en: 'en' },
+      },
+      serialize: (item) => {
+        const lastmod = lastmodOf(new URL(item.url).pathname);
+        if (lastmod) item.lastmod = lastmod.toISOString();
+        // x-default : la version française (le tableau links est partagé entre les traductions : une seule fois)
+        const fr = item.links?.find((l) => l.lang === 'fr');
+        if (fr && !item.links.some((l) => l.lang === 'x-default')) item.links.push({ lang: 'x-default', url: fr.url });
+        return item;
       },
     }),
+    sitemapXml,
   ],
   i18n: {
     locales: ['fr', 'ar', 'en'],

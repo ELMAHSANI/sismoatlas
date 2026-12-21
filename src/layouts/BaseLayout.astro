@@ -17,6 +17,8 @@ interface Props {
   description?: string;
   /** Chemin de la page dans chaque langue (sinon : même chemin, langue remplacée). */
   alternates?: Partial<Record<Lang, string>>;
+  /** Traductions réelles de la page (liens hreflang) ; par défaut : `alternates`. */
+  translations?: Partial<Record<Lang, string>>;
   noindex?: boolean;
   /** Partage sur les réseaux : « website » (défaut) ou « article » (avec dates). */
   ogType?: 'website' | 'article';
@@ -32,7 +34,7 @@ interface Props {
   keywords?: string[];
 }
 
-const { lang, title, description, alternates, noindex = false, ogType = 'website', publishedTime, modifiedTime, image, liveData = false, author, keywords } = Astro.props;
+const { lang, title, description, alternates, translations, noindex = false, ogType = 'website', publishedTime, modifiedTime, image, liveData = false, author, keywords } = Astro.props;
 // Origine des données en direct (GitHub Pages) : préconnexion pour gagner ~0,3 s sur mobile
 const liveDataOrigin = (() => {
   try {
@@ -51,8 +53,10 @@ const pathname = Astro.url.pathname;
 const altPaths = Object.fromEntries(
   LANGS.map((l) => [l, alternates?.[l] ?? switchLangPath(pathname, l)]),
 ) as Record<Lang, string>;
-// Les liens hreflang ne pointent que vers des traductions réellement disponibles.
-const hreflangLangs = alternates ? LANGS.filter((l) => alternates[l]) : LANGS;
+// Les liens hreflang ne pointent que vers des traductions réellement disponibles (+ x-default : le français).
+const hreflangPaths: Partial<Record<Lang, string>> = translations ?? alternates ?? altPaths;
+const hreflangLangs = LANGS.filter((l) => hreflangPaths[l]);
+const xDefaultPath = hreflangPaths[DEFAULT_LANG] ?? hreflangPaths[hreflangLangs[0]];
 const canonical = new URL(pathname, Astro.site);
 const ogImage = new URL(image ?? `/og/sismoatlas-${lang}.png`, Astro.site);
 // Statistiques sans cookies (Cloudflare Web Analytics) : jeton fourni par Cloudflare, en production seulement
@@ -115,8 +119,8 @@ const jsonLd = noindex
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
-    {hreflangLangs.map((l) => <link rel="alternate" hreflang={l} href={new URL(altPaths[l], Astro.site)} />)}
-    {!alternates && <link rel="alternate" hreflang="x-default" href={new URL(altPaths[DEFAULT_LANG], Astro.site)} />}
+    {!noindex && hreflangLangs.map((l) => <link rel="alternate" hreflang={l} href={new URL(hreflangPaths[l]!, Astro.site)} />)}
+    {!noindex && xDefaultPath && <link rel="alternate" hreflang="x-default" href={new URL(xDefaultPath, Astro.site)} />}
     {noindex && <meta name="robots" content="noindex" />}
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}

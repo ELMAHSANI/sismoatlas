@@ -2,6 +2,8 @@
 /**
  * Racine « / » : envoie vers la langue du navigateur (arabe, anglais), sinon le français.
  * Sans JavaScript : redirection vers /fr/ et liens vers les trois langues.
+ * Indexable (pas de noindex) avec canonical vers /fr/ : pas de redirection 301 ici, car Google Search
+ * Console et Bing valident la propriété grâce aux balises de cette page, et le choix de langue se fait au navigateur.
  */
 import '../styles/global.css';
 import { LANGS, LANG_META, DEFAULT_LANG } from '../i18n/config';
@@ -18,11 +20,13 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION as strin
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SismoAtlas</title>
-    <meta name="robots" content="noindex" />
+    <meta name="description" content={useTranslations(DEFAULT_LANG)('site.description')} />
+    <link rel="canonical" href={new URL(localizePath(DEFAULT_LANG), Astro.site)} />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(localizePath(l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(DEFAULT_LANG), Astro.site)} />
     <script is:inline>
       (function () {
         var langs = (navigator.languages || [navigator.language || '']).map(function (l) {

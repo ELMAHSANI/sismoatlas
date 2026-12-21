@@ -15,9 +15,11 @@ const ROUTE = {
   pages: (slug) => slug,
 };
 
-export function draftPaths(contentDir) {
+/** @param {string[]} [shownIn] collections dont les brouillons sont publiés malgré tout (site.config.ts : draftsShownIn) */
+export function draftPaths(contentDir, shownIn = []) {
   const out = new Set();
   for (const [collection, route] of Object.entries(ROUTE)) {
+    if (shownIn.includes(collection)) continue;
     const base = path.join(contentDir, collection);
     if (!fs.existsSync(base)) continue;
     for (const lang of fs.readdirSync(base)) {

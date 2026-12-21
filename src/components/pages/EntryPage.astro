@@ -31,6 +31,12 @@ const alternates = Object.fromEntries(
     singleton ? routePath(l, section.route) : slugs[l] ? routePath(l, section.route, slugs[l]) : routePath(l, section.route),
   ]),
 ) as Record<Lang, string>;
+// hreflang : seulement les traductions qui existent vraiment (pas de repli vers la rubrique).
+const translations = Object.fromEntries(
+  LANGS.filter((l) => singleton || slugs[l]).map((l) => [l, singleton ? routePath(l, section.route) : routePath(l, section.route, slugs[l]!)]),
+) as Partial<Record<Lang, string>>;
+// Brouillons des rubriques affichées malgré tout (guide…) : indexables, comme les autres pages publiques.
+const noindex = data.draft && !SITE.draftsShownIn.includes(collection);
 ---
 
 <BaseLayout
@@ -38,8 +44,9 @@ const alternates = Object.fromEntries(
   title={data.title}
   description={data.description}
   alternates={alternates}
+  translations={translations}
   ogType="article"
-  noindex={data.draft}
+  noindex={noindex}
   publishedTime={data.date}
   modifiedTime={data.updated}
   author={data.author}

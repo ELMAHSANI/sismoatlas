@@ -10,7 +10,7 @@ export const SITE = {
    */
   showDrafts: false,
   /**
-   * Collections dont les brouillons restent affichés (badge « Brouillon », noindex, hors sitemap) :
+   * Collections dont les brouillons restent affichés (badge « Brouillon », indexables et dans le sitemap) :
    * le guide de sécurité et les pages légales, presque terminés et indispensables au site.
    * Les fiches, articles « Comprendre » et « Vrai ou faux » restent masqués tant qu'ils sont en brouillon.
    */
