@@ -57,12 +57,18 @@ MONTHS = {
     "ar": ["يناير", "فبراير", "مارس", "أبريل", "ماي", "يونيو", "يوليوز", "غشت", "شتنبر", "أكتوبر", "نونبر", "دجنبر"],
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 }
+# Mois abrégés pour les titres (titres courts dans Google ; l'arabe garde le mois entier)
+MONTHS_SHORT = {
+    "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    "ar": MONTHS["ar"],
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+}
 
 # ------------------------------------------------------------------ modèles de texte (seuls les {…} changent)
 T = {
     "fr": {
-        "title_local": "Séisme de magnitude {mag} {place} ({date})",
-        "title_world": "Séisme de magnitude {mag} : {area} ({date})",
+        "title_local": "Séisme M {mag} {place} ({date})",
+        "title_world": "Séisme M {mag} : {area} ({date})",
         "description": "Rapport sur le séisme de magnitude {mag} du {date} : paramètres, impact estimé, répliques et sources.",
         "notice": "Rapport préparé automatiquement à partir de données publiques, vérifié par l'équipe.",
         "h_summary": "Résumé", "h_params": "Paramètres du séisme", "h_tecto": "Contexte tectonique", "h_impact": "Impact",
@@ -119,8 +125,8 @@ T = {
         "src_usgs": "هيئة المسح الجيولوجي الأمريكية، صفحة الحدث", "src_emsc": "EMSC-CSEM، صفحة الحدث",
     },
     "en": {
-        "title_local": "Magnitude {mag} earthquake {place} ({date})",
-        "title_world": "Magnitude {mag} earthquake: {area} ({date})",
+        "title_local": "M {mag} earthquake {place} ({date})",
+        "title_world": "M {mag} earthquake: {area} ({date})",
         "description": "Report on the magnitude {mag} earthquake of {date}: parameters, estimated impact, aftershocks and sources.",
         "notice": "Report prepared automatically from public data, checked by the team.",
         "h_summary": "Summary", "h_params": "Earthquake parameters", "h_tecto": "Tectonic setting", "h_impact": "Impact",
@@ -161,6 +167,10 @@ def fmt_num(v: float | None, lang: str, nd: int = 1) -> str:
 def long_date(dt: datetime, lang: str) -> str:
     m = MONTHS[lang][dt.month - 1]
     return f"{dt.day} {m} {dt.year}"
+
+
+def short_date(dt: datetime, lang: str) -> str:
+    return f"{dt.day} {MONTHS_SHORT[lang][dt.month - 1]} {dt.year}"
 
 
 def slugify(s: str) -> str:
@@ -302,7 +312,7 @@ def report_mdx(lang: str, slug: str, event: dict, data: dict, place: str, links:
     mag = fmt_num(main["mag"], lang)
     date = long_date(t0, lang)
     title = (t["title_local"] if event["scope"] == "local" else t["title_world"]).format(
-        mag=mag, place=place, area=world_area(event.get("region") or ""), date=date)
+        mag=mag, place=place, area=world_area(event.get("region") or ""), date=short_date(t0, lang))
     summary = t["summary"].format(
         mag=mag, magType=main.get("magType") or "?", date=date, timeUtc=t0.strftime("%H:%M"),
         timeLocal=t0.astimezone(TZ).strftime("%H:%M"), place=place, depth=fmt_num(main.get("depth"), lang, 0),
