@@ -1,0 +1,81 @@
+---
+title: "Séisme de magnitude 7,1 : est de Hokkaido, Japon (18 décembre 2026)"
+description: "Rapport sur le séisme de magnitude 7,1 du 18 décembre 2026 : paramètres, impact estimé, répliques et sources."
+date: "2026-12-19"
+updated: "2026-12-21"
+author: "SismoAtlas (robot)"
+lang: "fr"
+translationKey: "2026-12-18-japan-m7-1"
+category: "report"
+tags: ["rapport automatique"]
+license: "CC BY 4.0"
+draft: false
+references:
+  - citation: "USGS, page de l'événement (us7000u727)"
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
+  - citation: "Hayes, G. P. et al. (2018). Slab2, a comprehensive subduction zone geometry model. Science, 362(6410), 58–61."
+    doi: "10.1126/science.aat4723"
+    url: "https://doi.org/10.1126/science.aat4723"
+  - citation: "Bird, P. (2003). An updated digital model of plate boundaries. Geochemistry, Geophysics, Geosystems, 4(3), 1027."
+    doi: "10.1029/2001GC000252"
+    url: "https://doi.org/10.1029/2001GC000252"
+eventIds:
+  - "usgs:us7000u727"
+---
+import EventParams from '../../../components/quake/EventParams.astro';
+import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
+import AftershockChart from '../../../components/quake/AftershockChart.astro';
+import EventMap from '../../../components/quake/EventMap.astro';
+
+> Rapport préparé automatiquement à partir de données publiques, vérifié par l'équipe.
+
+## Résumé
+
+Un séisme de magnitude 7,1 (mww) s'est produit le 18 décembre 2026 à 12:54 UTC (12:54, heure du Maroc), dans la région décrite par l'USGS comme « East of Hokkaido, Japan », à une profondeur d'environ 80 km (source : USGS).
+
+Le séisme s'est produit à l'est de Hokkaido (Japon), dans la région des îles Kouriles, à environ 80 km de profondeur. Il a été ressenti (44 témoignages au questionnaire « Did You Feel It? » de l'USGS, intensité ressentie maximale proche de VII). Selon l'USGS, des dégâts sont possibles mais devraient rester localisés, et des victimes sont peu probables.
+
+## Paramètres du séisme
+
+<EventParams event="2026-12-18-japan-m7-1" />
+
+<FocalMechanisms event="2026-12-18-japan-m7-1" />
+
+## Contexte tectonique
+
+À l'est de Hokkaido, la **plaque Pacifique plonge sous la plaque nord-américaine** (microplaque d'Okhotsk) au niveau de la fosse des Kouriles-Kamtchatka, à environ 110 km au sud-est de l'épicentre (Bird, 2003). Elle s'y déplace vers l'ouest-nord-ouest à environ 9 cm par an par rapport à la plaque nord-américaine (USGS). À environ 80 km de profondeur, ce séisme s'est produit **à l'intérieur de la plaque Pacifique plongée** (modèle Slab2, Hayes et al., 2018) : c'est un séisme de profondeur intermédiaire. Les solutions de l'USGS indiquent un **mécanisme oblique**, combinant faille normale et coulissage horizontal.
+
+Cette région est très active : depuis 1900, l'USGS recense 35 séismes de magnitude 7 ou plus à moins de 250 km de celui-ci, dont un séisme de magnitude 8,3 le 4 octobre 1994, à environ 35 km au sud-ouest, qui avait fait au moins 10 morts.
+
+## Impact
+
+Le système PAGER de l'USGS estime un impact modéré (alerte jaune). L'USGS a activé son indicateur « tsunami » pour ce séisme : c'est un signal automatique, attribué aux séismes forts des régions océaniques ou côtières, qui invite à consulter les centres d'alerte ; il ne signifie pas qu'un tsunami s'est produit.
+
+Selon l'estimation PAGER, environ 9 000 personnes ont été exposées à une secousse forte (intensité VI). Aucune victime ni aucun dégât confirmé ne figure dans les produits de l'USGS consultés le 21 décembre 2026.
+
+### Rapports et actualités
+
+- [USGS, points clés et contexte tectonique](https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727)
+
+## Répliques
+
+<AftershockChart event="2026-12-18-japan-m7-1" />
+
+## Carte
+
+<EventMap event="2026-12-18-japan-m7-1" />
+
+## L'avez-vous ressenti ?
+
+Si vous avez ressenti ce séisme, vous pouvez témoigner sur le formulaire de l'agence : [formulaire de témoignage](https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/tellus).
+
+## Sources
+
+- [USGS, page de l'événement (us7000u727)](https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727)
+- EMSC-CSEM, USGS — répliques
+
+{/* robot:mises-a-jour */}
+## Mises à jour
+
+- mise à jour (J+1) : données du 2026-12-19 13:06 UTC
+{/* /robot:mises-a-jour */}
