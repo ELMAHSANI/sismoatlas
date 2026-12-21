@@ -116,6 +116,9 @@ Toujours afficher l'attribution des sources. Vérifier la licence avant toute r�
 ### 4.4 Zone géographique « Maroc + alentours »
 Boîte englobante de travail : **latitude 20°N → 38°N, longitude 18°W → 1°E**
 (Maroc entier, mer d'Alboran, sud de l'Espagne et du Portugal, ouest de l'Algérie).
+Section d'accueil « Séismes au Maroc » (et canal Telegram) : en plus, **épicentre à ≤ 150 km d'une localité
+marocaine** (`pipeline/fetch_live.py`, `MOROCCO_MAX_KM`, décision du 21/12/2026). Le robot de rapports et la carte
+complète gardent la boîte entière.
 
 ## 5. Contenu du site (V1)
 

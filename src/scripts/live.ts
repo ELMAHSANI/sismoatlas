@@ -9,7 +9,7 @@
  */
 import {
   DEFAULT_MIN_MAG, EXCLUDE_CANARIES, afterLoad, NEAR_MAJOR_MIN_POP, NEAR_MIN_POP, depthClass, formatMag, fromFeature, inCanaries,
-  itemHtml, latestHtml, localTime, makeT, popupHtml, nearestCity, relativeTime, type City, type Lang, type Quake, type T,
+  itemHtml, latestHtml, localTime, makeT, popupHtml, nearestCity, nearMorocco, relativeTime, type City, type Lang, type Quake, type T,
 } from '../lib/quake';
 import type { QuakeMap } from './quake-map';
 import { fetchLiveData } from '../lib/data-url';
@@ -218,6 +218,7 @@ export function initLive(): void {
     if (!(lat >= BBOX.minLat && lat <= BBOX.maxLat && lon >= BBOX.minLon && lon <= BBOX.maxLon)) return;
     if (p.evtype && !['ke', 'se'].includes(p.evtype)) return;
     const list = await getCities().catch(() => [] as City[]);
+    if (list.length && !nearMorocco(list, lat, lon)) return; // trop loin du Maroc (> 150 km)
     const depth = typeof p.depth === 'number' ? p.depth : null;
     const id = `emsc:${p.unid ?? msg.data.id}`;
     const q: Quake = {

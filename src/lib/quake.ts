@@ -120,6 +120,13 @@ export function compass(lat1: number, lon1: number, lat2: number, lon2: number):
   return DIRS[Math.floor((deg + 22.5) / 45) % 8];
 }
 
+/** Section « Séismes au Maroc » : épicentre à ≤ 150 km d'une localité marocaine (comme pipeline/fetch_live.py). */
+export const MOROCCO_MAX_KM = 150;
+
+export function nearMorocco(cities: City[], lat: number, lon: number, maxKm = MOROCCO_MAX_KM): boolean {
+  return cities.some((c) => c.cc === 'MA' && distanceKm(lat, lon, c.lat, c.lon) <= maxKm);
+}
+
 export function nearestCity(cities: City[], lat: number, lon: number, minPop: number): NearCity | undefined {
   let best: City | undefined;
   let bestD = Infinity;

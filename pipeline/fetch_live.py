@@ -3,7 +3,8 @@ Séismes récents → fichiers GeoJSON légers servis au site (lancé toutes les
 
 Maroc + alentours (CLAUDE.md §4.4), 30 derniers jours :
   EMSC (agence de référence : relaie l'IGN espagnol et les agences régionales) + USGS, fusionnés et dédoublonnés,
-  enrichis de la ville la plus proche → public/data/live/{24h,7d,30d}.geojson
+  limités aux épicentres à ≤ 150 km d'une localité marocaine (décision du 21/12/2026 : exclut Madère, les Canaries,
+  le golfe de Cadix au large de Faro…), enrichis de la ville la plus proche → public/data/live/{24h,7d,30d}.geojson
 Monde, M ≥ 6, 1 an :
   USGS, avec niveau d'impact PAGER et indicateur tsunami → public/data/world/{7d,30d,1y}.geojson
 
@@ -19,7 +20,7 @@ from datetime import timedelta
 from common import PUBLIC_DATA, feature, feature_collection, iso_utc, rel, write_json_atomic
 from sources import (
     MERGE_MAX_KM, MERGE_MAX_SECONDS, SourceError, days_ago, depth_class, fetch_emsc, fetch_usgs, in_canaries,
-    merge_duplicates, nearest_city, utc_now,
+    distance_to_country_km, merge_duplicates, nearest_city, utc_now,
 )
 
 LIVE_DIR = PUBLIC_DATA / "live"
@@ -27,6 +28,7 @@ WORLD_DIR = PUBLIC_DATA / "world"
 LIVE_WINDOWS = {"24h": 1, "7d": 7, "30d": 30}
 WORLD_WINDOWS = {"7d": 7, "30d": 30, "1y": 365}
 WORLD_MIN_MAG = 6.0
+MOROCCO_MAX_KM = 150       # section « Séismes au Maroc » : épicentre à ≤ 150 km d'une localité marocaine
 NEAR_MIN_POP = 5_000        # ville la plus proche (repère local)
 NEAR_MAJOR_MIN_POP = 100_000  # grande ville la plus proche (repère connu de tous)
 
@@ -104,8 +106,12 @@ def run_live() -> bool:
         status["USGS"] = "indisponible"
         print(f"[live] USGS indisponible : {err} — on continue avec l'EMSC seul", file=sys.stderr)
     events, merged = merge_duplicates(emsc, usgs)
+    in_zone = len(events)
+    events = [e for e in events if (d := distance_to_country_km(e["lat"], e["lon"])) is not None and d <= MOROCCO_MAX_KM]
     meta = {
-        "generated": iso_utc(utc_now()), "area": "Maroc + alentours (20–38 °N, 18 °W–1 °E)",
+        "generated": iso_utc(utc_now()),
+        "area": f"Maroc : épicentres à ≤ {MOROCCO_MAX_KM} km d'une localité marocaine (dans 20–38 °N, 18 °W–1 °E)",
+        "excludedFar": in_zone - len(events),
         "sources": status, "duplicatesMerged": merged,
         "mergeRule": f"même séisme si écart ≤ {MERGE_MAX_SECONDS} s et ≤ {MERGE_MAX_KM} km ; EMSC prioritaire",
         "attribution": ATTRIBUTION,

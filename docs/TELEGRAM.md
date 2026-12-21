@@ -6,7 +6,7 @@ la carte du site. C'est fait par `pipeline/notify_telegram.py`, lancé toutes le
 
 | Zone | Seuil | Réglage (variable d'environnement) |
 |---|---|---|
-| Maroc + alentours (hors Canaries) | M ≥ 4.0 | `TELEGRAM_MIN_MAG_LOCAL` |
+| Maroc : épicentre à ≤ 150 km d'une localité marocaine (filtre de `fetch_live.py`) | M ≥ 4.0 | `TELEGRAM_MIN_MAG_LOCAL` |
 | Monde | M ≥ 6.5 | `TELEGRAM_MIN_MAG_WORLD` |
 
 Seuls les séismes des 6 dernières heures sont annoncés. La mémoire des séismes déjà annoncés est publiée

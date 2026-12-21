@@ -19,6 +19,7 @@ const DRAFTS = draftPaths(fileURLToPath(new URL('./src/content/', import.meta.ur
 const lastmodOf = sitemapLastmod(fileURLToPath(new URL('.', import.meta.url)), { hiddenDrafts: DRAFTS });
 
 /** Copie le plan du site sous l'adresse classique /sitemap.xml (celle donnée à Search Console et robots.txt). */
+/** @type {import('astro').AstroIntegration} */
 const sitemapXml = {
   name: 'sitemap-xml',
   hooks: {
@@ -54,8 +55,9 @@ export default defineConfig({
         const lastmod = lastmodOf(new URL(item.url).pathname);
         if (lastmod) item.lastmod = lastmod.toISOString();
         // x-default : la version française (le tableau links est partagé entre les traductions : une seule fois)
-        const fr = item.links?.find((l) => l.lang === 'fr');
-        if (fr && !item.links.some((l) => l.lang === 'x-default')) item.links.push({ lang: 'x-default', url: fr.url });
+        const links = item.links;
+        const fr = links?.find((l) => l.lang === 'fr');
+        if (links && fr && !links.some((l) => l.lang === 'x-default')) links.push({ lang: 'x-default', url: fr.url });
         return item;
       },
     }),

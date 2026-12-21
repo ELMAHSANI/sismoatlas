@@ -215,6 +215,12 @@ def nearest_city(lat: float, lon: float, min_pop: int = 0) -> dict | None:
     }
 
 
+def distance_to_country_km(lat: float, lon: float, cc: str = "MA") -> float | None:
+    """Distance (km) entre l'épicentre et la localité la plus proche du pays `cc` (toutes tailles, cities.json)."""
+    dists = [haversine_km(lat, lon, c["lat"], c["lon"]) for c in load_cities() if c.get("cc") == cc]
+    return min(dists) if dists else None
+
+
 def depth_class(depth: float | None) -> str | None:
     if depth is None:
         return None
