@@ -47,5 +47,12 @@
     "stages": {
       "bilan": "2026-12-07 23:45"
     }
+  },
+  "2026-12-22-grenade-m4-8": {
+    "event": "usgs:us7000u7x6",
+    "scope": "local",
+    "stages": {
+      "preliminaire": "2026-12-22 23:29"
+    }
   }
 }
