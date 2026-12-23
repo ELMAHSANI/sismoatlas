@@ -20,3 +20,12 @@ export async function fetchLiveData(path: string): Promise<Response> {
   }
   return fetch(`/data/${clean}`, { cache: 'no-cache' });
 }
+
+/**
+ * Adresses d'un fichier de données (image…) : d'abord l'hébergement mis à jour, puis la copie du site.
+ * Le second sert de secours si le premier ne répond pas.
+ */
+export function liveDataUrls(path: string): string[] {
+  const clean = path.replace(/^\/+/, '');
+  return REMOTE ? [`${REMOTE}/${clean}`, `/data/${clean}`] : [`/data/${clean}`];
+}
