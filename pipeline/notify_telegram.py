@@ -39,7 +39,7 @@ from common import PUBLIC_DATA, ROOT, USER_AGENT, write_json_atomic
 zoneinfo.reset_tzpath(to=())
 TZ_MOROCCO = zoneinfo.ZoneInfo("Africa/Casablanca")
 
-SITE_URL = os.environ.get("SITE_URL", "https://sismoatlas.pages.dev").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://sismoatlas.com").rstrip("/")
 MIN_MAG_LOCAL = float(os.environ.get("TELEGRAM_MIN_MAG_LOCAL", "4.0"))
 MIN_MAG_WORLD = float(os.environ.get("TELEGRAM_MIN_MAG_WORLD", "6.5"))
 MAX_AGE = timedelta(hours=6)
