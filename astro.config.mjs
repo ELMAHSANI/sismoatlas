@@ -46,7 +46,8 @@ export default defineConfig({
       // La racine « / » ne fait que rediriger vers une langue ; la page 404 n'a pas à être indexée.
       filter: (page) => {
         const p = new URL(page).pathname;
-        return p !== '/' && !p.includes('/404') && !DRAFTS.has(p) && !EMPTY_SECTIONS.has(p);
+        // /news/event/ : page d'article remplie dans le navigateur (adresse #événement), pas à indexer seule
+        return p !== '/' && !p.includes('/404') && !p.includes('/news/event/') && !DRAFTS.has(p) && !EMPTY_SECTIONS.has(p);
       },
       // Mêmes codes hreflang que dans les pages (fr / ar / en)
       i18n: {
