@@ -1,4 +1,5 @@
-# Données en direct : séismes récents (Maroc, 30 j) et grands séismes mondiaux (M ≥ 6, 1 an), toutes les 15 min.
+# Données en direct : séismes récents (Maroc, 30 j), grands séismes mondiaux (M ≥ 6, 1 an) et actualités des
+# catastrophes naturelles (GDACS, 30 j), toutes les 15 min.
 #
 # Publiées sur GitHub Pages (gratuit pour un dépôt public, lisible par le site grâce à l'en-tête CORS « * ») :
 #   https://<compte>.github.io/<dépôt>/live/30d.geojson … ; le site les lit via PUBLIC_LIVE_DATA_URL.
@@ -44,6 +45,10 @@ jobs:
         # Source indisponible : la copie précédente (dans le dépôt) est conservée — avertissement, pas d'échec
         run: python pipeline/fetch_live.py || echo "::warning::Une source de données était indisponible ; copie précédente conservée."
 
+      - name: Télécharger les actualités des catastrophes naturelles (GDACS)
+        # Source indisponible : la copie précédente (dans le dépôt) est conservée — avertissement, pas d'échec
+        run: python pipeline/fetch_news.py || echo "::warning::GDACS indisponible ; actualités précédentes conservées."
+
       - name: Annoncer les nouveaux séismes sur Telegram
         # Sans les secrets TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID : ne fait rien. Une panne n'empêche pas la publication.
         env:
@@ -56,12 +61,12 @@ jobs:
       - name: Préparer le dossier publié
         run: |
           mkdir -p _site
-          cp -r public/data/live public/data/world _site/
+          cp -r public/data/live public/data/world public/data/news _site/
           if [ -d _telegram ]; then mkdir -p _site/telegram && cp _telegram/posted.json _site/telegram/; fi
           touch _site/.nojekyll
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>SismoAtlas — données</title>' \
             '<p>Données en direct de SismoAtlas (EMSC-CSEM, USGS ; villes GeoNames CC BY 4.0). Données préliminaires, révisables.</p>' \
-            '<ul><li><a href="live/30d.geojson">live/30d.geojson</a></li><li><a href="world/1y.geojson">world/1y.geojson</a></li></ul>' \
+            '<ul><li><a href="live/30d.geojson">live/30d.geojson</a></li><li><a href="world/1y.geojson">world/1y.geojson</a></li><li><a href="news/30d.json">news/30d.json</a> (GDACS, CC BY 4.0)</li></ul>' \
             > _site/index.html
 
       - uses: actions/upload-pages-artifact@v5
