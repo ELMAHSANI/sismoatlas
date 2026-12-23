@@ -47,7 +47,7 @@ STATE = DATA / "robot" / "state.json"
 IGNORE = DATA / "robot" / "ignore.json"
 LANGS = ("fr", "ar", "en")
 TZ = zoneinfo.ZoneInfo("Africa/Casablanca")
-SITE = "https://sismoatlas.pages.dev"
+SITE = "https://sismoatlas.com"
 
 # Textes d'interface partagés avec le site (directions, « à 18 km au nord de… »)
 I18N = {lang: json.loads((ROOT / "src" / "i18n" / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGS}
