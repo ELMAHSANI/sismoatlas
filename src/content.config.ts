@@ -53,6 +53,20 @@ const pageSchema = z.object({
   draft: z.boolean().default(false),
 });
 
+/**
+ * Texte de la rédaction pour un événement de la page Actualités (facultatif) :
+ * src/content/news-notes/<langue>/<identifiant>.md, où l'identifiant est celui de l'événement dans l'adresse
+ * de son article (…/news/event/#g-EQ-1583419 → g-EQ-1583419.md). Le texte s'affiche en tête de l'article.
+ */
+const newsNoteSchema = z.object({
+  eventId: z.string(),
+  lang: z.enum(['fr', 'ar', 'en']),
+  title: z.string().optional(),
+  author: z.string().default('SismoAtlas'),
+  date: z.coerce.date(),
+  draft: z.boolean().default(false),
+});
+
 export const collections = {
   /** Analyses, actualités. */
   articles: articleCollection('articles'),
@@ -66,6 +80,11 @@ export const collections = {
   reports: articleCollection('reports'),
   /** Guide de sécurité avant / pendant / après. */
   guide: articleCollection('guide'),
+  /** Textes de la rédaction ajoutés aux articles de la page Actualités. */
+  newsNotes: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/news-notes' }),
+    schema: newsNoteSchema,
+  }),
   /** Pages institutionnelles. */
   pages: defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
