@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const REPO = process.argv[2] || 'COMPTE/sismoatlas';
-const SITE = process.argv[3] || 'https://sismoatlas.pages.dev';
+const SITE = process.argv[3] || 'https://sismoatlas.com';
 const OUT = fileURLToPath(new URL('../public/admin/config.yml', import.meta.url));
 
 const y = (v) => JSON.stringify(v);
