@@ -8,13 +8,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import MagnitudeScale from '../MagnitudeScale.astro';
+import MapPreview from '../MapPreview.astro';
 import type { Lang } from '../../i18n/config';
 import { localizePath, useTranslations, type UIKey } from '../../i18n/utils';
 import fr from '../../i18n/fr.json';
 import ar from '../../i18n/ar.json';
 import en from '../../i18n/en.json';
 import {
-  DEFAULT_MIN_MAG, EXCLUDE_CANARIES, formatMag, fromFeature, itemHtml, latestHtml, utcTime, type Quake,
+  DEFAULT_MIN_MAG, EXCLUDE_CANARIES, formatMag, fromFeature, itemHtml, latestHtml, magLevel, utcTime, type Quake,
 } from '../../lib/quake';
 // Rendu serveur : heures en UTC (voir src/lib/quake.ts) ; le navigateur affiche ensuite l'heure du Maroc.
 const localTime = utcTime;
@@ -43,6 +44,9 @@ const visible = quakes.filter((q) => q.mag != null && q.mag >= DEFAULT_MIN_MAG);
 const latest = visible[0];
 const LIVE_COUNT = 20;
 const list = visible.slice(0, LIVE_COUNT);
+// Aperçu fixe de la carte : les séismes des 30 derniers jours (même filtre que la liste)
+const previewPoints = visible.map((q) => ({ lon: q.lon, lat: q.lat, level: magLevel(q.mag) }));
+const MOROCCO_PREVIEW_BOUNDS: [[number, number], [number, number]] = [[-17.5, 20.5], [0.5, 37.5]]; // = MOROCCO_BOUNDS (quake-map.ts)
 const ref = generated ? new Date(generated).getTime() : Date.now();
 const last24 = visible.filter((q) => ref - new Date(q.time).getTime() <= 86_400_000);
 const max24 = last24.reduce<Quake | undefined>((m, q) => (!m || (q.mag ?? 0) > (m.mag ?? 0) ? q : m), undefined);
@@ -126,6 +130,7 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
     <div class="live-grid">
       <div class="live-map-wrap">
         <div id="live-map" class="live-map" role="region" aria-label={t('live.map.label')}>
+          <MapPreview bounds={MOROCCO_PREVIEW_BOUNDS} points={previewPoints} layers={['morocco', 'plates']} approxWidth={560} />
           <button type="button" class="map-load js-only" data-map-load>{t('live.map.load')}</button>
         </div>
       </div>
@@ -483,6 +488,21 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
     .live-map {
       height: 32rem;
     }
+  }
+  .map-load,
+  .map-fallback {
+    position: relative; /* au-dessus de l'aperçu fixe */
+    z-index: 1;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+  }
+  .map-fallback {
+    margin: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    max-width: 22rem;
+    text-align: center;
   }
   .map-load {
     padding: var(--space-3) var(--space-5);
