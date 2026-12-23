@@ -4,6 +4,8 @@ import LangSwitcher from './LangSwitcher.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { MAIN_NAV, type Lang } from '../i18n/config';
 import { routePath, useTranslations } from '../i18n/utils';
+import { getByLang, type ArticleCollection } from '../lib/content';
+import { SECTIONS } from '../lib/sections';
 
 interface Props {
   lang: Lang;
@@ -13,7 +15,15 @@ const { lang, altPaths } = Astro.props;
 const t = useTranslations(lang);
 const current = Astro.url.pathname;
 
-const items = MAIN_NAV.map((key) => {
+// Une rubrique sans aucun contenu publié dans cette langue (ex. « Vrai ou faux ? » tant que les fiches
+// sont en brouillon) n'apparaît pas dans le menu : elle y revient d'elle-même dès le premier contenu publié.
+const emptyRoutes = new Set<string>();
+for (const [collection, section] of Object.entries(SECTIONS)) {
+  if (section.route === 'safetyGuide') continue; // page unique, toujours au menu
+  if ((await getByLang(collection as ArticleCollection, lang)).length === 0) emptyRoutes.add(section.route);
+}
+
+const items = MAIN_NAV.filter((key) => !emptyRoutes.has(key)).map((key) => {
   const href = routePath(lang, key);
   const active = key === 'home' ? current === href : current.startsWith(href);
   return { key, href, active, label: t(`nav.${key}`) };

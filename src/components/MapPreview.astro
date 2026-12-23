@@ -1,0 +1,125 @@
+---
+/**
+ * Aperçu fixe d'une carte (SVG généré à la construction du site), affiché à la place de la carte
+ * interactive tant que MapLibre n'est pas chargé : pas de grande zone vide au premier coup d'œil,
+ * ni sans JavaScript, ni sur les appareils qui ne savent pas afficher la carte (pas de WebGL).
+ * Couches : limites du Maroc (Natural Earth, domaine public) et limites de plaques (Bird, 2003).
+ * Le script de la carte retire l'aperçu dès que la carte interactive est prête.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+export interface PreviewPoint {
+  lon: number;
+  lat: number;
+  /** Taille 1 à 5 (classe de magnitude : magLevel) */
+  level: number;
+  /** Couleur CSS ; par défaut celle de la classe de magnitude (var(--mag-n)) */
+  color?: string;
+}
+
+interface Props {
+  /** [[ouest, sud], [est, nord]] en degrés */
+  bounds: [[number, number], [number, number]];
+  points: PreviewPoint[];
+  layers?: ('morocco' | 'plates')[];
+  /** Largeur supposée de l'aperçu à l'écran (px), pour la taille des cercles */
+  approxWidth?: number;
+}
+const { bounds, points, layers = ['plates'], approxWidth = 640 } = Astro.props;
+
+const RAD = Math.PI / 180;
+// Mercator (en « degrés ») : même allure que la carte interactive
+const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * RAD) / 2)) / RAD;
+const [[w, s], [e, n]] = bounds;
+const top = -mercY(n);
+const height = mercY(n) - mercY(s);
+const width = e - w;
+const unit = width / approxWidth; // 1 px à l'écran, en unités du viewBox
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+function readGeo(name: string): any[] {
+  try {
+    const fc = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'sig', name), 'utf-8'));
+    return fc.features ?? [];
+  } catch {
+    return [];
+  }
+}
+
+/** Une ligne de coordonnées → commande SVG, en sautant les points trop rapprochés (≈ 1 px). */
+function ring(coords: number[][], close: boolean): string {
+  let d = '';
+  let last: [number, number] | null = null;
+  for (const [lon, lat] of coords) {
+    const x = r2(lon);
+    const y = r2(-mercY(lat));
+    if (last && Math.abs(x - last[0]) < unit && Math.abs(y - last[1]) < unit) continue;
+    // Les limites de plaques coupent l'antiméridien : pas de trait à travers toute la carte
+    d += last && Math.abs(x - last[0]) > 180 ? `M${x} ${y}` : `${d ? 'L' : 'M'}${x} ${y}`;
+    last = [x, y];
+  }
+  return d + (close ? 'Z' : '');
+}
+
+function geomPath(g: any): string {
+  if (!g) return '';
+  switch (g.type) {
+    case 'LineString':
+      return ring(g.coordinates, false);
+    case 'MultiLineString':
+      return g.coordinates.map((c: number[][]) => ring(c, false)).join('');
+    case 'Polygon':
+      return g.coordinates.map((c: number[][]) => ring(c, true)).join('');
+    case 'MultiPolygon':
+      return g.coordinates.flat().map((c: number[][]) => ring(c, true)).join('');
+    default:
+      return '';
+  }
+}
+
+const morocco = layers.includes('morocco') ? readGeo('morocco.geojson').map((f) => geomPath(f.geometry)).join('') : '';
+const plates = layers.includes('plates') ? readGeo('plates.geojson').map((f) => geomPath(f.geometry)).join('') : '';
+
+// Petits séismes d'abord, les plus forts dessinés par-dessus
+const dots = points
+  .filter((p) => p.lon >= w && p.lon <= e && p.lat >= s && p.lat <= n)
+  .sort((a, b) => a.level - b.level)
+  .map((p) => ({ cx: r2(p.lon), cy: r2(-mercY(p.lat)), r: r2((3 + p.level * 1.6) * unit), color: p.color ?? `var(--mag-${p.level})` }));
+---
+
+<svg
+  class="map-preview"
+  data-map-preview
+  viewBox={`${w} ${r2(top)} ${width} ${r2(height)}`}
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  {morocco && <path class="mp-land" d={morocco} stroke-width={r2(1.2 * unit)} />}
+  {plates && <path class="mp-plates" d={plates} stroke-width={r2(1.4 * unit)} stroke-dasharray={`${r2(6 * unit)} ${r2(4 * unit)}`} />}
+  {dots.map((d) => <circle cx={d.cx} cy={d.cy} r={d.r} style={`fill:${d.color}`} stroke-width={r2(1 * unit)} />)}
+</svg>
+
+<style>
+  .map-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-bg);
+  }
+  .mp-land {
+    fill: var(--color-surface, color-mix(in srgb, var(--color-border) 30%, var(--color-bg)));
+    stroke: var(--color-border);
+  }
+  .mp-plates {
+    fill: none;
+    stroke: var(--color-text-muted, #888);
+    opacity: 0.6;
+  }
+  circle {
+    stroke: var(--color-bg);
+    fill-opacity: 0.85;
+  }
+</style>
