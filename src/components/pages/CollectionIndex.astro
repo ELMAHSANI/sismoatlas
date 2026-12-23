@@ -17,9 +17,10 @@ const section = SECTIONS[collection];
 const title = t(`nav.${section.route}`);
 const intro = section.intro ? t(section.intro) : undefined;
 const entries = await getByLang(collection, lang);
+// Rubrique encore vide : visible si on y arrive par un lien, mais pas proposée à Google (contenu trop mince).
 ---
 
-<BaseLayout lang={lang} title={title} description={intro}>
+<BaseLayout lang={lang} title={title} description={intro} noindex={entries.length === 0}>
   <div class="container page">
     <header class="page-header">
       <h1>{title}</h1>
