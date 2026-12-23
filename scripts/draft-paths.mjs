@@ -35,3 +35,30 @@ export function draftPaths(contentDir, shownIn = []) {
   }
   return out;
 }
+
+/**
+ * Pages de rubrique encore vides (aucun contenu publié dans la langue) : /fr/fact-check/ tant que toutes
+ * les fiches « Vrai ou faux ? » sont en brouillon. Elles portent noindex (CollectionIndex.astro) et sont
+ * donc retirées du sitemap, comme les brouillons.
+ * @param {string[]} [shownIn] collections dont les brouillons sont publiés malgré tout
+ */
+export function emptySectionPaths(contentDir, shownIn = []) {
+  const out = new Set();
+  for (const [collection, route] of Object.entries(ROUTE)) {
+    if (collection === 'guide' || collection === 'pages' || shownIn.includes(collection)) continue;
+    const base = path.join(contentDir, collection);
+    const section = route('x').replace(/\/x$/, '');
+    const langs = fs.existsSync(base) ? fs.readdirSync(base).filter((l) => fs.statSync(path.join(base, l)).isDirectory()) : [];
+    for (const lang of ['fr', 'ar', 'en']) {
+      const dir = path.join(base, lang);
+      const published = langs.includes(lang)
+        ? fs.readdirSync(dir).filter((f) => /\.mdx?$/.test(f)).some((f) => {
+            const front = fs.readFileSync(path.join(dir, f), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+            return !/^draft:\s*true\s*$/m.test(front);
+          })
+        : false;
+      if (!published) out.add(`/${lang}/${section}/`);
+    }
+  }
+  return out;
+}
