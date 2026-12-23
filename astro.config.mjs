@@ -8,9 +8,9 @@ import { draftPaths } from './scripts/draft-paths.mjs';
 import { sitemapLastmod } from './scripts/sitemap-lastmod.mjs';
 import { SITE } from './src/site.config.ts';
 
-// Adresse publique du site : variable SITE_URL (Cloudflare Pages), sinon l'adresse provisoire.
-// À remplacer par le domaine définitif (ex. https://sismoatlas.com) quand il sera acheté.
-const SITE_URL = process.env.SITE_URL || 'https://sismoatlas.pages.dev';
+// Adresse publique du site : variable SITE_URL (Cloudflare Pages), sinon le domaine sismoatlas.com.
+// L'ancienne adresse sismoatlas.pages.dev redirige vers ce domaine (Bulk Redirects Cloudflare, 301).
+const SITE_URL = process.env.SITE_URL || 'https://sismoatlas.com';
 
 // Brouillons masqués : jamais dans le sitemap. Ceux des rubriques affichées malgré tout (guide, pages légales)
 // sont publics et indexables, donc présents.
