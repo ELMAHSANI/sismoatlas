@@ -1,0 +1,59 @@
+---
+/**
+ * Article d'un événement de la page Actualités : /<langue>/news/event/#<identifiant>.
+ * Une seule page pour tous les événements, remplie dans le navigateur à partir des données à jour
+ * (elles changent toutes les 15 minutes, plus souvent que le site n'est reconstruit).
+ * Les textes de la rédaction (collection newsNotes) sont rendus ici à la construction, puis insérés.
+ * Page non indexée seule (noindex) : son contenu dépend de l'adresse #événement.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import type { Lang } from '../../../i18n/config';
+import { langStaticPaths, routePath, useTranslations } from '../../../i18n/utils';
+import fr from '../../../i18n/fr.json';
+import ar from '../../../i18n/ar.json';
+import en from '../../../i18n/en.json';
+import { mapDefs, moroccoAreaKm2, readNewsData } from '../../../lib/news-server';
+import { SITE } from '../../../site.config';
+import '../../../styles/news-shared.css';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const data = readNewsData();
+const notes = (await getCollection('newsNotes')).filter((n) => n.data.lang === lang && (!n.data.draft || SITE.showDrafts));
+const rendered = await Promise.all(notes.map(async (n) => ({ n, Content: (await render(n)).Content })));
+
+const dicts = { fr, ar, en } as Record<Lang, Record<string, string>>;
+const dict = Object.fromEntries(
+  Object.keys(fr)
+    .filter((k) => ['news.', 'quake.moroccoTime', 'quake.depth.', 'place.', 'dir.', 'nav.news', 'world.tsunami.help', 'world.pager.help', 'scale.'].some((p) => k.startsWith(p)))
+    .map((k) => [k, dicts[lang][k] ?? (fr as Record<string, string>)[k]]),
+);
+const links = { base: routePath(lang, 'news', 'event'), back: routePath(lang, 'news'), guide: routePath(lang, 'safetyGuide'), moroccoKm2: moroccoAreaKm2() };
+---
+
+<BaseLayout lang={lang} title={t('news.art.pageTitle')} description={t('news.intro')} noindex>
+  <Fragment set:html={mapDefs()} />
+  <div class="container page news-article" data-news-article data-lang={lang} data-links={JSON.stringify(links)}>
+    <div data-article-body>
+      <p class="na-crumb"><a href={links.back}>{t('nav.news')}</a></p>
+      <p class="muted">{t('news.art.loading')}</p>
+    </div>
+  </div>
+  {
+    rendered.map(({ n, Content }) => (
+      <template data-note={n.data.eventId} data-title={n.data.title ?? ''} data-author={n.data.author}>
+        <Content />
+      </template>
+    ))
+  }
+  <script type="application/json" id="news-i18n" set:html={JSON.stringify(dict)} />
+  <script type="application/json" id="news-snapshot" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</BaseLayout>
+
+<script>
+  import { initArticle } from '../../../scripts/news-article';
+  initArticle();
+</script>

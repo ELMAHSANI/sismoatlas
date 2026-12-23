@@ -1,0 +1,765 @@
+---
+/**
+ * Actualités des catastrophes naturelles : séismes, cyclones, inondations, volcans, sécheresses, feux de forêt
+ * (30 derniers jours), d'après GDACS. Maroc et alentours en premier (toutes alertes), puis le monde (alertes
+ * orange et rouge). Rendu serveur à partir de public/data/news/30d.json, puis mise à jour côté navigateur.
+ * Information seulement : SismoAtlas n'est pas un service d'alerte.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import type { Lang } from '../../../i18n/config';
+import { langStaticPaths, routePath, useTranslations, type UIKey } from '../../../i18n/utils';
+import fr from '../../../i18n/fr.json';
+import ar from '../../../i18n/ar.json';
+import en from '../../../i18n/en.json';
+import { utcTime } from '../../../lib/quake';
+import { NEWS_TYPES, newsItemHtml, parseNews, splitNews, type NewsEvent } from '../../../lib/news';
+import { buildFeed, frontHtml } from '../../../lib/news-front';
+import { mapDefs } from '../../../lib/news-server';
+import '../../../styles/news-shared.css';
+import { fromFeature, type Quake } from '../../../lib/quake';
+import { fromWorldFeature, type WorldQuake } from '../../../lib/world';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const tt = (key: string, vars?: Record<string, string | number>) => t(key as UIKey, vars);
+
+let events: NewsEvent[] = [];
+let generated: string | undefined;
+try {
+  const data = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'news', '30d.json'), 'utf-8'));
+  generated = data.metadata?.generated ?? undefined;
+  events = parseNews(data);
+} catch {
+  events = [];
+}
+const { morocco, world } = splitNews(events);
+
+// Haut de page façon « une » : trois flux réunis (séismes au Maroc, grands séismes dans le monde, alertes GDACS)
+const readFc = (rel: string) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', rel), 'utf-8')).features ?? [];
+  } catch {
+    return [];
+  }
+};
+const live: Quake[] = readFc('live/7d.geojson').map(fromFeature);
+const worldQuakes: WorldQuake[] = readFc('world/30d.geojson').map(fromWorldFeature);
+const more = {
+  morocco: `${routePath(lang, 'home')}#live-title`,
+  world: `${routePath(lang, 'home')}#world-title`,
+  gdacs: '#news-morocco-title',
+  article: routePath(lang, 'news', 'event'),
+};
+const front = frontHtml(buildFeed(events, live, worldQuakes, lang, tt), lang, tt, false, more);
+
+const dicts = { fr, ar, en } as Record<Lang, Record<string, string>>;
+const dict = Object.fromEntries(
+  Object.keys(fr)
+    .filter((k) => ['news.', 'quake.moroccoTime', 'place.', 'dir.'].some((p) => k.startsWith(p)))
+    .map((k) => [k, dicts[lang][k] ?? (fr as Record<string, string>)[k]]),
+);
+const levels = ['red', 'orange', 'green'] as const;
+---
+
+<BaseLayout lang={lang} title={t('nav.news')} description={t('news.intro')}>
+  <Fragment set:html={mapDefs()} />
+  <div class="container page news-page" data-news data-lang={lang}>
+    <header class="page-header">
+      <h1>{t('news.title')}</h1>
+    </header>
+
+    <div class="news-front" data-news-front data-more={JSON.stringify(more)}>
+      <Fragment set:html={front} />
+    </div>
+
+    <aside class="news-notice" role="note">
+      <p><strong>{t('news.notice.title')}</strong> {t('news.notice.text')}</p>
+      <p><a href={routePath(lang, 'safetyGuide')}>{t('news.notice.guide')}</a></p>
+    </aside>
+
+ <h2 class="news-all-title">{t('news.all.title')}</h2>
+    <div class="news-filters js-only" role="group" aria-label={t('news.filter.label')}>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">{t('news.filter.all')}</button>
+      {NEWS_TYPES.map((type) => <button type="button" class="chip" data-filter={type} aria-pressed="false">{t(`news.type.${type}` as UIKey)}</button>)}
+    </div>
+
+    <section class="news-block" aria-labelledby="news-morocco-title">
+      <div class="news-head">
+        <h2 id="news-morocco-title">{t('news.morocco.title')}</h2>
+        <p class="muted news-count" data-count="morocco">{t('news.count', { n: morocco.length })}</p>
+      </div>
+      <p class="muted">{t('news.morocco.intro')}</p>
+      <ol id="news-morocco" class="news-list">
+        <Fragment set:html={morocco.map((e) => newsItemHtml(e, lang, tt, false)).join('')} />
+        {morocco.length === 0 && <li class="placeholder" data-empty>{t(generated ? 'news.morocco.empty' : 'news.pending')}</li>}
+      </ol>
+      <p class="muted small">
+        {t('news.morocco.quakes')} <a href={`${routePath(lang, 'home')}#live-title`}>{t('news.morocco.quakesLink')}</a>
+      </p>
+    </section>
+
+    <section class="news-block" aria-labelledby="news-world-title">
+      <div class="news-head">
+        <h2 id="news-world-title">{t('news.world.title')}</h2>
+        <p class="muted news-count" data-count="world">{t('news.count', { n: world.length })}</p>
+      </div>
+      <p class="muted">{t('news.world.intro')}</p>
+      <ol id="news-world" class="news-list">
+        <Fragment set:html={world.map((e) => newsItemHtml(e, lang, tt, false)).join('')} />
+        {world.length === 0 && <li class="placeholder" data-empty>{t(generated ? 'news.world.empty' : 'news.pending')}</li>}
+      </ol>
+    </section>
+
+    <section class="news-legend" aria-labelledby="news-legend-title">
+      <h2 id="news-legend-title">{t('news.alert.title')}</h2>
+      <ul>
+        {levels.map((l) => <li style={`--p:var(--pager-${l})`}><span class="pager-dot" aria-hidden="true" />{t(`news.alert.${l}` as UIKey)}</li>)}
+      </ul>
+      <p class="muted small">{t('news.alert.help')}</p>
+      <p class="muted small">{t('news.method')}</p>
+      <p class="muted small">
+        {t('news.attribution')} · <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a>
+        {generated && <> · <span data-news-updated>{t('news.updated', { time: utcTime(generated, lang) })}</span></>}
+        {!generated && <> · <span data-news-updated></span></>}
+      </p>
+    </section>
+
+    <script type="application/json" id="news-i18n" set:html={JSON.stringify(dict)} />
+    <script type="application/json" id="news-data" set:html={JSON.stringify(events).replaceAll('<', '\\u003c')} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { initNews } from '../../../scripts/news';
+  initNews();
+</script>
+
+<style is:global>
+  .nf-main,
+  .nf-carousel {
+    position: relative;
+    min-width: 0;
+  }
+.nf-slides {
+    touch-action: pan-y;
+    border-radius: var(--radius-lg);
+  }
+  .nf-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* Une seule diapositive visible : celle dont la radio est cochée (règles écrites avec le carrousel) */
+  .nf-radio ~ .nf-slides > .nf-slide,
+  .nf-nav {
+    display: none;
+  }
+  .nf-lead.nf-slide {
+    padding-block-end: var(--space-6);
+    animation: nf-fade 0.3s ease;
+  }
+  @keyframes nf-fade {
+    from {
+      opacity: 0.2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nf-lead.nf-slide {
+      animation: none;
+    }
+  }
+  .nf-arrow {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(50% - 1.4rem - var(--space-3));
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+  }
+  .nf-arrow:hover {
+    border-color: var(--color-primary);
+  }
+  .nf-prev {
+    inset-inline-start: var(--space-2);
+  }
+  .nf-next {
+    inset-inline-end: var(--space-2);
+  }
+  [dir='rtl'] .nf-arrow svg {
+    transform: scaleX(-1);
+  }
+  .nf-dots {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    inset-block-end: var(--space-2);
+    display: flex;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+  .nf-dots label {
+    width: 1.6rem;
+    height: 1.6rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+  }
+  .nf-dots label::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-text) 30%, transparent);
+    transition: width 0.2s;
+  }
+  @media (max-width: 36rem) {
+    .nf-lead.nf-slide {
+      padding-block-end: var(--space-7);
+    }
+    .nf-arrow {
+      inset-block-start: auto;
+      inset-block-end: var(--space-1);
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+    .nf-dots label {
+      width: 1.15rem;
+    }
+  }
+  .news-page .page-header {
+    margin-block-end: var(--space-3);
+  }
+  /* ---------- une : bandeau, à la une, fil d'info, trois flux ---------- */
+  .nf-ticker {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--fs-sm);
+  }
+  .nf-ticker-label {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--pager-red);
+    color: #fff;
+    font-weight: 750;
+  }
+  .nf-ticker-label::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #fff;
+    animation: nf-blink 1.4s infinite;
+  }
+  .nf-ticker-track {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .nf-ticker-row {
+    display: flex;
+    flex: none;
+    gap: var(--space-6);
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    list-style: none;
+    white-space: nowrap;
+    animation: nf-scroll 60s linear infinite;
+  }
+  .nf-ticker:hover .nf-ticker-row {
+    animation-play-state: paused;
+  }
+  .nf-ticker-row time {
+    font-weight: 700;
+    color: var(--pager-red);
+    margin-inline-end: var(--space-1);
+  }
+  [dir='rtl'] .nf-ticker-row {
+    animation-name: nf-scroll-rtl;
+  }
+  @keyframes nf-scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes nf-scroll-rtl {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes nf-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nf-ticker-row,
+    .nf-ticker-label::before {
+      animation: none;
+    }
+    .nf-ticker-track {
+      overflow-x: auto;
+    }
+    .nf-ticker-row[aria-hidden] {
+      display: none;
+    }
+  }
+  .nf-grid {
+    display: grid;
+    /* Colonne bornée à la largeur de l'écran : sans elle, la grille s'élargit à la taille des 10 diapositives
+       mises bout à bout et le carrousel ne peut plus défiler (flèches sans effet sur écran étroit). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-block: var(--space-4);
+  }
+  @media (min-width: 64rem) {
+    .nf-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .nf-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-5);
+    align-items: center;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--p) 18%, var(--color-surface)), var(--color-surface) 70%);
+    border: 1px solid color-mix(in srgb, var(--p) 45%, var(--color-border));
+    min-height: 16rem;
+  }
+  .nf-lead-img {
+    position: relative;
+    display: block;
+    align-self: stretch;
+    min-height: 16rem;
+    border-inline-end: 4px solid var(--p);
+  }
+  .nf-lead-img .nf-map,
+  .nf-lead-img .nf-noimg {
+    position: absolute;
+    inset: 0;
+  }
+  .nf-lead-badge {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--p);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .nf-lead-body {
+    padding-block: var(--space-4);
+    padding-inline-end: var(--space-4);
+  }
+  .nf-lead-more {
+    margin: var(--space-3) 0 0;
+    font-weight: 700;
+  }
+  .nf-lead-more a {
+    color: var(--color-link);
+  }
+  @media (max-width: 40rem) {
+    .nf-lead {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .nf-lead-img {
+      min-height: 11rem;
+      border-inline-end: 0;
+      border-block-end: 4px solid var(--p);
+    }
+    .nf-lead-body {
+      padding: var(--space-4);
+    }
+  }
+  .nf-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: 750;
+    color: var(--pager-red);
+  }
+  .nf-lead-title {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
+    line-height: 1.15;
+  }
+  .nf-lead-title a,
+  .nf-lead-title > span {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .nf-lead-title a:hover {
+    text-decoration: underline;
+  }
+  .nf-lead-title span span {
+    display: block;
+    font-size: 0.6em;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-1);
+  }
+  .nf-lead-meta {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+  .nf-tag {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-primary);
+  }
+  .nf-tag--world {
+    background: #495057;
+  }
+  .nf-tag--gdacs {
+    background: #1c7ed6;
+  }
+  .nf-cards {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .nf-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .nf-card {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-block-start: 3px solid var(--p);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+  }
+  .nf-card-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--p) 18%, var(--color-surface));
+  }
+  .nf-card p {
+    margin: 0;
+  }
+  .nf-card-title {
+    font-weight: 700;
+    margin-block-start: var(--space-1) !important;
+  }
+  .nf-card-title a,
+  .nf-col a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .nf-card-title a:hover,
+  .nf-col a:hover,
+  .nf-wire a:hover {
+    text-decoration: underline;
+  }
+  .nf-card-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+  .nf-wire {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .nf-wire h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-lg);
+    padding-block-end: var(--space-2);
+    border-block-end: 3px solid var(--pager-red);
+  }
+  .nf-wire ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 64rem) {
+    .nf-wire ol {
+      max-height: 30rem;
+      overflow-y: auto;
+    }
+  }
+  .nf-wire li {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    padding-inline-start: var(--space-2);
+    border-inline-start: 3px solid var(--p);
+  }
+  .nf-wire time {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .nf-wire a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .nf-src {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  .nf-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-block: var(--space-5);
+  }
+  @media (min-width: 48rem) {
+    .nf-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .nf-col h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-lg);
+    padding-block-end: var(--space-2);
+    border-block-end: 3px solid var(--color-primary);
+  }
+  .nf-col--world h2 {
+    border-color: #495057;
+  }
+  .nf-col--gdacs h2 {
+    border-color: #1c7ed6;
+  }
+  .nf-col ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nf-col li {
+    padding-block: var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+    font-weight: 650;
+  }
+  .nf-col li p {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+  .nf-col .nf-col-first {
+    font-size: 1.1rem;
+    padding-inline-start: var(--space-2);
+    border-inline-start: 4px solid var(--p);
+  }
+  .nf-col-more {
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-sm);
+  }
+  .nf-col-more a {
+    color: var(--color-link);
+  }
+  .news-all-title {
+    margin-block: var(--space-6) 0;
+  }
+  .news-notice {
+    margin-block: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    font-size: var(--fs-sm);
+  }
+  .news-notice p {
+    margin: 0 0 var(--space-1);
+  }
+  .news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-4);
+  }
+  .news-filters .chip {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .news-filters .chip[aria-pressed='true'] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .news-block {
+    margin-block: var(--space-6);
+  }
+  .news-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .news-head h2 {
+    margin: 0;
+  }
+  .news-count {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+  .news-list {
+    list-style: none;
+    margin: var(--space-3) 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  @media (min-width: 48rem) {
+    .news-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .news-list .placeholder {
+      grid-column: 1 / -1;
+    }
+  }
+  .nw {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--p);
+    background: var(--color-bg);
+  }
+  .nw[hidden] {
+    display: none;
+  }
+  .nw-icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--p) 16%, var(--color-surface));
+    color: var(--color-text);
+  }
+  .nw-body {
+    min-width: 0;
+  }
+  .nw-body p {
+    margin: 0;
+  }
+  .nw-title {
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .nw-sev,
+  .nw-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+  .nw-badges {
+    margin-block-start: var(--space-2) !important;
+  }
+  .nw .pager {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--p) 55%, transparent);
+    background: var(--color-surface);
+    cursor: help;
+  }
+  .nw .pager-dot,
+  .news-legend .pager-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--p);
+    flex: none;
+  }
+  .nw .q-actions {
+    margin-block-start: var(--space-2);
+  }
+  .news-legend {
+    margin-block-start: var(--space-6);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .news-legend h2 {
+    font-size: var(--fs-lg);
+    margin: 0 0 var(--space-2);
+  }
+  .news-legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-sm);
+  }
+  .news-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .news-legend p {
+    margin-block-end: var(--space-2);
+  }
+  .news-page .small {
+    font-size: var(--fs-sm);
+  }
+</style>
