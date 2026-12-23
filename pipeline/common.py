@@ -18,7 +18,7 @@ CACHE = ROOT / ".cache"                # téléchargements bruts (non versionné
 # Zone « Maroc + alentours » (CLAUDE.md §4.4)
 BBOX = {"min_lat": 20.0, "max_lat": 38.0, "min_lon": -18.0, "max_lon": 1.0}
 
-USER_AGENT = "SismoAtlas-pipeline/0.1 (+https://sismoatlas.pages.dev)"
+USER_AGENT = "SismoAtlas-pipeline/0.1 (+https://sismoatlas.com)"
 EARTH_RADIUS_KM = 6371.0
 
 
