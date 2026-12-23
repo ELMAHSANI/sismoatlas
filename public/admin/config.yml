@@ -7,7 +7,7 @@ backend:
   name: github
   repo: ELMAHSANI/sismoatlas
   branch: main
-  base_url: https://sismoatlas.pages.dev
+  base_url: https://sismoatlas.com
   auth_endpoint: api/auth
 
 publish_mode: editorial_workflow
