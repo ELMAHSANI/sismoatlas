@@ -14,6 +14,7 @@ export const LANG_META: Record<Lang, { label: string; short: string; dir: 'ltr' 
  */
 export const ROUTES = {
   home: '',
+  news: 'news',
   majorEarthquakes: 'major-earthquakes',
   understand: 'understand',
   factCheck: 'fact-check',
@@ -32,6 +33,7 @@ export type RouteKey = keyof typeof ROUTES;
 /** Entrées du menu principal, dans l'ordre d'affichage. */
 export const MAIN_NAV: RouteKey[] = [
   'home',
+  'news',
   'majorEarthquakes',
   'understand',
   'factCheck',
