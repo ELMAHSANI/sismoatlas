@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
-import { draftPaths } from './scripts/draft-paths.mjs';
+import { draftPaths, emptySectionPaths } from './scripts/draft-paths.mjs';
 import { sitemapLastmod } from './scripts/sitemap-lastmod.mjs';
 import { SITE } from './src/site.config.ts';
 
@@ -15,6 +15,8 @@ const SITE_URL = process.env.SITE_URL || 'https://sismoatlas.com';
 // Brouillons masqués : jamais dans le sitemap. Ceux des rubriques affichées malgré tout (guide, pages légales)
 // sont publics et indexables, donc présents.
 const DRAFTS = draftPaths(fileURLToPath(new URL('./src/content/', import.meta.url)), [...SITE.draftsShownIn]);
+// Rubriques encore vides (noindex) : hors du sitemap elles aussi.
+const EMPTY_SECTIONS = emptySectionPaths(fileURLToPath(new URL('./src/content/', import.meta.url)), [...SITE.draftsShownIn]);
 // <lastmod> : date réelle de dernière modification de chaque page (frontmatter, sinon git)
 const lastmodOf = sitemapLastmod(fileURLToPath(new URL('.', import.meta.url)), { hiddenDrafts: DRAFTS });
 
@@ -44,7 +46,7 @@ export default defineConfig({
       // La racine « / » ne fait que rediriger vers une langue ; la page 404 n'a pas à être indexée.
       filter: (page) => {
         const p = new URL(page).pathname;
-        return p !== '/' && !p.includes('/404') && !DRAFTS.has(p);
+        return p !== '/' && !p.includes('/404') && !DRAFTS.has(p) && !EMPTY_SECTIONS.has(p);
       },
       // Mêmes codes hreflang que dans les pages (fr / ar / en)
       i18n: {
