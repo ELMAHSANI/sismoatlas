@@ -2,6 +2,7 @@
  * Section « Grands séismes dans le monde » côté navigateur :
  * onglets 7 j / 30 j / 1 an, temps relatif, heure du Maroc, carte du monde chargée en différé.
  */
+import { hasWebGL, showMapFallback } from './webgl';
 import { afterLoad, localTime, makeT, relativeTime, type Lang, type T } from '../lib/quake';
 import { fromWorldFeature, worldItemHtml, worldPopupHtml, type WorldQuake } from '../lib/world';
 import type { QuakeMap } from './quake-map';
@@ -99,11 +100,13 @@ export function initWorld(): void {
         onSelect: (id) => select(id, false),
       });
       mapBtn?.remove();
+      mapEl.querySelector('[data-map-preview]')?.remove();
       render();
     } catch (err) {
       console.error('[SismoAtlas] carte du monde indisponible', err);
       delete mapEl.dataset.loading;
-      if (mapBtn) {
+      if (!hasWebGL()) showMapFallback(mapBtn, t('live.map.unsupported'));
+      else if (mapBtn) {
         mapBtn.disabled = false;
         mapBtn.textContent = t('live.map.load');
       }
@@ -113,8 +116,10 @@ export function initWorld(): void {
   // Carte : chargée après le chargement de la page, quand elle est visible (sur demande en mode économie de données)
   const conn = (navigator as any).connection;
   const saveData = conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? '');
-  mapBtn?.addEventListener('click', loadMap);
-  if (!saveData && 'IntersectionObserver' in window) {
+  const webgl = hasWebGL();
+  if (!webgl) showMapFallback(mapBtn, t('live.map.unsupported')); // l'aperçu fixe reste affiché
+  else mapBtn?.addEventListener('click', loadMap);
+  if (webgl && !saveData && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {

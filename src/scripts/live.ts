@@ -7,6 +7,7 @@
  * - bandeau d'état : heure de la dernière mise à jour, source, mode (temps réel / actualisation), retard éventuel ;
  * - carte MapLibre chargée après le chargement de la page, quand elle est visible à l'écran (ou au clic en mode économie de données).
  */
+import { hasWebGL, showMapFallback } from './webgl';
 import {
   DEFAULT_MIN_MAG, EXCLUDE_CANARIES, afterLoad, NEAR_MAJOR_MIN_POP, NEAR_MIN_POP, depthClass, formatMag, fromFeature, inCanaries,
   itemHtml, latestHtml, localTime, makeT, popupHtml, nearestCity, nearMorocco, relativeTime, type City, type Lang, type Quake, type T,
@@ -141,6 +142,7 @@ export function initLive(): void {
       failed = false;
       if (fc.metadata?.generated) {
         markUpdated(fc.metadata.generated);
+        if (!fileUpdate || fc.metadata.generated > fileUpdate) fileUpdate = fc.metadata.generated;
         if (els.updated) els.updated.textContent = ` ${t('live.updated', { time: localTime(fc.metadata.generated, lang) })}.`;
       }
       return true;
@@ -169,6 +171,7 @@ export function initLive(): void {
   type Mode = 'connecting' | 'live' | 'offline';
   let mode: Mode = 'connecting';
   let lastUpdate: string | null = null; // ISO : fichier le plus récent ou dernier message du direct
+  let fileUpdate: string | null = null; // ISO : génération du fichier de données le plus récent (liste complète)
   let failed = false;
 
   function markUpdated(iso: string): void {
@@ -176,19 +179,30 @@ export function initLive(): void {
   }
 
   function renderStatus(): void {
-    const late = !!lastUpdate && Date.now() - new Date(lastUpdate).getTime() > LATE_MS;
-    els.status.dataset.status = late || failed ? 'offline' : mode === 'live' ? 'live' : 'data';
     if (!lastUpdate) {
+      els.status.dataset.status = failed ? 'offline' : 'data';
       els.statusText.textContent = t(failed ? 'live.status.failed' : 'live.status.loading');
       els.status.removeAttribute('title');
       return;
     }
-    const parts = [t('live.status.updated', { ago: relativeTime(lastUpdate, lang) }), t('live.status.sources')];
-    if (mode === 'live') parts.push(t('live.status.realtime'));
-    else if (mode === 'offline') parts.push(t('live.status.polling'));
-    if (late) parts.push(t('live.status.late'));
+    // Le direct (WebSocket EMSC) n'apporte que les séismes survenus après l'ouverture de la page :
+    // la fraîcheur de la liste complète dépend du fichier de données (régénéré toutes les 15 min).
+    const listRef = fileUpdate ?? lastUpdate;
+    const late = Date.now() - new Date(listRef).getTime() > LATE_MS;
+    const parts: string[] = [];
+    if (mode === 'live' && !failed) {
+      els.status.dataset.status = late ? 'data' : 'live';
+      if (late) parts.push(t('live.status.liveNew'), t('live.status.listUpdated', { ago: relativeTime(listRef, lang) }));
+      else parts.push(t('live.status.liveNow'));
+      parts.push(t('live.status.sources'));
+    } else {
+      els.status.dataset.status = late || failed ? 'offline' : 'data';
+      parts.push(t('live.status.updated', { ago: relativeTime(lastUpdate, lang) }), t('live.status.sources'));
+      if (mode === 'offline') parts.push(t('live.status.polling'));
+      if (late) parts.push(t('live.status.late'));
+    }
     els.statusText.textContent = parts.join(' · ');
-    els.status.title = localTime(lastUpdate, lang);
+    els.status.title = localTime(listRef, lang);
   }
 
   function setStatus(s: Mode): void {
@@ -309,13 +323,15 @@ export function initLive(): void {
         onSelect: (id) => openItem(id, false),
       });
       els.mapBtn?.remove();
+      els.mapEl.querySelector('[data-map-preview]')?.remove();
       const items = current();
       map.setData(items, [...state.quakes.values()].filter(keep).sort((a, b) => b.time.localeCompare(a.time))[0]?.id);
       if (state.selected) map.select(state.selected);
     } catch (err) {
       console.error('[SismoAtlas] carte indisponible', err);
       delete els.mapEl.dataset.loading;
-      if (els.mapBtn) {
+      if (!hasWebGL()) showMapFallback(els.mapBtn, t('live.map.unsupported'));
+      else if (els.mapBtn) {
         els.mapBtn.disabled = false;
         els.mapBtn.textContent = t('live.map.load');
       }
@@ -325,6 +341,7 @@ export function initLive(): void {
   function setupMapLoading(): void {
     const conn = (navigator as any).connection;
     const saveData = conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? '');
+    if (!hasWebGL()) return showMapFallback(els.mapBtn, t('live.map.unsupported')); // l'aperçu fixe reste affiché
     els.mapBtn?.addEventListener('click', loadMap);
     if (saveData || !('IntersectionObserver' in window)) return; // l'utilisateur choisit d'afficher la carte
     // MapLibre pèse ~1 Mo : on attend que la page soit chargée et que la carte soit réellement
