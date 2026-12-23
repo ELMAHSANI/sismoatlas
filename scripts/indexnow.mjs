@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const SITE_URL = (process.env.SITE_URL || 'https://sismoatlas.pages.dev').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://sismoatlas.com').replace(/\/+$/, '');
 const DRY_RUN = process.argv.includes('--dry-run');
 
 const config = readFileSync(fileURLToPath(new URL('../src/site.config.ts', import.meta.url)), 'utf8');
