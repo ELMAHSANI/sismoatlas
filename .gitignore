@@ -26,6 +26,10 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+# Images d'aperçu des partages (pipeline/news_og.py) : faites à chaque mise à jour, jamais versionnées
+public/data/news/og/
+# Fichiers locaux de wrangler (test des fonctions Cloudflare)
+.wrangler/
 
 # Données brutes : on ne versionne que les LISEZ_MOI.
 # Raisons : 1045_2023.dbf (103 Mo) dépasse la limite de 100 Mo de GitHub ;
