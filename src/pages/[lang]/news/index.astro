@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
 import type { Lang } from '../../../i18n/config';
 import { langStaticPaths, routePath, useTranslations, type UIKey } from '../../../i18n/utils';
 import fr from '../../../i18n/fr.json';
@@ -126,6 +127,8 @@ const levels = ['red', 'orange', 'green'] as const;
         {!generated && <> · <span data-news-updated></span></>}
       </p>
     </section>
+
+    <ShareButtons lang={lang} title={`${t('nav.news')} · SismoAtlas`} hashtags="SismoAtlas" />
 
     <script type="application/json" id="news-i18n" set:html={JSON.stringify(dict)} />
     <script type="application/json" id="news-data" set:html={JSON.stringify(events).replaceAll('<', '\\u003c')} />

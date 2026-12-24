@@ -28,10 +28,10 @@ const rendered = await Promise.all(notes.map(async (n) => ({ n, Content: (await 
 const dicts = { fr, ar, en } as Record<Lang, Record<string, string>>;
 const dict = Object.fromEntries(
   Object.keys(fr)
-    .filter((k) => ['news.', 'quake.moroccoTime', 'quake.depth.', 'place.', 'dir.', 'nav.news', 'world.tsunami.help', 'world.pager.help', 'scale.'].some((p) => k.startsWith(p)))
+    .filter((k) => ['news.', 'quake.moroccoTime', 'quake.depth.', 'place.', 'dir.', 'nav.news', 'world.tsunami.help', 'world.pager.help', 'scale.', 'share.'].some((p) => k.startsWith(p)))
     .map((k) => [k, dicts[lang][k] ?? (fr as Record<string, string>)[k]]),
 );
-const links = { base: routePath(lang, 'news', 'event'), back: routePath(lang, 'news'), guide: routePath(lang, 'safetyGuide'), moroccoKm2: moroccoAreaKm2() };
+const links = { base: routePath(lang, 'news', 'event'), back: routePath(lang, 'news'), guide: routePath(lang, 'safetyGuide'), moroccoKm2: moroccoAreaKm2(), site: Astro.site?.href };
 ---
 
 <BaseLayout lang={lang} title={t('news.art.pageTitle')} description={t('news.intro')} noindex>
