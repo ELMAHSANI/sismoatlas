@@ -50,3 +50,6 @@ prototypes/
 
 # Mémoire du canal Telegram (publiée sur GitHub Pages, jamais versionnée)
 _telegram/
+
+# Images satellite NASA des actualités : téléchargées à chaque mise à jour (pipeline/news_sat.py), jamais versionnées
+public/data/news/sat/
