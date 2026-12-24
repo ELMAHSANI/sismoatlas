@@ -61,3 +61,13 @@ Votre texte. Une image dont vous avez les droits peut être ajoutée dans public
 ```
 
 Le texte apparaît en tête de l'article après la reconstruction du site. Le texte automatique reste en dessous.
+
+## Partage des articles
+
+Sous chaque article, des boutons de partage (WhatsApp, Facebook, LinkedIn, X, Telegram, « Copier le lien ») sont de
+simples liens (`src/lib/share.ts`) : aucun script de ces réseaux n'est chargé. L'adresse partagée est
+`/<langue>/news/event/?e=<identifiant>` (et non `#<identifiant>`, que le serveur ne reçoit pas). La fonction Cloudflare
+`functions/[lang]/news/event/index.js` y écrit le titre, la description et l'image de l'événement
+(`src/lib/news-og.ts`) : première image satellite NASA si elle existe, sinon la carte faite par `pipeline/news_og.py`.
+Si l'événement n'est plus dans les données, la page garde son aperçu générique.
+
