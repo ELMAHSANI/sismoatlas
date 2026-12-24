@@ -12,6 +12,7 @@ import { countryName } from './world';
 import { newsIcon, type NewsEvent } from './news';
 import { ALERT_COLOR, articleHref, eventImage, type FeedItem } from './news-front';
 import { NASA_POLICY, satFigureHtml, satViews, worldviewUrl } from './satellite';
+import { shareHtml, shareUrl } from './share';
 
 const LOCALES: Record<Lang, string> = { fr: 'fr-MA', ar: 'ar-MA-u-nu-latn', en: 'en-GB' };
 const num = (n: number, lang: Lang, d = 0) => new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits: d }).format(n);
@@ -151,6 +152,7 @@ export interface ArticleCtx {
   guide: string; // guide de sécurité
   moroccoKm2: number; // surface du Maroc (calcul du site)
   shapes?: Record<string, string>; // contours des pays, si chargés
+  site?: string; // adresse du site (https://sismoatlas.com/), pour les liens de partage
 }
 
 function quakeStory(i: FeedItem, lang: Lang, t: T, client: boolean, ctx: ArticleCtx): Story {
@@ -302,6 +304,7 @@ export function articleHtml(
       <section class="mag-sources"><h2>${esc(t('news.mag.h.sources'))}</h2><ol>${s.sources
         .map((x) => `<li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>` : esc(x.label)}</li>`)
         .join('')}</ol></section>
+      ${ctx.site ? shareHtml({ url: shareUrl(ctx.base, i.id, ctx.site), title, hashtags: 'SismoAtlas' }, t) : ''}
     </div>
     ${others ? `<section class="mag-others"><h2>${esc(t('news.art.others'))}</h2><ul>${others}</ul></section>` : ''}
   </article>`;
