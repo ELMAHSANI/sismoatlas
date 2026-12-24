@@ -313,3 +313,108 @@ td {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------- boutons de partage (src/lib/share.ts) */
+.share {
+  margin-block: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.share .share-h {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  border: 0;
+  padding: 0;
+}
+.share-ico {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.share .share-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.share .share-list li {
+  margin: 0;
+  padding: 0;
+}
+.share .share-list li::before {
+  content: none;
+}
+.share-list [hidden] {
+  display: none;
+}
+.share-btn {
+  --brand: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--color-border));
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.share-btn::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+.share-btn--copy::before,
+.share-btn--native::before {
+  content: none;
+}
+.share-btn:hover,
+.share-btn:focus-visible {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.share-btn:hover::before,
+.share-btn:focus-visible::before {
+  background: #fff;
+}
+.share-btn--whatsapp { --brand: #128c4b; }
+.share-btn--facebook { --brand: #1060d0; }
+.share-btn--linkedin { --brand: #0a66c2; }
+.share-btn--x { --brand: #1f1f1f; }
+.share-btn--telegram { --brand: #1d7fb8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .share-btn--x { --brand: #6b7280; }
+}
+:root[data-theme='dark'] .share-btn--x { --brand: #6b7280; }
+.share-btn--copy.is-done {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+@media print {
+  .share {
+    display: none;
+  }
+}
