@@ -114,17 +114,28 @@ def plates() -> int:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    ref = reference()
-    write_json_atomic(OUT / "reference.json", ref)
+    # Peláez et al. (2007) : historique.csv / instrumental.csv sont exclus du dépôt (.gitignore, data/LICENCES.md),
+    # donc absents en CI. Dans ce cas on saute la couche de référence au lieu d'échouer (reference.json n'est pas publié).
+    sources = [DATA / "catalogue" / n for n in ("historique.csv", "instrumental.csv")]
+    if all(src.exists() for src in sources):
+        ref = reference()
+        write_json_atomic(OUT / "reference.json", ref)
+        n_ref = len(ref["rows"])
+    else:
+        print("catalogue Peláez absent (non versionné) : reference.json non régénéré")
+        index = OUT / "index.json"
+        n_ref = json.loads(index.read_text(encoding="utf-8")).get("reference") if index.exists() else None
     big, small = recent()
     write_json_atomic(OUT / "recent-m2.json", big)
     write_json_atomic(OUT / "recent-small.json", small)
     n_plates = plates()
     write_json_atomic(OUT / "index.json", {
         "generated": now_utc().isoformat(timespec="seconds"),
-        "reference": len(ref["rows"]), "recentM2": len(big["rows"]), "recentSmall": len(small["rows"]), "plates": n_plates,
+        "reference": n_ref, "recentM2": len(big["rows"]), "recentSmall": len(small["rows"]), "plates": n_plates,
     }, compact=False)
     for name in ("reference.json", "recent-m2.json", "recent-small.json"):
+        if not (OUT / name).exists():
+            continue
         print(f"{rel(OUT / name)} : {(OUT / name).stat().st_size // 1024} Ko")
     print(f"limites de plaques : {n_plates} segments → public/data/sig/plates.geojson")
 

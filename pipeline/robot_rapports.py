@@ -466,7 +466,14 @@ def main() -> None:
         events = [fetch_event(args.event)] if args.event else detect(now)
     except SourceError as err:
         print(f"[robot] sources indisponibles : {err}", file=sys.stderr)
-        sys.exit(1)
+        if args.event:  # mode test : on veut voir l'échec
+            sys.exit(1)
+        # Exécution planifiée : panne passagère d'une source (ex. EMSC 502). Aucun rapport ce tour-ci,
+        # l'état n'est pas modifié ; le passage suivant (15 min) reprendra normalement.
+        print("::warning::Source sismique indisponible ; aucun rapport proposé à ce passage.")
+        args.changesets.parent.mkdir(parents=True, exist_ok=True)
+        write_json_atomic(args.changesets, [], compact=False)
+        return
 
     changesets = []
     for e in events:
