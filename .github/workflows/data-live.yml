@@ -39,7 +39,8 @@ jobs:
 
       - name: Installer les dépendances du téléchargement
         # fetch_live.py n'a besoin que de « requests » (pas de géotraitement)
-        run: pip install "requests>=2.31" "tzdata>=2026.6"
+        # Pillow : cartes des images d'aperçu des partages (news_og.py)
+        run: pip install "requests>=2.31" "tzdata>=2026.6" "pillow>=11"
 
       - name: Télécharger les séismes récents
         # Source indisponible : la copie précédente (dans le dépôt) est conservée — avertissement, pas d'échec
@@ -48,6 +49,11 @@ jobs:
       - name: Télécharger les actualités des catastrophes naturelles (GDACS)
         # Source indisponible : la copie précédente (dans le dépôt) est conservée — avertissement, pas d'échec
         run: python pipeline/fetch_news.py || echo "::warning::GDACS indisponible ; actualités précédentes conservées."
+
+      - name: Préparer les images d'aperçu des partages
+        # Cartes 1200 × 630 des articles d'actualité (public/data/news/og/), lues par functions/[lang]/news/event/.
+        # Une panne n'empêche pas la publication : les partages montrent alors l'image générique du site.
+        run: python pipeline/news_og.py || echo "::warning::Images d'aperçu des partages non faites."
 
       - name: Annoncer les nouveaux séismes sur Telegram
         # Sans les secrets TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID : ne fait rien. Une panne n'empêche pas la publication.
