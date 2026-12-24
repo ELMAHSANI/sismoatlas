@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import References from '../References.astro';
 import ScrollTable from '../ScrollTable.astro';
+import ShareButtons from '../ShareButtons.astro';
 import { LANGS, type Lang } from '../../i18n/config';
 import { formatDate, routePath, useTranslations } from '../../i18n/utils';
 import { getAlternates, type ArticleCollection, type ArticleEntry } from '../../lib/content';
@@ -74,6 +75,7 @@ const noindex = data.draft && !SITE.draftsShownIn.includes(collection);
     </div>
 
     <div class="prose after">
+      <ShareButtons lang={lang} title={data.title} />
       <References lang={lang} references={data.references} />
       {
         data.tags.length > 0 && (
