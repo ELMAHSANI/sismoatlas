@@ -1,0 +1,26 @@
+---
+/** Bloc « Partager » sous un contenu : liens simples vers les réseaux (aucun script tiers). */
+import type { Lang } from '../i18n/config';
+import { useTranslations } from '../i18n/utils';
+import { shareHtml } from '../lib/share';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Chemin de la page ; par défaut, la page en cours. */
+  path?: string;
+  /** Mots-dièse pour X ; par défaut ceux du site dans la langue. */
+  hashtags?: string;
+}
+const { lang, title, path, hashtags } = Astro.props;
+const t = useTranslations(lang);
+const url = new URL(path ?? Astro.url.pathname, Astro.site).href;
+const html = shareHtml({ url, title, hashtags: hashtags ?? t('share.hashtags') }, t as (k: string, v?: Record<string, string | number>) => string);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { initShare } from '../scripts/share';
+  initShare();
+</script>
