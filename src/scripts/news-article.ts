@@ -9,6 +9,7 @@ import { buildFeed, rankedItems, type FeedItem } from '../lib/news-front';
 import { articleHtml, notFoundHtml, type ArticleCtx } from '../lib/news-article';
 import { fetchLiveData } from '../lib/data-url';
 import { initSatImages } from '../lib/satellite';
+import { initShare } from './share';
 
 export function initArticle(): void {
   const root = document.querySelector<HTMLElement>('[data-news-article]');
@@ -34,7 +35,8 @@ export function initArticle(): void {
   }
 
   function show(): void {
-    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    // « #id » (liens du site) ou « ?e=id » (adresse partagée : la fonction Cloudflare y écrit l'aperçu de l'événement)
+    const id = decodeURIComponent(location.hash.replace(/^#/, '')) || (new URLSearchParams(location.search).get('e') ?? '');
     const item = feed.find((i) => i.id === id);
     if (!item) {
       body!.innerHTML = notFoundHtml(t, links);
@@ -42,6 +44,7 @@ export function initArticle(): void {
     }
     body!.innerHTML = articleHtml(item, lang, t, true, links, rankedItems(feed), note(id));
     initSatImages(body!);
+    initShare(body!);
     if (!links.shapes && item.src.gdacs?.countries?.length) loadShapes();
     document.title = `${body!.querySelector('h1')?.textContent ?? ''} · SismoAtlas`;
   }
