@@ -261,6 +261,14 @@
   "common.emptyList": "Contenus en cours de rédaction et de vérification : ils seront publiés dès qu'ils seront relus et sourcés.",
   "common.license": "Contenu sous licence {license}",
   "common.translationMissing": "Cette page n'est pas encore traduite dans cette langue.",
+  "share.title": "Partager",
+  "share.on": "Partager sur {network} (nouvel onglet)",
+  "share.native": "Autres applis…",
+  "share.copy": "Copier le lien",
+  "share.copied": "Lien copié",
+  "share.hashtags": "SismoAtlas,séisme",
+  "share.og.desc": "{detail}. {date}, d'après {source}. Carte, chiffres clés et explications sur SismoAtlas.",
+  "share.og.sat": "Image satellite NASA : {title}",
 
   "map.placeholder": "La carte interactive sera disponible prochainement.",
 

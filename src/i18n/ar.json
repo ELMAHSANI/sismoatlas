@@ -261,6 +261,14 @@
   "common.emptyList": "محتويات قيد التحرير والتحقق: ستُنشر بمجرد مراجعتها وتوثيق مصادرها.",
   "common.license": "محتوى مرخّص بموجب {license}",
   "common.translationMissing": "هذه الصفحة غير مترجمة بعد إلى هذه اللغة.",
+  "share.title": "مشاركة",
+  "share.on": "المشاركة على {network} (علامة تبويب جديدة)",
+  "share.native": "تطبيقات أخرى…",
+  "share.copy": "نسخ الرابط",
+  "share.copied": "تم نسخ الرابط",
+  "share.hashtags": "SismoAtlas,زلزال",
+  "share.og.desc": "{detail}. {date}، حسب {source}. خريطة وأرقام رئيسية وشروح على SismoAtlas.",
+  "share.og.sat": "صورة ساتلية من ناسا: {title}",
 
   "map.placeholder": "ستتوفر الخريطة التفاعلية قريبًا.",
 

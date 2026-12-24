@@ -261,6 +261,14 @@
   "common.emptyList": "Content is being written and checked: it will be published once reviewed and sourced.",
   "common.license": "Content licensed under {license}",
   "common.translationMissing": "This page is not yet translated into this language.",
+  "share.title": "Share",
+  "share.on": "Share on {network} (new tab)",
+  "share.native": "More apps…",
+  "share.copy": "Copy link",
+  "share.copied": "Link copied",
+  "share.hashtags": "SismoAtlas,earthquake",
+  "share.og.desc": "{detail}. {date}, according to {source}. Map, key figures and explanations on SismoAtlas.",
+  "share.og.sat": "NASA satellite image: {title}",
 
   "map.placeholder": "The interactive map will be available soon.",
 
