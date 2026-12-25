@@ -47,5 +47,12 @@
     "stages": {
       "bilan": "2026-12-07 23:45"
     }
+  },
+  "2026-12-18-japan-m7-1": {
+    "event": "usgs:us7000u727",
+    "scope": "world",
+    "stages": {
+      "bilan": "2026-12-25 16:28"
+    }
   }
 }
