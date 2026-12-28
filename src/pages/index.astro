@@ -29,6 +29,7 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION as strin
     <link rel="alternate" hreflang="x-default" href={new URL(localizePath(DEFAULT_LANG), Astro.site)} />
     <script is:inline>
       (function () {
+      if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || '')) return location.replace('/fr/'); // robots : /fr/, comme la canonique
         var langs = (navigator.languages || [navigator.language || '']).map(function (l) {
           return String(l).toLowerCase().slice(0, 2);
         });
