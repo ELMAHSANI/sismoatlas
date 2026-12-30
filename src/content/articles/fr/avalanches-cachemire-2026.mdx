@@ -26,11 +26,16 @@ references:
 license: "CC BY 4.0"
 draft: false
 ---
+import ReelPlayer from '../../../components/ReelPlayer.astro';
+import { getVideo } from '../../../data/videos';
+
 ## Ce qui s'est passé
 
 Du 25 au 29 décembre 2026, quatre jours de neige abondante ont frappé le Cachemire indien et la région voisine du Ladakh. Plus de deux douzaines d'avalanches ont été signalées, surtout dans la vallée de Gurez, à Sonamarg et dans le secteur de Machil.
 
 Au 30 décembre, la presse locale compte **23 à 24 morts** liés aux intempéries. Toutes ces victimes ne viennent pas des avalanches : quatre touristes ont été tués par la chute d'un rocher sur la route Jammu–Srinagar, et des maisons se sont effondrées sous le poids de la neige.
+
+<ReelPlayer lang="fr" video={getVideo('avalanches-cachemire-2026')} headingLevel="p" showDescription={false} />
 
 ## Gurez, la vallée la plus touchée
 
