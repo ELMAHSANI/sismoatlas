@@ -1,0 +1,106 @@
+---
+/**
+ * Lecteur d'un reel SismoAtlas, hébergé sur le site (aucun script ni cookie d'Instagram).
+ * La vidéo n'est téléchargée qu'au clic sur lecture (preload="none") : la page reste légère en 3G.
+ */
+import type { Lang } from '../i18n/config';
+import { formatDate, useTranslations } from '../i18n/utils';
+import type { Video } from '../data/videos';
+
+interface Props {
+  lang: Lang;
+  video: Video;
+  /** Niveau du titre (h2 sur la page Vidéos, h3 dans une section, p dans un article) */
+  headingLevel?: 'h2' | 'h3' | 'p';
+  /** Afficher la description */
+  showDescription?: boolean;
+}
+const { lang, video, headingLevel = 'h3', showDescription = true } = Astro.props;
+const t = useTranslations(lang);
+const Heading = headingLevel;
+const otherScreenLang = video.screenLang !== lang;
+---
+
+<figure class="reel">
+  <div class="reel-frame">
+    <video
+      controls
+      preload="none"
+      playsinline
+      poster={video.poster}
+      width="540"
+      height="960"
+      aria-label={video.title[lang]}
+    >
+      <source src={video.src} type="video/mp4" />
+      <a href={video.src}>{t('videos.download')}</a>
+    </video>
+  </div>
+  <figcaption>
+    <Heading class="reel-title">{video.title[lang]}</Heading>
+    <p class="reel-meta muted">
+      <time datetime={video.date}>{formatDate(new Date(`${video.date}T12:00:00Z`), lang)}</time>
+      · {t('videos.duration', { s: video.duration })}
+      {otherScreenLang && <> · {t(`videos.screen.${video.screenLang}`)}</>}
+    </p>
+    {showDescription && <p class="reel-desc">{video.description[lang]}</p>}
+    <p class="reel-meta muted">{t('videos.sources')} <span lang="fr" dir="ltr">{video.sources}</span></p>
+    <a class="reel-ig" href={video.instagram} rel="noopener" target="_blank">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle>
+      </svg>
+      {t('videos.onInstagram')}
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  .reel {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 22rem;
+  }
+  .reel-frame {
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #0b1220;
+    border: 1px solid var(--color-border);
+  }
+  .reel-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  figcaption > * {
+    margin: 0;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .reel-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .reel-meta {
+    font-size: var(--fs-sm);
+  }
+  .reel-desc {
+    font-size: 0.95rem;
+  }
+  .reel-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    margin-block-start: var(--space-1);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+</style>
