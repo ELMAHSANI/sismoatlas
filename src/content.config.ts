@@ -35,6 +35,18 @@ const articleSchema = z.object({
    * « emsc:20230908_0000250 ». Permet de relier un séisme de la carte à son rapport ou à sa fiche.
    */
   eventIds: z.array(z.string()).default([]),
+  /**
+   * Mise en avant dans « À la une » de la page Actualités (facultatif), en tête du carrousel jusqu'à `until`.
+   * `place` : lieu affiché sous le titre ; `lat` / `lon` : point de la carte de localisation (image de la une).
+   */
+  une: z
+    .object({
+      until: z.coerce.date(),
+      place: z.string().optional(),
+      lat: z.number().optional(),
+      lon: z.number().optional(),
+    })
+    .optional(),
 });
 
 const articleCollection = (dir: string) =>
