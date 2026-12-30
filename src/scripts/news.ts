@@ -5,7 +5,7 @@
 import { initSatImages } from '../lib/satellite';
 import { fromFeature, localTime, makeT, relativeTime, type Lang, type T } from '../lib/quake';
 import { fromWorldFeature } from '../lib/world';
-import { buildFeed, frontHtml, initCarousel, type FeedKind } from '../lib/news-front';
+import { buildFeed, frontHtml, initCarousel, type FeedItem, type FeedKind } from '../lib/news-front';
 import { newsItemHtml, parseNews, splitNews, type NewsEvent } from '../lib/news';
 import { fetchLiveData } from '../lib/data-url';
 
@@ -25,7 +25,9 @@ export function initNews(): void {
   };
   const updated = root.querySelector<HTMLElement>('[data-news-updated]');
   const frontEl = root.querySelector<HTMLElement>('[data-news-front]');
-  const more: Record<FeedKind | 'article', string> = JSON.parse(frontEl?.dataset.more ?? '{}');
+  const more: Record<Exclude<FeedKind, 'editorial'> | 'article', string> = JSON.parse(frontEl?.dataset.more ?? '{}');
+  // Articles de la rédaction mis à la une (rendu serveur) : gardés en tête à chaque mise à jour, jusqu'à leur fin
+  const pinned: FeedItem[] = JSON.parse(document.getElementById('news-pinned')?.textContent ?? '[]');
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
 
   const serverEvents: NewsEvent[] = JSON.parse(document.getElementById('news-data')?.textContent ?? '[]');
@@ -79,7 +81,7 @@ export function initNews(): void {
     const [live, world] = await Promise.all([features('live/7d.geojson'), features('world/30d.geojson')]);
     if (!live && !world && !events) return; // rien de neuf : on garde le rendu serveur
     const feed = buildFeed(events ?? serverEvents, (live ?? []).map(fromFeature), (world ?? []).map(fromWorldFeature), lang, t);
-    frontEl.innerHTML = frontHtml(feed, lang, t, true, more);
+    frontEl.innerHTML = frontHtml(feed, lang, t, true, more, Date.now(), pinned);
     initCarousel(frontEl);
     initSatImages(frontEl);
   }
