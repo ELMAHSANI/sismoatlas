@@ -344,6 +344,7 @@
   "news.front.wire": "News feed",
   "news.kind.morocco": "Morocco",
   "news.kind.world": "World",
+  "news.kind.editorial": "SismoAtlas feature",
   "news.kind.gdacs": "GDACS alert",
   "news.col.morocco": "Earthquakes in Morocco",
   "news.col.world": "Major earthquakes worldwide",
