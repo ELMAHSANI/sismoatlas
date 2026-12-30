@@ -13,6 +13,7 @@
 
   "nav.home": "الرئيسية",
   "nav.news": "الأخبار",
+  "nav.videos": "فيديوهات",
   "nav.majorEarthquakes": "الزلازل الكبرى",
   "nav.understand": "فهم الزلازل",
   "nav.factCheck": "صحيح أم خطأ؟",
@@ -462,5 +463,20 @@
   "news.sat.credit": "صورة: NASA Worldview (GIBS)، القمر الصناعي VIIRS.",
   "news.sat.alt": "صورة ساتلية: {place}، {date}",
   "news.sat.src": "NASA Worldview: الصورة الساتلية نفسها، {date}",
-  "news.sat.policy": "NASA: شروط استعمال البيانات (حرة، مع ذكر NASA مصدرا)"
+  "news.sat.policy": "NASA: شروط استعمال البيانات (حرة، مع ذكر NASA مصدرا)",
+
+  "videos.title": "فيديوهاتنا",
+  "videos.intro": "فيديوهات قصيرة لفهم الزلازل والمخاطر الطبيعية، مع مصادرها. تُنشر أيضًا على إنستغرام.",
+  "videos.follow": "تابعوا ‎@sismoatlas على إنستغرام",
+  "videos.onInstagram": "شاهد على إنستغرام",
+  "videos.duration": "{s} ث",
+  "videos.screen.ar": "النص بالعربية",
+  "videos.screen.fr": "النص بالفرنسية",
+  "videos.screen.en": "النص بالإنجليزية",
+  "videos.sources": "المصادر:",
+  "videos.download": "تحميل الفيديو",
+  "videos.note": "الفيديوهات مستضافة على SismoAtlas: مشاهدتها هنا لا تحمّل أي أداة تتبّع من إنستغرام.",
+  "videos.home.title": "فيديوهاتنا",
+  "videos.home.seeAll": "كل الفيديوهات",
+  "videos.inArticle": "بالفيديو"
 }

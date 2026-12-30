@@ -13,6 +13,7 @@
 
   "nav.home": "Accueil",
   "nav.news": "Actualités",
+  "nav.videos": "Vidéos",
   "nav.majorEarthquakes": "Séismes majeurs",
   "nav.understand": "Comprendre",
   "nav.factCheck": "Vrai ou faux ?",
@@ -462,5 +463,20 @@
   "news.sat.credit": "Image : NASA Worldview (GIBS), satellite VIIRS.",
   "news.sat.alt": "Image satellite : {place}, {date}",
   "news.sat.src": "NASA Worldview : la même vue satellite, {date}",
-  "news.sat.policy": "NASA : conditions d'utilisation des données (libres, la NASA est citée comme source)"
+  "news.sat.policy": "NASA : conditions d'utilisation des données (libres, la NASA est citée comme source)",
+
+  "videos.title": "Nos vidéos",
+  "videos.intro": "Des vidéos courtes pour comprendre les séismes et les risques naturels, avec leurs sources. Elles sont aussi publiées sur Instagram.",
+  "videos.follow": "Suivre @sismoatlas sur Instagram",
+  "videos.onInstagram": "Voir sur Instagram",
+  "videos.duration": "{s} s",
+  "videos.screen.ar": "texte à l'écran en arabe",
+  "videos.screen.fr": "texte à l'écran en français",
+  "videos.screen.en": "texte à l'écran en anglais",
+  "videos.sources": "Sources :",
+  "videos.download": "Télécharger la vidéo",
+  "videos.note": "Les vidéos sont hébergées sur SismoAtlas : les regarder ici ne charge aucun traceur d’Instagram.",
+  "videos.home.title": "Nos vidéos",
+  "videos.home.seeAll": "Toutes les vidéos",
+  "videos.inArticle": "En vidéo"
 }

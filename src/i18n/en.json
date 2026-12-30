@@ -13,6 +13,7 @@
 
   "nav.home": "Home",
   "nav.news": "News",
+  "nav.videos": "Videos",
   "nav.majorEarthquakes": "Major earthquakes",
   "nav.understand": "Understand",
   "nav.factCheck": "True or false?",
@@ -462,5 +463,20 @@
   "news.sat.credit": "Image: NASA Worldview (GIBS), VIIRS satellite.",
   "news.sat.alt": "Satellite image: {place}, {date}",
   "news.sat.src": "NASA Worldview: the same satellite view, {date}",
-  "news.sat.policy": "NASA: data use policy (free to use, NASA credited as the source)"
+  "news.sat.policy": "NASA: data use policy (free to use, NASA credited as the source)",
+
+  "videos.title": "Our videos",
+  "videos.intro": "Short videos to understand earthquakes and natural hazards, with their sources. They are also posted on Instagram.",
+  "videos.follow": "Follow @sismoatlas on Instagram",
+  "videos.onInstagram": "Watch on Instagram",
+  "videos.duration": "{s} s",
+  "videos.screen.ar": "on-screen text in Arabic",
+  "videos.screen.fr": "on-screen text in French",
+  "videos.screen.en": "on-screen text in English",
+  "videos.sources": "Sources:",
+  "videos.download": "Download the video",
+  "videos.note": "The videos are hosted on SismoAtlas: watching them here loads no Instagram tracker.",
+  "videos.home.title": "Our videos",
+  "videos.home.seeAll": "All videos",
+  "videos.inArticle": "Video"
 }
