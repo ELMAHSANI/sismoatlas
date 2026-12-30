@@ -1,12 +1,15 @@
 ---
 /**
  * Accueil. Sections (CLAUDE.md §5) :
- *  1. Séismes au Maroc (phase 4)   2. Grands séismes dans le monde (phase 5)   3. Derniers articles et rapports
+ *  1. Séismes au Maroc (phase 4)   2. Grands séismes dans le monde (phase 5)   3. Nos vidéos (reels @sismoatlas)
+ *  4. Derniers articles et rapports
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LiveSection from '../../components/live/LiveSection.astro';
 import WorldSection from '../../components/world/WorldSection.astro';
 import EntryCard from '../../components/EntryCard.astro';
+import ReelPlayer from '../../components/ReelPlayer.astro';
+import { INSTAGRAM_URL, VIDEOS } from '../../data/videos';
 import type { Lang } from '../../i18n/config';
 import { langStaticPaths, routePath, useTranslations } from '../../i18n/utils';
 import { entrySlug, getByLang, type ArticleCollection } from '../../lib/content';
@@ -32,6 +35,25 @@ const latest = (
   <LiveSection lang={lang} />
 
   <WorldSection lang={lang} />
+
+  {
+    VIDEOS.length > 0 && (
+      <section class="container home-section" aria-labelledby="videos-title">
+        <h2 id="videos-title">{t('videos.home.title')}</h2>
+        <ul class="home-reels">
+          {VIDEOS.slice(0, 3).map((v) => (
+            <li>
+              <ReelPlayer lang={lang} video={v} showDescription={false} />
+            </li>
+          ))}
+        </ul>
+        <p class="home-reels-links">
+          <a href={routePath(lang, 'videos')}>{t('videos.home.seeAll')} <span class="flip-rtl" aria-hidden="true">→</span></a>
+          <a href={INSTAGRAM_URL} rel="noopener" target="_blank">{t('videos.follow')}</a>
+        </p>
+      </section>
+    )
+  }
 
   <section class="container home-section" aria-labelledby="latest-title">
     <h2 id="latest-title">{t('home.latest.title')}</h2>
@@ -84,5 +106,33 @@ const latest = (
   }
   .home-section h2 {
     margin-block-end: var(--space-2);
+  }
+  /* Reels : défilement horizontal sur mobile, grille de 3 sur grand écran */
+  .home-reels {
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-4);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(13rem, 70%);
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block-end: var(--space-2);
+  }
+  .home-reels > li {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .home-reels {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+  .home-reels-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
   }
 </style>
