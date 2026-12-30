@@ -16,7 +16,8 @@ import ar from '../../../i18n/ar.json';
 import en from '../../../i18n/en.json';
 import { utcTime } from '../../../lib/quake';
 import { NEWS_TYPES, newsItemHtml, parseNews, splitNews, type NewsEvent } from '../../../lib/news';
-import { buildFeed, frontHtml } from '../../../lib/news-front';
+import { buildFeed, frontHtml, type FeedItem } from '../../../lib/news-front';
+import { entrySlug, getByLang } from '../../../lib/content';
 import { mapDefs } from '../../../lib/news-server';
 import '../../../styles/news-shared.css';
 import { fromFeature, type Quake } from '../../../lib/quake';
@@ -54,7 +55,24 @@ const more = {
   gdacs: '#news-morocco-title',
   article: routePath(lang, 'news', 'event'),
 };
-const front = frontHtml(buildFeed(events, live, worldQuakes, lang, tt), lang, tt, false, more);
+// Articles de la rédaction mis à la une (champ `une`) : en tête du carrousel jusqu'à leur date de fin
+const pinned: FeedItem[] = (await getByLang('articles', lang))
+  .filter((e) => e.data.une)
+  .map((e) => ({
+    id: `a-${entrySlug(e)}`,
+    kind: 'editorial' as const,
+    type: 'ED' as const,
+    time: e.data.date.toISOString(),
+    title: e.data.title,
+    detail: e.data.une!.place ?? '',
+    source: 'SismoAtlas',
+    href: routePath(lang, 'articles', entrySlug(e)),
+    until: e.data.une!.until.toISOString(),
+    lat: e.data.une!.lat,
+    lon: e.data.une!.lon,
+    src: {},
+  }));
+const front = frontHtml(buildFeed(events, live, worldQuakes, lang, tt), lang, tt, false, more, Date.now(), pinned);
 
 const dicts = { fr, ar, en } as Record<Lang, Record<string, string>>;
 const dict = Object.fromEntries(
@@ -132,6 +150,7 @@ const levels = ['red', 'orange', 'green'] as const;
 
     <script type="application/json" id="news-i18n" set:html={JSON.stringify(dict)} />
     <script type="application/json" id="news-data" set:html={JSON.stringify(events).replaceAll('<', '\\u003c')} />
+    <script type="application/json" id="news-pinned" set:html={JSON.stringify(pinned).replaceAll('<', '\\u003c')} />
   </div>
 </BaseLayout>
 
@@ -452,6 +471,9 @@ const levels = ['red', 'orange', 'green'] as const;
   }
   .nf-tag--gdacs {
     background: #1c7ed6;
+  }
+  .nf-tag--editorial {
+    background: #862e9c;
   }
   .nf-cards {
     display: grid;
