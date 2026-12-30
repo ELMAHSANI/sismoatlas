@@ -14,12 +14,28 @@ import type { FeedItem, FeedKind } from './news-feed';
 const RANK: Record<string, number> = { red: 4, orange: 3, yellow: 2, green: 1 };
 const DAY = 86_400_000;
 
-/** Événements mis en avant : niveau d'alerte d'abord, puis le Maroc, puis le plus récent (7 derniers jours). */
+/** Seuil d'un séisme au Maroc mis en tête de la une (les plus petits restent dans le fil et la colonne Maroc). */
+const MOROCCO_HEADLINE_MAG = 4;
+
+/** Séisme marquant : grand séisme mondial (M ≥ 6, flux USGS) ou séisme au Maroc de magnitude 4 ou plus. */
+function isHeadlineQuake(i: FeedItem): boolean {
+  if (i.kind === 'world') return true;
+  return i.kind === 'morocco' && (i.src.live?.mag ?? 0) >= MOROCCO_HEADLINE_MAG;
+}
+
+/**
+ * Événements mis en avant (7 derniers jours) : d'abord les séismes marquants des dernières 48 h, du plus récent
+ * au plus ancien ; puis le reste, niveau d'alerte d'abord, puis le Maroc, puis le plus récent.
+ */
 export function rankedItems(items: FeedItem[], now = Date.now()): FeedItem[] {
-  const recent = items.filter((i) => now - new Date(i.time).getTime() <= 7 * DAY);
+  const age = (i: FeedItem) => now - new Date(i.time).getTime();
+  const recent = items.filter((i) => age(i) <= 7 * DAY);
+  const pool = recent.length ? recent : items;
+  const head = pool.filter((i) => isHeadlineQuake(i) && age(i) <= 2 * DAY).sort((a, b) => b.time.localeCompare(a.time));
   // Une sécheresse dure des mois : elle passe après les événements soudains de même niveau
   const score = (i: FeedItem) => (RANK[i.alert ?? ''] ?? 0) + (i.local ? 1.5 : 0) - (i.type === 'DR' ? 1.5 : 0);
-  return [...(recent.length ? recent : items)].sort((a, b) => score(b) - score(a) || b.time.localeCompare(a.time));
+  const rest = pool.filter((i) => !head.includes(i)).sort((a, b) => score(b) - score(a) || b.time.localeCompare(a.time));
+  return [...head, ...rest];
 }
 
 const LOCALES: Record<Lang, string> = { fr: 'fr-MA', ar: 'ar-MA-u-nu-latn', en: 'en-GB' };
