@@ -68,8 +68,11 @@ const ICONS: Record<NewsType, string> = {
   WF: svg('<path d="M12 22c4 0 7-2.7 7-6.5 0-3-2-5.5-4-7.5 0 2.5-1.5 4-3 4 0-3-1-6-4-9 0 4-3 6.5-3 10.5C5 18.3 8 22 12 22z"/>'),
 };
 
-export function newsIcon(type: NewsType, size = 22): string {
-  return ICONS[type].replaceAll('SIZE', String(size));
+/** Icône d'un article de la rédaction mis à la une (page de texte). */
+const EDITORIAL_ICON = svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>');
+
+export function newsIcon(type: NewsType | 'ED', size = 22): string {
+  return (type === 'ED' ? EDITORIAL_ICON : ICONS[type]).replaceAll('SIZE', String(size));
 }
 
 // ---------------------------------------------------------------- textes

@@ -7,13 +7,13 @@ import { DEFAULT_MIN_MAG, formatMag, quakePlace, type Lang, type Quake, type T }
 import { countryCode, countryName, type WorldQuake } from './world';
 import { severityText, titleText, type NewsEvent, type NewsType } from './news';
 
-export type FeedKind = 'morocco' | 'world' | 'gdacs';
+export type FeedKind = 'morocco' | 'world' | 'gdacs' | 'editorial';
 type Level = 'green' | 'yellow' | 'orange' | 'red';
 
 export interface FeedItem {
   id: string;
   kind: FeedKind;
-  type: NewsType;
+  type: NewsType | 'ED'; // ED : article de la rédaction mis à la une
   time: string; // instant de l'événement, ou dernière mise à jour pour un événement qui dure
   title: string;
   detail: string;
@@ -21,6 +21,9 @@ export interface FeedItem {
   link?: string;
   source: string;
   local?: boolean; // concerne le Maroc et ses alentours
+  /** Article de la rédaction : adresse de sa page et fin de sa mise en avant (ISO). */
+  href?: string;
+  until?: string;
   lat?: number;
   lon?: number;
   /** Données d'origine, pour la page d'article */

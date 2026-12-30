@@ -55,7 +55,11 @@ function shortTime(iso: string, lang: Lang, client: boolean, now: number): strin
 const lvl = (i: FeedItem) => i.alert ?? 'none';
 const tag = (i: FeedItem, t: T) => `<span class="nf-tag nf-tag--${i.kind}">${esc(t(`news.kind.${i.kind}`))}</span>`;
 const open = (i: FeedItem, inner: string, cls = '') =>
-  i.link ? `<a class="${cls}" href="${esc(i.link)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
+  i.href
+    ? `<a class="${cls}" href="${esc(i.href)}">${inner}</a>`
+    : i.link
+      ? `<a class="${cls}" href="${esc(i.link)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<span class="${cls}">${inner}</span>`;
 
 function tickerHtml(items: FeedItem[], lang: Lang, t: T, client: boolean, now: number): string {
   const list = items.slice(0, 10);
@@ -90,7 +94,13 @@ export function leadImage(i: FeedItem, t: T): string {
   return satFigureHtml(v, { alt: t('news.art.mapLabel', { title: i.title }), color: ALERT_COLOR[i.alert ?? 'none'], lat: i.lat, lon: i.lon, fallback: map });
 }
 
-export const articleHref = (base: string, i: FeedItem) => `${base}#${encodeURIComponent(i.id)}`;
+/** Page de l'article : celle de la rédaction pour un article mis à la une, sinon l'article de l'événement. */
+export const articleHref = (base: string, i: FeedItem) => i.href ?? `${base}#${encodeURIComponent(i.id)}`;
+
+/** Articles de la rédaction encore mis en avant à l'instant `now`, du plus récent au plus ancien. */
+export function activePinned(pinned: FeedItem[], now = Date.now()): FeedItem[] {
+  return pinned.filter((i) => !i.until || new Date(i.until).getTime() > now).sort((a, b) => b.time.localeCompare(a.time));
+}
 
 function slideHtml(i: FeedItem, n: number, total: number, lang: Lang, t: T, client: boolean, base: string): string {
   const when =
@@ -194,9 +204,21 @@ function columnHtml(kind: FeedKind, items: FeedItem[], lang: Lang, t: T, client:
   </section>`;
 }
 
-/** Toute la partie haute. `more` : liens « tout voir » de chaque flux. */
-export function frontHtml(items: FeedItem[], lang: Lang, t: T, client: boolean, more: Record<FeedKind | 'article', string>, now = Date.now()): string {
-  const top = rankedItems(items, now);
+/**
+ * Toute la partie haute. `more` : liens « tout voir » de chaque flux. `pinned` : articles de la rédaction mis à la
+ * une (champ `une` des articles), placés en tête du carrousel tant que leur date de fin n'est pas passée ; ils
+ * n'entrent ni dans le bandeau, ni dans le fil d'info, ni dans les trois flux.
+ */
+export function frontHtml(
+  items: FeedItem[],
+  lang: Lang,
+  t: T,
+  client: boolean,
+  more: Record<Exclude<FeedKind, 'editorial'> | 'article', string>,
+  now = Date.now(),
+  pinned: FeedItem[] = [],
+): string {
+  const top = [...activePinned(pinned, now), ...rankedItems(items, now)];
   const slides = top.slice(0, 10);
   const cards = top.slice(1, 5);
   return `${tickerHtml(items, lang, t, client, now)}
