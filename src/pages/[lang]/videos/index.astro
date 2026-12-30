@@ -1,0 +1,82 @@
+---
+/** Page « Vidéos » : les reels de SismoAtlas, hébergés sur le site, avec renvoi vers Instagram (@sismoatlas). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReelPlayer from '../../../components/ReelPlayer.astro';
+import type { Lang } from '../../../i18n/config';
+import { langStaticPaths, useTranslations } from '../../../i18n/utils';
+import { INSTAGRAM_URL, VIDEOS } from '../../../data/videos';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+// Données structurées : aide Google à afficher ces vidéos dans ses résultats.
+const abs = (p: string) => new URL(p, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: VIDEOS.map((v, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'VideoObject',
+      name: v.title[lang],
+      description: v.description[lang],
+      thumbnailUrl: [abs(v.poster)],
+      uploadDate: `${v.date}T12:00:00Z`,
+      duration: `PT${v.duration}S`,
+      contentUrl: abs(v.src),
+      inLanguage: v.screenLang,
+      publisher: { '@type': 'Organization', name: 'SismoAtlas', url: abs('/') },
+    },
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={t('videos.title')} description={t('videos.intro')} image={VIDEOS[0]?.poster}>
+  <section class="container page">
+    <header class="page-header">
+      <h1>{t('videos.title')}</h1>
+      <p class="lead">{t('videos.intro')}</p>
+      <a class="follow" href={INSTAGRAM_URL} rel="noopener" target="_blank">{t('videos.follow')}</a>
+    </header>
+    <ul class="reel-grid">
+      {
+        VIDEOS.map((v) => (
+          <li>
+            <ReelPlayer lang={lang} video={v} headingLevel="h2" />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted note">{t('videos.note')}</p>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>
+
+<style>
+  .lead {
+    max-width: 42rem;
+  }
+  .follow {
+    display: inline-block;
+    margin-block-start: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .reel-grid {
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-6);
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+  .note {
+    font-size: var(--fs-sm);
+  }
+</style>
