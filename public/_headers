@@ -10,6 +10,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Vidéos (reels) : fichiers stables, cache d'un mois
+/videos/*
+  Cache-Control: public, max-age=2592000
+
 # Service worker : toujours revalidé, pour que les mises à jour du guide arrivent vite
 /sw.js
   Cache-Control: no-cache
