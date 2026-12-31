@@ -6,8 +6,8 @@
 name: Reconstruction quotidienne
 
 on:
-  schedule:
-    - cron: "15 5 * * *" # 05:15 UTC
+  # Lancée chaque jour à 05:15 UTC par le Worker Cloudflare « sismoatlas-declencheur » (le cron GitHub partait
+  # avec 6 à 9 h de retard) ; reste lançable à la main.
   workflow_dispatch:
 
 permissions:
