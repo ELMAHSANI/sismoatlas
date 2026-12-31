@@ -99,7 +99,10 @@ export const articleHref = (base: string, i: FeedItem) => i.href ?? `${base}#${e
 
 /** Articles de la rédaction encore mis en avant à l'instant `now`, du plus récent au plus ancien. */
 export function activePinned(pinned: FeedItem[], now = Date.now()): FeedItem[] {
-  return pinned.filter((i) => !i.until || new Date(i.until).getTime() > now).sort((a, b) => b.time.localeCompare(a.time));
+  // Plus récent d'abord ; à date égale, celui dont la mise en avant finit le plus tôt passe devant.
+  return pinned
+    .filter((i) => !i.until || new Date(i.until).getTime() > now)
+    .sort((a, b) => b.time.localeCompare(a.time) || (a.until ?? '').localeCompare(b.until ?? ''));
 }
 
 function slideHtml(i: FeedItem, n: number, total: number, lang: Lang, t: T, client: boolean, base: string): string {
