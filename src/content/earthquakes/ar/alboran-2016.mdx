@@ -1,21 +1,31 @@
 ---
 title: "زلزال البوران (2016)"
-description: "بطاقة حول زلزال بحر البوران في 25 يناير 2016، الذي شعر به سكان شمال المغرب."
+description: "زلزال بقوة 6,3 درجات في بحر البوران يوم 25 يناير 2016، شُعر به في كامل شمال المغرب: صدع الإدريسي، والأزمة الزلزالية، وصلتها بالحسيمة."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "ar"
 translationKey: "alboran-2016"
 category: "major-earthquake"
 tags:
-  - "Alboran"
-  - "Rif"
+  - "البوران"
+  - "الريف"
+  - "الحسيمة"
 references:
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.3, 25/01/2016 (us10004gy9)."
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.3, mer d'Alboran, 25/01/2016 (us10004gy9) : paramètres, mécanismes, répliques et résumé d'impact."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/us10004gy9"
+  - citation: "Gràcia E., Grevemeyer I., Bartolomé R., Perea H. et al. (2019). Earthquake crisis unveils the growth of an incipient continental fault system. Nature Communications 10, 3482."
+    doi: "10.1038/s41467-019-11064-5"
+  - citation: "Stich D., Martín R., Morales J., López-Comino J. Á. et al. (2020). Slip Partitioning in the 2016 Alboran Sea Earthquake Sequence (Western Mediterranean). Frontiers in Earth Science 8, 587356."
+    doi: "10.3389/feart.2020.587356"
+  - citation: "Kariche J., Meghraoui M., Timoulali Y., Çetin E. et al. (2017). The Al Hoceima earthquake sequence of 1994, 2004 and 2016: Stress transfer and poroelasticity in the Rif and Alboran Sea region. Geophysical Journal International 212(1), 42–53."
+    doi: "10.1093/gji/ggx385"
+  - citation: "Medina F., Cherkaoui T.-E. (2017). The South-Western Alboran Earthquake Sequence of January-March 2016 and Its Associated Coulomb Stress Changes. Open Journal of Earthquake Research 6(1), 35–54."
+    doi: "10.4236/ojer.2017.61002"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:us10004gy9"
 ---
@@ -23,20 +33,25 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. ملخص
 
-[À COMPLÉTER : résumé grand public en 5 lignes : séisme en mer, ressenti à Al Hoceima, Nador, Melilla et dans le sud de l'Espagne — traduction arabe]
+في 25 يناير 2016 على الساعة 4:22 فجرًا بتوقيت المغرب، وقع زلزال بقوة 6,3 درجات **في بحر البوران**، على بعد نحو خمسين كيلومترًا شمال-شمال شرق الحسيمة (USGS). وهو أقوى زلزال سُجّل على الإطلاق في هذه المنطقة (Gràcia وآخرون، 2019).
+
+ولأنه وقع في البحر، بقيت آثاره محدودة. ففي المغرب، توفي شخص بأزمة قلبية في الحسيمة، ولحقت أضرار طفيفة ببعض المباني في الناظور. وفي مليلية، أصيب 26 شخصًا على الأقل (USGS).
+
+وقد شُعر بالزلزال من الجديدة إلى وجدة، ومن طنجة إلى فاس، وكذلك في جنوب إسبانيا (USGS).
 
 <EventParams event="alboran-2016" shock="2016" />
 
 ## 2. السياق التكتوني
 
-[À COMPLÉTER : contexte de la mer d'Alboran : système de failles d'Al Idrissi, crise sismique 2016 ; références — traduction arabe]
+يقع بحر البوران، بين المغرب وإسبانيا، في **منطقة التماس بين الصفيحتين الإفريقية والأوراسية**. ويتوزع التشوه فيه على عدة صدوع، كثير منها تحت البحر (Gràcia وآخرون، 2019).
 
-<FigureTodo>Carte bathymétrique d'Alboran avec les failles et la séquence 2016 (source à citer) (légende à traduire en arabe)</FigureTodo>
+وقع زلزال 2016 على **منظومة صدوع الإدريسي**، التي تمتد نحو الساحل المغربي (Gràcia وآخرون، 2019؛ Medina وCherkaoui، 2017). وتُظهر مسوحات قاع البحر أن هذه المنظومة **فتية وفي طور النمو**: إذ تمتد أجزاؤها وتتصل فيما بينها (Gràcia وآخرون، 2019).
+
+ويندرج هذا الزلزال ضمن سلسلة: الحسيمة 1994، والحسيمة 2004، والبوران 2016، أي ثلاثة زلازل بقوة تتراوح بين 6 و6,4 درجات خلال 22 سنة، يبعد بعضها عن بعض نحو 25 كلم (Kariche وآخرون، 2017). راجع بطاقتنا حول [زلزالي الحسيمة](/ar/major-earthquakes/al-hoceima-2004/).
 
 ## 3. خريطة تفاعلية
 
@@ -46,22 +61,38 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="alboran-2016" shock="2016" />
 
-[À COMPLÉTER : interprétation : décrochement sénestre, faille d'Al Idrissi ; références — traduction arabe]
+الزلزال الرئيسي ناتج عن **انزلاق أفقي نحو اليسار**: انزلقت الكتلتان أفقيًا إحداهما بمحاذاة الأخرى على طول صدع الإدريسي (Gràcia وآخرون، 2019؛ Stich وآخرون، 2020).
 
-<FigureTodo>Sphère focale du séisme d'après la solution USGS (Mww) (légende à traduire en arabe)</FigureTodo>
+وقد انطلق من موضع ينعطف فيه الصدع، مما أدى أيضًا إلى ضغط القشرة محليًا (Stich وآخرون، 2020). وكانت البؤرة **قليلة العمق**، نحو 12 كلم حسب هيئة المسح الجيولوجي الأمريكية.
+
+وتشبه آليته آلية زلزال الحسيمة سنة 1994: الاتجاه نفسه شمال-شمال شرق – جنوب-جنوب غرب، والانزلاق نفسه نحو اليسار (Kariche وآخرون، 2017).
 
 ## 5. تسلسل الهزات الارتدادية
 
 <AftershockChart event="alboran-2016" shock="2016" days={60} />
 
-[À COMPLÉTER : description de la crise sismique (séismes précurseurs de 2016, répliques), paramètres d'Omori si calculés — traduction arabe]
+يتعلق الأمر **بأزمة زلزالية** حقيقية:
+
+- بدأت في **21 يناير 2016** بزلزال بقوة 5,1 درجات، قبل أربعة أيام من الزلزال الرئيسي (Stich وآخرون، 2020)؛
+- تلت الزلزالَ الرئيسي يوم 25 يناير هزاتٌ ارتدادية كثيرة، تجاوز عدد منها 5 درجات. وأقواها، بقوة 5,3، وقعت بعد اثنتي عشرة دقيقة من الهزة الرئيسية (USGS)؛
+- استمرت الأزمة بزلازل متوسطة **حتى شهر مارس** (Stich وآخرون، 2020).
+
+وخلافًا للهزة الرئيسية، كانت أقوى الهزات الارتدادية في الغالب **صدوعًا معكوسة** تركب فيها كتلة على أخرى (Stich وآخرون، 2020).
 
 ## 6. الشدة والأضرار
 
-[À COMPLÉTER : intensités ressenties au Maroc et en Espagne, dégâts éventuels, sources — traduction arabe]
+حسب هيئة المسح الجيولوجي الأمريكية، شُعر بالزلزال بشدة:
 
-<FigureTodo>Carte des témoignages « L'avez-vous ressenti ? » (EMSC) ou des intensités (source à citer) (légende à traduire en arabe)</FigureTodo>
+- **VI** في إمزورن؛
+- **V** في فاس والناظور ومليلية؛
+- **III** في الدار البيضاء وتطوان وجبل طارق.
+
+وفي مليلية، تضررت مبانٍ وانقطع الهاتف والكهرباء (USGS).
 
 ## 7. الدروس المستخلصة
 
-[À COMPLÉTER : enseignements : séismes en mer, réseau d'observation, risque tsunami en Alboran — traduction arabe]
+- **الخطر قد يأتي من البحر أيضًا.** قد يهتز شمال المغرب بزلازل مركزها في عرض البحر. وصدع الإدريسي، الذي ما زال في طور النمو، قادر على إحداث زلازل كبيرة (Gràcia وآخرون، 2019).
+- **الزلازل يؤثر بعضها في بعض.** تشير عدة دراسات إلى أن زلزالي 1994 و2004 راكما إجهادات ربما ساعدت على حدوث زلزال 2016 (Medina وCherkaoui، 2017؛ Kariche وآخرون، 2017).
+- **قد يسبق زلزالٌ زلزالًا أقوى منه.** سنة 2016، سبق زلزالُ 21 يناير بقوة 5,1 درجات الهزةَ الرئيسية بأربعة أيام. ولا يمكن معرفة ذلك في حينه: بعد زلزال محسوس، ابقَ يقظًا خلال الأيام التالية.
+
+لمعرفة كيفية التصرف أثناء الزلزال، راجع [دليل السلامة](/ar/safety-guide/).
