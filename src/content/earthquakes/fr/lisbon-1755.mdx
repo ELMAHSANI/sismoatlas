@@ -1,7 +1,8 @@
 ---
 title: "Séisme de Lisbonne (1755) : effets au Maroc"
-description: "Fiche sur le séisme et le tsunami du 1er novembre 1755 et leurs effets sur les côtes marocaines."
+description: "Le séisme et le tsunami du 1er novembre 1755 : le plus destructeur connu sur les côtes marocaines, de Tanger à Agadir, et ce qu'il nous apprend sur le risque de tsunami."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "fr"
 translationKey: "lisbon-1755"
@@ -11,30 +12,39 @@ tags:
   - "tsunami"
   - "historique"
 references:
+  - citation: "Kaabouben F., Baptista M. A., Iben Brahim A., El Mouraouah A. et al. (2009). On the Moroccan tsunami catalogue. Natural Hazards and Earth System Sciences 9(4), 1227–1236."
+    doi: "10.5194/nhess-9-1227-2009"
+  - citation: "Blanc P.-L. (2009). Earthquakes and tsunami in November 1755 in Morocco: a different reading of contemporaneous documentary sources. Natural Hazards and Earth System Sciences 9(3), 725–738."
+    doi: "10.5194/nhess-9-725-2009"
+  - citation: "Matias L. M., Cunha T., Annunziato A., Baptista M. A. et al. (2013). Tsunamigenic earthquakes in the Gulf of Cadiz: fault model and recurrence. Natural Hazards and Earth System Sciences 13(1), 1–13."
+    doi: "10.5194/nhess-13-1-2013"
+  - citation: "Benchekroun S., Omira R., Baptista M. A., El Mouraouah A. et al. (2015). Tsunami impact and vulnerability in the harbour area of Tangier, Morocco. Geomatics, Natural Hazards and Risk 6(8), 718–740."
+    doi: "10.1080/19475705.2013.858373"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds: []
 ---
 import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Résumé
 
-[À COMPLÉTER : résumé grand public en 5 lignes : le séisme le plus fort du catalogue, tsunami sur les côtes marocaines]
+Le 1er novembre 1755, vers 10 h 15 du matin, un très grand séisme s'est produit dans l'océan Atlantique, au sud-ouest du Portugal (Peláez et al., 2007). Sa magnitude, estimée d'après les dégâts décrits à l'époque, est d'environ **8,5 à 8,7** : c'est le séisme le plus fort du catalogue des séismes marocains (Kaabouben et al., 2009 ; Peláez et al., 2007).
+
+Il a provoqué un **tsunami**, le plus destructeur connu au Maroc. Les vagues ont frappé la côte atlantique de Tanger à Agadir : ports dévastés, bateaux détruits, nombreuses victimes (Kaabouben et al., 2009).
 
 <EventParams event="lisbon-1755" shock="1755" />
 
 ## 2. Contexte tectonique
 
-[À COMPLÉTER : contexte : golfe de Cadix, zone de Gorringe / Cap Saint-Vincent, débat sur la source ; références]
+Le séisme s'est produit sur la **limite entre les plaques africaine et eurasienne**, qui passe au large du Portugal et dans le golfe de Cadix, entre les Açores et Gibraltar (Matias et al., 2013).
 
-<FigureTodo>Carte des sources proposées pour le séisme de 1755 (source à citer)</FigureTodo>
+Plusieurs grandes failles sous-marines actives y ont été cartographiées : failles du Marquês de Pombal, du Fer à cheval (Horseshoe), du banc de Gorringe, du banc de Portimão, entre autres (Matias et al., 2013).
 
 ## 3. Carte interactive
 
@@ -44,22 +54,33 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="lisbon-1755" shock="1755" />
 
-[À COMPLÉTER : mécanisme : séisme pré-instrumental, aucune solution instrumentale ; résumer les hypothèses publiées]
+En 1755, il n'existait aucun sismographe : on ne connaît donc pas le mécanisme de ce séisme par des mesures. Sa magnitude a été calculée à partir des dégâts décrits dans les archives (Peláez et al., 2007).
 
-<FigureTodo>Schéma des hypothèses de source (source à citer)</FigureTodo>
+La faille responsable reste **débattue** : plusieurs sources ont été proposées, au large du Portugal ou dans le golfe de Cadix (Kaabouben et al., 2009 ; Matias et al., 2013).
 
 ## 5. Séquence de répliques
 
 <AftershockChart event="lisbon-1755" shock="1755" />
 
-[À COMPLÉTER : répliques : aucune donnée instrumentale ; mentionner les témoignages historiques si disponibles]
+Aucun enregistrement instrumental n'existe pour cette époque. Attention à une confusion fréquente : le **18 et 19 novembre 1755**, un autre séisme, d'origine rifaine, a frappé le nord du Maroc. Certains récits anciens ont mélangé les dégâts des deux séismes (Blanc, 2009).
 
 ## 6. Intensités et dégâts
 
-[À COMPLÉTER : effets au Maroc : villes côtières touchées par le tsunami (Tanger, Asilah, Larache, Salé, Rabat, Safi, Agadir…), témoignages historiques, sources (catalogues de tsunamis, archives)]
+Les témoignages de l'époque décrivent de lourds dégâts dans les villes côtières de **Tanger, Asilah, Larache, Mehdia, Salé, Rabat, El Jadida (Mazagan), Safi et Agadir** (Kaabouben et al., 2009). Selon ces récits :
 
-<FigureTodo>Carte des effets du tsunami sur les côtes marocaines (source à citer)</FigureTodo>
+- la mer est entrée jusqu'à environ **2 km à l'intérieur des terres** par endroits et a franchi certains remparts ;
+- à **Asilah**, l'eau a recouvert la moitié de la ville et un navire anglais a été projeté dans la ville ;
+- à **Salé**, la mer a inondé toutes les rues ;
+- à **Rabat**, deux cents personnes se seraient noyées ;
+- à **Safi**, la mer a atteint la mosquée, à environ 1,5 km du rivage ;
+- dans les ports de Safi et d'Agadir, la mer est restée agitée de 10 h à 18 h (Kaabouben et al., 2009).
+
+**Les hauteurs de vagues restent discutées.** Certains récits donnent 15 m à Tanger et à Safi, voire 22,5 m à El Jadida (Kaabouben et al., 2009). Après une relecture critique des documents d'époque, Blanc (2009) estime que ces chiffres sont exagérés et que le tsunami n'a probablement pas dépassé **2,5 m** au-dessus de la marée sur les côtes marocaines. Il note aussi que les dégâts attribués au séisme du 1er novembre à Fès, Meknès et Marrakech ont été surestimés.
 
 ## 7. Enseignements
 
-[À COMPLÉTER : enseignements : risque tsunami sur la côte atlantique marocaine, systèmes d'alerte]
+- **Le Maroc est exposé aux tsunamis.** Avec deux façades maritimes, il est le pays d'Afrique de l'Ouest le plus exposé à ce risque (Kaabouben et al., 2009).
+- **Un tel événement peut se reproduire.** Le golfe de Cadix reste reconnu comme une source possible de grands séismes et tsunamis (Matias et al., 2013). À Tanger, une modélisation d'un grand tsunami indique que plus de 4,5 km² de la zone côtière pourraient être inondés, avec des hauteurs d'eau de 0,5 m à plus de 6 m (Benchekroun et al., 2015).
+- **L'alerte, c'est d'abord la secousse.** Au bord de la mer, si la secousse est forte ou longue, il faut s'éloigner de la côte vers un endroit élevé, sans attendre d'alerte officielle.
+
+Pour les bons réflexes, consultez notre [guide de sécurité](/fr/safety-guide/).

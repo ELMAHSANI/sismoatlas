@@ -1,40 +1,50 @@
 ---
 title: "Lisbon earthquake (1755): effects in Morocco"
-description: "Page on the earthquake and tsunami of 1 November 1755 and their effects on the Moroccan coast."
+description: "The earthquake and tsunami of 1 November 1755: the most destructive known on the Moroccan coast, from Tangier to Agadir, and what it teaches us about tsunami risk."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "en"
 translationKey: "lisbon-1755"
 category: "major-earthquake"
 tags:
-  - "Lisbonne"
+  - "Lisbon"
   - "tsunami"
-  - "historique"
+  - "historical"
 references:
+  - citation: "Kaabouben F., Baptista M. A., Iben Brahim A., El Mouraouah A. et al. (2009). On the Moroccan tsunami catalogue. Natural Hazards and Earth System Sciences 9(4), 1227–1236."
+    doi: "10.5194/nhess-9-1227-2009"
+  - citation: "Blanc P.-L. (2009). Earthquakes and tsunami in November 1755 in Morocco: a different reading of contemporaneous documentary sources. Natural Hazards and Earth System Sciences 9(3), 725–738."
+    doi: "10.5194/nhess-9-725-2009"
+  - citation: "Matias L. M., Cunha T., Annunziato A., Baptista M. A. et al. (2013). Tsunamigenic earthquakes in the Gulf of Cadiz: fault model and recurrence. Natural Hazards and Earth System Sciences 13(1), 1–13."
+    doi: "10.5194/nhess-13-1-2013"
+  - citation: "Benchekroun S., Omira R., Baptista M. A., El Mouraouah A. et al. (2015). Tsunami impact and vulnerability in the harbour area of Tangier, Morocco. Geomatics, Natural Hazards and Risk 6(8), 718–740."
+    doi: "10.1080/19475705.2013.858373"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds: []
 ---
 import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Summary
 
-[À COMPLÉTER : résumé grand public en 5 lignes : le séisme le plus fort du catalogue, tsunami sur les côtes marocaines — traduction anglaise]
+On 1 November 1755, at about 10:15 a.m., a very large earthquake occurred in the Atlantic Ocean, south-west of Portugal (Peláez et al., 2007). Its magnitude, estimated from the damage described at the time, is about **8.5 to 8.7**: it is the strongest earthquake in the catalogue of Moroccan earthquakes (Kaabouben et al., 2009; Peláez et al., 2007).
+
+It triggered a **tsunami**, the most destructive known in Morocco. The waves struck the Atlantic coast from Tangier to Agadir: harbours devastated, boats destroyed, many victims (Kaabouben et al., 2009).
 
 <EventParams event="lisbon-1755" shock="1755" />
 
 ## 2. Tectonic setting
 
-[À COMPLÉTER : contexte : golfe de Cadix, zone de Gorringe / Cap Saint-Vincent, débat sur la source ; références — traduction anglaise]
+The earthquake occurred on the **boundary between the African and Eurasian plates**, which runs off Portugal and through the Gulf of Cadiz, between the Azores and Gibraltar (Matias et al., 2013).
 
-<FigureTodo>Carte des sources proposées pour le séisme de 1755 (source à citer) (légende à traduire en anglais)</FigureTodo>
+Several large active submarine faults have been mapped there, including the Marquês de Pombal, Horseshoe, Gorringe Bank and Portimão Bank faults (Matias et al., 2013).
 
 ## 3. Interactive map
 
@@ -44,22 +54,33 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="lisbon-1755" shock="1755" />
 
-[À COMPLÉTER : mécanisme : séisme pré-instrumental, aucune solution instrumentale ; résumer les hypothèses publiées — traduction anglaise]
+In 1755 there were no seismographs, so the mechanism of this earthquake is not known from measurements. Its magnitude was calculated from the damage described in the archives (Peláez et al., 2007).
 
-<FigureTodo>Schéma des hypothèses de source (source à citer) (légende à traduire en anglais)</FigureTodo>
+The causative fault is still **debated**: several sources have been proposed, off Portugal or in the Gulf of Cadiz (Kaabouben et al., 2009; Matias et al., 2013).
 
 ## 5. Aftershock sequence
 
 <AftershockChart event="lisbon-1755" shock="1755" />
 
-[À COMPLÉTER : répliques : aucune donnée instrumentale ; mentionner les témoignages historiques si disponibles — traduction anglaise]
+No instrumental records exist for this period. Beware of a common confusion: on **18 and 19 November 1755**, another earthquake, originating in the Rif, struck northern Morocco. Some old accounts mixed up the damage from the two earthquakes (Blanc, 2009).
 
 ## 6. Intensities and damage
 
-[À COMPLÉTER : effets au Maroc : villes côtières touchées par le tsunami (Tanger, Asilah, Larache, Salé, Rabat, Safi, Agadir…), témoignages historiques, sources (catalogues de tsunamis, archives) — traduction anglaise]
+Accounts from the time describe heavy damage in the coastal towns of **Tangier, Asilah, Larache, Mehdia, Salé, Rabat, El Jadida (Mazagan), Safi and Agadir** (Kaabouben et al., 2009). According to these accounts:
 
-<FigureTodo>Carte des effets du tsunami sur les côtes marocaines (source à citer) (légende à traduire en anglais)</FigureTodo>
+- the sea went up to about **2 km inland** in places and overtopped some city walls;
+- in **Asilah**, the water covered half the town and an English ship was thrown into the town;
+- in **Salé**, the sea flooded all the streets;
+- in **Rabat**, two hundred people reportedly drowned;
+- in **Safi**, the sea reached the mosque, about 1.5 km from the shore;
+- in the harbours of Safi and Agadir, the sea stayed rough from 10 a.m. to 6 p.m. (Kaabouben et al., 2009).
+
+**Wave heights are still debated.** Some accounts give 15 m in Tangier and Safi, and even 22.5 m in El Jadida (Kaabouben et al., 2009). After a critical rereading of contemporary documents, Blanc (2009) considers these figures exaggerated and the tsunami probably did not exceed **2.5 m** above the tide on the Moroccan coast. He also notes that the damage attributed to the 1 November earthquake in Fez, Meknes and Marrakesh has been overestimated.
 
 ## 7. Lessons learned
 
-[À COMPLÉTER : enseignements : risque tsunami sur la côte atlantique marocaine, systèmes d'alerte — traduction anglaise]
+- **Morocco is exposed to tsunamis.** With two coastlines, it is the West African country most exposed to this risk (Kaabouben et al., 2009).
+- **Such an event can happen again.** The Gulf of Cadiz is still recognised as a possible source of large earthquakes and tsunamis (Matias et al., 2013). In Tangier, modelling of a large tsunami shows that more than 4.5 km² of the coastal area could be flooded, with water depths from 0.5 m to more than 6 m (Benchekroun et al., 2015).
+- **The shaking is the first warning.** At the seaside, if the shaking is strong or long, move away from the coast to high ground without waiting for an official warning.
+
+For the right reflexes, see our [safety guide](/en/safety-guide/).
