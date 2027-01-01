@@ -1,25 +1,38 @@
 ---
 title: "زلزالا الحسيمة (2004 و1994)"
-description: "بطاقة مرجعية حول زلزالي الحسيمة في 24 فبراير 2004 و26 ماي 1994 بمنطقة الريف."
+description: "زلزالا 24 فبراير 2004 (بقوة 6,4 و628 قتيلًا) و26 ماي 1994 في الريف: الحصيلة، والصدوع المسؤولة، والهزات الارتدادية، والدروس المستخلصة."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "ar"
 translationKey: "al-hoceima-2004"
 category: "major-earthquake"
 tags:
-  - "Rif"
-  - "Al Hoceima"
+  - "الريف"
+  - "الحسيمة"
 references:
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.4, 24/02/2004 (usp000cmxe) : paramètres, mécanismes et résumé d'impact."
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp000cmxe"
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.0, 26/05/1994 (usp0006d5q) : paramètres, mécanismes et résumé d'impact."
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp0006d5q"
+  - citation: "Stich D., Mancilla F., Baumont D., Morales J. (2005). Source analysis of the Mw 6.3 2004 Al Hoceima earthquake (Morocco) using regional apparent source time functions. Journal of Geophysical Research: Solid Earth 110(B6)."
+    doi: "10.1029/2004JB003366"
+  - citation: "Biggs J., Bergman E., Emmerson B., Funning G. et al. (2006). Fault identification for buried strike-slip earthquakes using InSAR: The 1994 and 2004 Al Hoceima, Morocco earthquakes. Geophysical Journal International 166(3), 1347–1362."
+    doi: "10.1111/j.1365-246X.2006.03071.x"
+  - citation: "Cakir Z. et al. (2006). Surface Deformation Associated with the Mw 6.4, 24 February 2004 Al Hoceima, Morocco, Earthquake Deduced from InSAR: Implications for the Active Tectonics along North Africa. Bulletin of the Seismological Society of America 96(1), 59–68."
+    doi: "10.1785/0120050108"
+  - citation: "Akoglu A., Cakir Z., Meghraoui M., Belabbes S. et al. (2006). The 1994–2004 Al Hoceima (Morocco) earthquake sequence: Conjugate fault ruptures deduced from InSAR. Earth and Planetary Science Letters 252(3-4), 467–480."
+    doi: "10.1016/j.epsl.2006.10.010"
+  - citation: "Hahou Y., Jabour N., Oukemeni D., El Wartiti M. et al. (2004). The Earthquake of 26 May 1994, Al Hoceima, Morocco: Intensity Distribution and Macroseismic Epicenter. Seismological Research Letters 75(1), 46–53."
+    doi: "10.1785/gssrl.75.1.46"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.4, 24/02/2004 (usp000cmxe)."
-    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp000cmxe"
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.0, 26/05/1994 (usp0006d5q)."
-    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp0006d5q"
+  - citation: "Banque mondiale (2020). Des bâtiments sûrs et durables pour renforcer la résilience urbaine : évaluation du cadre réglementaire marocain pour la prévention des risques dans l'aménagement du territoire et la construction (p. 8–10)."
+    url: "https://documents1.worldbank.org/curated/en/817371608754266923/pdf/Des-B%C3%A2timents-S%C3%BBrs-et-Durables-pour-Renforcer-la-R%C3%A9silience-Urbaine-%C3%89valuation-du-Cadre-R%C3%A9glementaire-Marocain-pour-la-Pr%C3%A9vention-des-Risques-dans-l-Am%C3%A9nagement-du-Territoire-et-la-Construction.pdf"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:usp000cmxe"
   - "usgs:usp0006d5q"
@@ -28,24 +41,29 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. ملخص
 
-[À COMPLÉTER : résumé grand public en 5 lignes : où, quand, quelle force, quelles conséquences (bilan humain sourcé), pourquoi deux séismes à dix ans d'intervalle — traduction arabe]
+في 24 فبراير 2004 على الساعة 2:27 فجرًا بتوقيت المغرب، ضرب زلزال بقوة 6,4 درجات منطقة الحسيمة في الريف، وفاجأ السكان وهم نيام (USGS).
+
+خلّف الزلزال **628 قتيلًا على الأقل و926 جريحًا**. وتهدّم نحو **2539 منزلًا**، وأصبح أكثر من 15 ألف شخص بلا مأوى، خاصة بين الحسيمة وإمزورن وبني عبد الله (USGS).
+
+وقبل ذلك بعشر سنوات، في 26 ماي 1994، كان زلزال أول بقوة 6,0 درجات قد ضرب المنطقة نفسها. وكان هذان الزلزالان، وقت إنجاز الدراسات، الأقوى في المغرب منذ قرن (Biggs وآخرون، 2006).
 
 <EventParams event="al-hoceima-2004" shock="2004" />
 
 ### زلزال 26 ماي 1994
 
+في 26 ماي 1994 على الساعة 8:26 صباحًا بالتوقيت المحلي، ضرب زلزال بقوة 6,0 درجات المنطقة نفسها (USGS؛ Hahou وآخرون، 2004). وتختلف الحصائل: تذكر هيئة المسح الجيولوجي الأمريكية جريحًا واحدًا، بينما تشير الدراسة الميدانية لـHahou وآخرين (2004) إلى وفاة شخصين. وكانت الأضرار كبيرة في المدينة والقرى المجاورة، خاصة في المنازل الحجرية ذات الأسقف الترابية الثقيلة، كما أصاب تساقط الصخور بعض الأحياء (Hahou وآخرون، 2004).
+
 <EventParams event="al-hoceima-2004" shock="1994" />
 
 ## 2. السياق التكتوني
 
-[À COMPLÉTER : contexte du Rif central et de la région d'Al Hoceima : convergence Afrique–Eurasie, failles en décrochement (orientation NNE-SSW / NW-SE), lien entre 1994 et 2004 ; références — traduction arabe]
+تقع الحسيمة في الطرف الشرقي لسلسلة الريف، ضمن **منطقة التماس المنتشرة بين الصفيحتين الإفريقية والأوراسية** (USGS). فلا يوجد هنا صدع كبير واحد، بل يتوزع التشوه على عدد كبير من الصدوع الأصغر.
 
-<FigureTodo>Schéma tectonique du Rif central avec les failles principales et les épicentres de 1994 et 2004 (source à citer) (légende à traduire en arabe)</FigureTodo>
+وتُظهر الزلازل الحديثة أن المنطقة تتمدد من الشرق إلى الغرب. ويتم هذا التمدد عبر صدوع عادية باتجاه شمال-جنوب، وعبر مجموعتين من **الصدوع الانزلاقية الأفقية** (تنزلق فيها الكتل أفقيًا)، باتجاه شمال غرب – جنوب شرق وشمال شرق – جنوب غرب (Cakir وآخرون، 2006).
 
 ## 3. خريطة تفاعلية
 
@@ -55,30 +73,46 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="al-hoceima-2004" shock="2004" />
 
+الزلزالان ناتجان عن **انزلاق أفقي** على صدوع شبه عمودية **مدفونة** لم تصل إلى السطح (Biggs وآخرون، 2006). ودام تمزق 2004 ما بين 5 و6 ثوانٍ، على مرحلتين تفصل بينهما نحو 3 ثوانٍ (Stich وآخرون، 2005).
+
+في هذا النوع من الزلازل، يصعب معرفة أيّ الصدعين المحتملين تحرّك، لأن الموجات الزلزالية وتشوه الأرض متماثلان تقريبًا (Biggs وآخرون، 2006). وبالنسبة لزلزال 2004، هناك قراءتان متعارضتان:
+
+- **حسب الموجات الزلزالية**، صدع باتجاه شمال-شمال شرق – جنوب-جنوب غرب، بانزلاق نحو اليسار (Stich وآخرون، 2005؛ وهيئة المسح الجيولوجي الأمريكية التي تعتمد أيضًا على الشقوق الملاحَظة على الأرض)؛
+- **حسب صور الرادار الفضائية (InSAR)**، صدع باتجاه شمال غرب – جنوب شرق، بانزلاق نحو اليمين (Biggs وآخرون، 2006؛ Cakir وآخرون، 2006).
+
+ويقترح Akoglu وآخرون (2006) أن زلزالي 1994 و2004 مزّقا صدعين **متقاطعين** في الاتجاه.
+
 ### زلزال 26 ماي 1994
 
 <FocalMechanisms event="al-hoceima-2004" shock="1994" />
 
-[À COMPLÉTER : interprétation : jeu en décrochement, choix du plan de faille probable (arguments : répliques, InSAR, publications) ; références — traduction arabe]
-
-<FigureTodo>Sphères focales (« beachballs ») des séismes de 1994 et 2004, d'après les solutions publiées (légende à traduire en arabe)</FigureTodo>
+بالنسبة لزلزال 1994، تصف هيئة المسح الجيولوجي الأمريكية انزلاقًا أفقيًا بمركّبة عادية صغيرة، دون تحديد مستوى الصدع الذي تحرّك. ولا تسمح بيانات الرادار بدورها بالحسم (Biggs وآخرون، 2006).
 
 ## 5. تسلسل الهزات الارتدادية
 
 <AftershockChart event="al-hoceima-2004" shock="2004" days={60} />
 
+تلت زلزالَ 2004 هزاتٌ ارتدادية كثيرة، بلغت أقواها المسجلة في كتالوجات USGS وEMSC قوة 5,1 درجات. وقد **قتلت عدة هزات ارتدادية ثلاثة أشخاص على الأقل** وهدمت مباني كانت قد تضررت من قبل (USGS): بعد الزلزال، لا تعد إلى مبنى متضرر.
+
 ### زلزال 26 ماي 1994
 
 <AftershockChart event="al-hoceima-2004" shock="1994" days={60} />
 
-[À COMPLÉTER : description de la séquence de 2004 : décroissance, plus fortes répliques, migration éventuelle ; paramètres de la loi d'Omori (p, c, K) s'ils sont calculés, avec la méthode — traduction arabe]
+بعد زلزال 1994، سجّل مختبر الجيوفيزياء الهزات الارتدادية طوال سنة تقريبًا، بمعدل نحو 1000 هزة في السنة (Hahou وآخرون، 2004).
 
 ## 6. الشدة والأضرار
 
-[À COMPLÉTER : intensité maximale observée (échelle et source), localités touchées, bilan humain et matériel avec sources officielles — traduction arabe]
+سنة 2004، بلغت الشدة القصوى **IX** في منطقة إمزورن – آيت قمرة (USGS). ولوحظت شقوق وانزلاقات أرضية بين أجدير وبني عبد الله، وسُجّل تسارع أفقي للأرض بلغ 0,24 g قرب إمزورن (USGS).
 
-<FigureTodo>Carte des intensités macrosismiques du séisme de 2004 (source à citer) (légende à traduire en arabe)</FigureTodo>
+وقد شُعر بالزلزال من تطوان إلى الناظور وجنوبًا حتى فاس، وكذلك في مليلية وجبل طارق وجزء كبير من جنوب إسبانيا حتى مدريد (USGS).
+
+سنة 1994 كما سنة 2004، تعود خطورة الأضرار أساسًا إلى **هشاشة البناء**: جدران من الحجر وأسقف مغطاة بتراب ثقيل. أما المباني الجيدة البناء فلم تتضرر سنة 1994 (Hahou وآخرون، 2004).
 
 ## 7. الدروس المستخلصة
 
-[À COMPLÉTER : enseignements : constructions, RPS 2000 (révision de 2011), préparation — traduction arabe]
+- **إنذار أول لم يكن كافيًا.** بعد عشر سنوات من زلزال 1994، ضرب زلزال 2004 المنطقة نفسها، وانهارت الأنواع نفسها من المباني.
+- **دخول ضابط البناء المضاد للزلازل حيز التطبيق.** صودق على ضابط البناء المضاد للزلازل **RPS 2000** سنة 2002، وطُبّق سنة 2004 بعد زلزال الحسيمة، ثم رُوجع سنة 2011 (البنك الدولي، 2020).
+- **نحو الوقاية.** منذ هذا الزلزال، شرع المغرب في الانتقال من منطق الإغاثة إلى منطق الوقاية من الكوارث (البنك الدولي، 2020).
+- **الهزات الارتدادية تقتل أيضًا.** تذكّر الوفيات التي تسببت فيها هزات 2004 الارتدادية بضرورة البقاء خارج المباني المتضررة.
+
+لمعرفة كيفية التصرف أثناء الزلزال وبعده، راجع [دليل السلامة](/ar/safety-guide/).

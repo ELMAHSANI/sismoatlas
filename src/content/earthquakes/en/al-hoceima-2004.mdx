@@ -1,7 +1,8 @@
 ---
 title: "Al Hoceima earthquakes (2004 and 1994)"
-description: "Reference page on the Al Hoceima earthquakes of 24 February 2004 and 26 May 1994, in the Rif."
+description: "The earthquakes of 24 February 2004 (magnitude 6.4, 628 deaths) and 26 May 1994 in the Rif: toll, faults involved, aftershocks and lessons learned."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "en"
 translationKey: "al-hoceima-2004"
@@ -10,16 +11,28 @@ tags:
   - "Rif"
   - "Al Hoceima"
 references:
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.4, 24/02/2004 (usp000cmxe) : paramètres, mécanismes et résumé d'impact."
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp000cmxe"
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.0, 26/05/1994 (usp0006d5q) : paramètres, mécanismes et résumé d'impact."
+    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp0006d5q"
+  - citation: "Stich D., Mancilla F., Baumont D., Morales J. (2005). Source analysis of the Mw 6.3 2004 Al Hoceima earthquake (Morocco) using regional apparent source time functions. Journal of Geophysical Research: Solid Earth 110(B6)."
+    doi: "10.1029/2004JB003366"
+  - citation: "Biggs J., Bergman E., Emmerson B., Funning G. et al. (2006). Fault identification for buried strike-slip earthquakes using InSAR: The 1994 and 2004 Al Hoceima, Morocco earthquakes. Geophysical Journal International 166(3), 1347–1362."
+    doi: "10.1111/j.1365-246X.2006.03071.x"
+  - citation: "Cakir Z. et al. (2006). Surface Deformation Associated with the Mw 6.4, 24 February 2004 Al Hoceima, Morocco, Earthquake Deduced from InSAR: Implications for the Active Tectonics along North Africa. Bulletin of the Seismological Society of America 96(1), 59–68."
+    doi: "10.1785/0120050108"
+  - citation: "Akoglu A., Cakir Z., Meghraoui M., Belabbes S. et al. (2006). The 1994–2004 Al Hoceima (Morocco) earthquake sequence: Conjugate fault ruptures deduced from InSAR. Earth and Planetary Science Letters 252(3-4), 467–480."
+    doi: "10.1016/j.epsl.2006.10.010"
+  - citation: "Hahou Y., Jabour N., Oukemeni D., El Wartiti M. et al. (2004). The Earthquake of 26 May 1994, Al Hoceima, Morocco: Intensity Distribution and Macroseismic Epicenter. Seismological Research Letters 75(1), 46–53."
+    doi: "10.1785/gssrl.75.1.46"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.4, 24/02/2004 (usp000cmxe)."
-    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp000cmxe"
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.0, 26/05/1994 (usp0006d5q)."
-    url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp0006d5q"
+  - citation: "Banque mondiale (2020). Des bâtiments sûrs et durables pour renforcer la résilience urbaine : évaluation du cadre réglementaire marocain pour la prévention des risques dans l'aménagement du territoire et la construction (p. 8–10)."
+    url: "https://documents1.worldbank.org/curated/en/817371608754266923/pdf/Des-B%C3%A2timents-S%C3%BBrs-et-Durables-pour-Renforcer-la-R%C3%A9silience-Urbaine-%C3%89valuation-du-Cadre-R%C3%A9glementaire-Marocain-pour-la-Pr%C3%A9vention-des-Risques-dans-l-Am%C3%A9nagement-du-Territoire-et-la-Construction.pdf"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:usp000cmxe"
   - "usgs:usp0006d5q"
@@ -28,24 +41,29 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Summary
 
-[À COMPLÉTER : résumé grand public en 5 lignes : où, quand, quelle force, quelles conséquences (bilan humain sourcé), pourquoi deux séismes à dix ans d'intervalle — traduction anglaise]
+On 24 February 2004 at 2:27 a.m. Morocco time, a magnitude 6.4 earthquake struck the Al Hoceima region in the Rif, catching residents in their sleep (USGS).
+
+It killed **at least 628 people and injured 926**. About **2,539 homes were destroyed** and more than 15,000 people were left homeless, mainly between Al Hoceima, Imzouren and Beni Abdallah (USGS).
+
+Ten years earlier, on 26 May 1994, a first magnitude 6.0 earthquake had already struck nearby. At the time of the studies, these two earthquakes were the largest to have occurred in Morocco in a century (Biggs et al., 2006).
 
 <EventParams event="al-hoceima-2004" shock="2004" />
 
-### The 26 May 1994 earthquake
+### The earthquake of 26 May 1994
+
+On 26 May 1994 at 8:26 a.m. local time, a magnitude 6.0 earthquake hit the same region (USGS; Hahou et al., 2004). Reported tolls differ: the USGS mentions one person injured, while the field study by Hahou et al. (2004) reports two deaths. Damage was heavy in the city and nearby villages, especially in stone houses with heavy earth roofs, and rockfalls hit some neighbourhoods (Hahou et al., 2004).
 
 <EventParams event="al-hoceima-2004" shock="1994" />
 
 ## 2. Tectonic setting
 
-[À COMPLÉTER : contexte du Rif central et de la région d'Al Hoceima : convergence Afrique–Eurasie, failles en décrochement (orientation NNE-SSW / NW-SE), lien entre 1994 et 2004 ; références — traduction anglaise]
+Al Hoceima lies at the eastern end of the Rif mountain belt, in the **diffuse boundary zone between the African and Eurasian plates** (USGS). There is no single major fault here: deformation is spread over many smaller faults.
 
-<FigureTodo>Schéma tectonique du Rif central avec les failles principales et les épicentres de 1994 et 2004 (source à citer) (légende à traduire en anglais)</FigureTodo>
+Recent earthquakes show that the region is stretching east–west. This extension takes place on north–south normal faults and on two sets of **strike-slip** faults (where blocks slide horizontally past each other), trending north-west to south-east and north-east to south-west (Cakir et al., 2006).
 
 ## 3. Interactive map
 
@@ -55,30 +73,46 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="al-hoceima-2004" shock="2004" />
 
-### The 26 May 1994 earthquake
+Both earthquakes were **strike-slip** events on near-vertical, **buried** faults that did not break the surface (Biggs et al., 2006). The 2004 rupture lasted 5 to 6 seconds, in two episodes about 3 seconds apart (Stich et al., 2005).
+
+For this type of earthquake, it is hard to tell which of the two possible faults moved, because seismic waves and ground deformation are almost symmetrical (Biggs et al., 2006). For 2004, two interpretations compete:
+
+- **from seismic waves**, a fault trending north-north-east to south-south-west, with left-lateral slip (Stich et al., 2005; USGS, which also relies on ground cracks);
+- **from satellite radar images (InSAR)**, a fault trending north-west to south-east, with right-lateral slip (Biggs et al., 2006; Cakir et al., 2006).
+
+Akoglu et al. (2006) suggest that the 1994 and 2004 earthquakes ruptured two **conjugate** faults, that is, faults with crossing orientations.
+
+### The earthquake of 26 May 1994
 
 <FocalMechanisms event="al-hoceima-2004" shock="1994" />
 
-[À COMPLÉTER : interprétation : jeu en décrochement, choix du plan de faille probable (arguments : répliques, InSAR, publications) ; références — traduction anglaise]
-
-<FigureTodo>Sphères focales (« beachballs ») des séismes de 1994 et 2004, d'après les solutions publiées (légende à traduire en anglais)</FigureTodo>
+For 1994, the USGS describes strike-slip faulting with a small normal component, without determining which fault plane moved. Radar data cannot settle the question either (Biggs et al., 2006).
 
 ## 5. Aftershock sequence
 
 <AftershockChart event="al-hoceima-2004" shock="2004" days={60} />
 
-### The 26 May 1994 earthquake
+The 2004 earthquake was followed by many aftershocks. The largest listed in the USGS and EMSC catalogues reached magnitude 5.1. Several aftershocks **killed at least three people** and destroyed previously weakened buildings (USGS): after an earthquake, do not go back into a damaged building.
+
+### The earthquake of 26 May 1994
 
 <AftershockChart event="al-hoceima-2004" shock="1994" days={60} />
 
-[À COMPLÉTER : description de la séquence de 2004 : décroissance, plus fortes répliques, migration éventuelle ; paramètres de la loi d'Omori (p, c, K) s'ils sont calculés, avec la méthode — traduction anglaise]
+After the 1994 earthquake, the geophysics laboratory recorded aftershocks for almost a year, at a rate of about 1,000 per year (Hahou et al., 2004).
 
 ## 6. Intensities and damage
 
-[À COMPLÉTER : intensité maximale observée (échelle et source), localités touchées, bilan humain et matériel avec sources officielles — traduction anglaise]
+In 2004, the maximum intensity reached **IX** in the Imzouren – Ait Kamra area (USGS). Ground cracks and landslides were observed between Ajdir and Beni Abdallah, and a horizontal ground acceleration of 0.24 g was recorded near Imzouren (USGS).
 
-<FigureTodo>Carte des intensités macrosismiques du séisme de 2004 (source à citer) (légende à traduire en anglais)</FigureTodo>
+The earthquake was felt from Tetouan to Nador and as far south as Fes, as well as in Melilla, Gibraltar and much of southern Spain, as far as Madrid (USGS).
+
+In 1994 as in 2004, the severity of the damage was mainly due to **fragile buildings**: stone walls and roofs covered with heavy earth. Well-built buildings suffered no damage in 1994 (Hahou et al., 2004).
 
 ## 7. Lessons learned
 
-[À COMPLÉTER : enseignements : constructions, RPS 2000 (révision de 2011), préparation — traduction anglaise]
+- **A first warning was not enough.** Ten years after the 1994 earthquake, the 2004 one struck the same region, and the same types of buildings collapsed.
+- **The earthquake-resistant code came into force.** Approved in 2002, the **RPS 2000** earthquake-resistant building code was applied in 2004, after the Al Hoceima earthquake, then revised in 2011 (World Bank, 2020).
+- **Towards prevention.** Since this earthquake, Morocco has begun shifting from emergency response towards disaster prevention (World Bank, 2020).
+- **Aftershocks kill too.** The deaths caused by the 2004 aftershocks are a reminder to stay out of damaged buildings.
+
+To learn how to react during and after an earthquake, see our [safety guide](/en/safety-guide/).
