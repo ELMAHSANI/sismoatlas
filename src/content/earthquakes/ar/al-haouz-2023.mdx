@@ -1,21 +1,40 @@
 ---
 title: "زلزال الحوز (2023)"
-description: "بطاقة حول زلزال الحوز في 8 شتنبر 2023 بالأطلس الكبير."
+description: "زلزال بقوة 6,8 درجات ضرب الأطلس الكبير في 8 شتنبر 2023: ما الذي حدث، والصدع المسؤول، والهزات الارتدادية، والحصيلة، والدروس المستخلصة."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "ar"
 translationKey: "al-haouz-2023"
 category: "major-earthquake"
 tags:
-  - "Haut Atlas"
-  - "Al Haouz"
+  - "الأطلس الكبير"
+  - "الحوز"
+  - "تارودانت"
+  - "مراكش"
 references:
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.8, 08/09/2023 (us7000kufc)."
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.8, Al Haouz, Morocco, 08/09/2023 (us7000kufc) : paramètres, ShakeMap, PAGER et résumé d'impact."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/us7000kufc"
+  - citation: "U.S. Geological Survey, PAGER — M 6.8, Al Haouz, Morocco (version 12) : estimation des pertes et vulnérabilité du bâti."
+    url: "https://earthquake.usgs.gov/product/losspager/us7000kufc/us/1699242710774/onepager.pdf"
+  - citation: "Yeck W. L., Hatem A. E., Goldberg D. E., Barnhart W. D. et al. (2023). Rapid Source Characterization of the 2023 Mw 6.8 Al Haouz, Morocco, Earthquake. The Seismic Record 3(4), 357–366."
+    doi: "10.1785/0320230040"
+  - citation: "Cheloni D., Famiglietti N., Tolomei C., Caputo R. et al. (2024). The 8 September 2023, Mw 6.8, Morocco Earthquake: A Deep Transpressive Faulting Along the Active High Atlas Mountain Belt. Geophysical Research Letters 51(2)."
+    doi: "10.1029/2023GL106992"
+  - citation: "Malusà M. G., Ellero A., Ottria G. (2024). Tectonics of the Mw 6.8 Al Haouz earthquake (Morocco) reveals minor role of asthenospheric upwelling. Tectonophysics 891, 230533."
+    doi: "10.1016/j.tecto.2024.230533"
+  - citation: "Ouammou H., Aoudia A., Javed F., Ram Thapa H. et al. (2026). The 2023 Mw 6.8 Al Haouz Lower Crustal Earthquake Buried in a Thick Crust Within a Thin Lithosphere Beneath the High Atlas Mountain Range (Morocco). Seismological Research Letters 97(2A), 730–742."
+    doi: "10.1785/0220250299"
+  - citation: "Le Matin (13 sept. 2023). Séisme d'Al Haouz : le bilan passe à 2 946 morts et 5 674 blessés (communiqué du ministère de l'Intérieur)."
+    url: "https://lematin.ma/express/2023/seisme-al-haouz-bilan-passe-2946-morts-5674-blesses/394154/amp"
+  - citation: "Portail national du Maroc (2025). Séisme d'Al Haouz : plus de 53 000 habitations reconstruites au 10 novembre."
+    url: "https://maroc.ma/fr/actualites/seisme-dal-haouz-plus-de-53000-habitations-reconstruites-au-10-novembre-courant"
+  - citation: "Fondation Heinrich Böll, bureau de Rabat (janv. 2024). Un hiver sans sursis (programme de reconstruction de 120 milliards de dirhams sur cinq ans)."
+    url: "https://ma.boell.org/sites/default/files/2024-01/un-hiver-sans-sursis-3e-propo.pdf"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:us7000kufc"
 ---
@@ -23,20 +42,25 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. ملخص
 
-[À COMPLÉTER : résumé grand public en 5 lignes, bilan humain officiel sourcé — traduction arabe]
+يوم الجمعة 8 شتنبر 2023 على الساعة 23:11 بتوقيت المغرب (22:11 بالتوقيت العالمي)، ضرب زلزال بقوة 6,8 درجات الأطلس الكبير الغربي، في إقليم الحوز، على بعد نحو 70 كلم جنوب غرب مراكش (USGS؛ Cheloni وآخرون، 2024).
+
+حسب وزارة الداخلية، خلّف الزلزال **2946 قتيلًا و5674 جريحًا** (حصيلة 13 شتنبر 2023)، منهم 1684 قتيلًا في إقليم الحوز و980 في إقليم تارودانت. كما أحصت هيئة المسح الجيولوجي الأمريكية **59674 مسكنًا متضررًا أو مهدّمًا** و585 مدرسة متضررة في سبعة أقاليم.
+
+كانت القرى الجبلية، المبنية أساسًا بالتراب (الطوب الطيني) والآجر المربوط بالطين، الأكثر تضررًا (USGS، PAGER). وقد شُعر بالزلزال حتى الدار البيضاء وأكادير.
 
 <EventParams event="al-haouz-2023" shock="2023" />
 
 ## 2. السياق التكتوني
 
-[À COMPLÉTER : contexte du Haut Atlas : chaîne intracontinentale, failles inverses (dont le système de Tizi n'Test), sismicité historique ; références — traduction arabe]
+الأطلس الكبير سلسلة جبلية **داخل القارة**: فهو لا يقع على الحد الفاصل بين الصفيحتين الإفريقية والأوراسية، بل داخل الصفيحة الإفريقية، حيث ينتقل تقاربهما ببطء (Ouammou وآخرون، 2026). والتشوه فيه بطيء: تشير قياسات GPS إلى أقل من 1 ملم في السنة (Ouammou وآخرون، 2026).
 
-<FigureTodo>Coupe ou schéma tectonique du Haut Atlas occidental avec l'épicentre (source à citer) (légende à traduire en arabe)</FigureTodo>
+لهذا تصف هيئة المسح الجيولوجي الأمريكية المنطقة بأنها منطقة صدوع نشطة لكن **ضعيفة النشاط الزلزالي**، حيث يُعد زلزال بهذا الحجم نادرًا (Yeck وآخرون، 2023).
+
+تعبر السلسلةَ صدوعٌ كبرى باتجاه غرب-جنوب-غرب – شرق-شمال-شرق، منها محور **تيزي نتاست** والصدع الشمال-أطلسي (Cheloni وآخرون، 2024؛ قاعدة بيانات الصدوع النشطة GEM).
 
 ## 3. خريطة تفاعلية
 
@@ -46,22 +70,38 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="al-haouz-2023" shock="2023" />
 
-[À COMPLÉTER : interprétation : faille inverse à composante oblique, plan de faille retenu par les études publiées ; références — traduction arabe]
+نتج الزلزال عن **صدع معكوس ذي مركّبة مائلة**: تقارب الكتلتان وركبت إحداهما الأخرى، مع انزلاق جانبي طفيف (Yeck وآخرون، 2023).
 
-<FigureTodo>Sphère focale du séisme d'après la solution USGS (Mww) (légende à traduire en arabe)</FigureTodo>
+ميزتان خاصتان:
+
+- **كان عميقًا بالنسبة لهذا النوع من المناطق.** حدث الانزلاق على عمق يتراوح بين 15 و35 كلم، في القشرة السفلى، ومركزه قرابة 25 كلم (Yeck وآخرون، 2023). وتشير النماذج إلى انزلاق يصل إلى 2,2 متر على الصدع (Cheloni وآخرون، 2024).
+- **لم يصل الصدع إلى السطح.** لم يُلاحَظ أي تمزق على الأرض، ولذلك لم يُحدَّد الصدع المسؤول بيقين (Yeck وآخرون، 2023).
+
+هناك فرضيتان مطروحتان للنقاش:
+
+- صدع شديد الميل ينحدر نحو الشمال، مرتبط بمحور **تيزي نتاست** (Malusà وآخرون، 2024؛ Ouammou وآخرون، 2026)؛
+- صدع ضعيف الميل ينحدر نحو الجنوب، مرتبط **بالصدع الشمال-أطلسي**، وهي الفرضية التي يرجّحها Cheloni وآخرون (2024).
 
 ## 5. تسلسل الهزات الارتدادية
 
 <AftershockChart event="al-haouz-2023" shock="2023" days={60} />
 
-[À COMPLÉTER : description de la séquence de répliques ; parties du catalogue manquantes ; paramètres d'Omori si calculés — traduction arabe]
+كانت الهزات الارتدادية كثيرة في الأيام الأولى، ثم تراجع عددها بسرعة، كما يحدث بعد معظم الزلازل الكبرى. وبلغت أقواها **4,9** درجات (USGS).
+
+في 11 شتنبر 2023، قدّرت هيئة المسح الجيولوجي الأمريكية بنحو 98 % احتمالَ ألّا تتجاوز أي هزة ارتدادية 6 درجات خلال الشهر الموالي، مع التنبيه إلى أن هزات بقوة 5 درجات تظل ممكنة وقد تُلحق أضرارًا بالمباني الهشة.
 
 ## 6. الشدة والأضرار
 
-[À COMPLÉTER : intensité maximale, douars et communes touchés, bilan humain et matériel, déformation mesurée (InSAR) avec sources — traduction arabe]
+تقدّر هيئة المسح الجيولوجي الأمريكية الشدة القصوى بـ**IX** قرب مركز الزلزال. وحسب تقدير PAGER، تعرضت أمزميز وأزكور وأداسيل وتيزكين لشدة VIII، ومراكش لشدة VI.
 
-<FigureTodo>Carte des intensités et/ou de la déformation InSAR (Copernicus EMS, publications ; source à citer) (légende à traduire en arabe)</FigureTodo>
+تُظهر صور الرادار الفضائية (InSAR) أن الأرض **ارتفعت بنحو 20 سم** قرب مركز الزلزال، وانخفضت بنحو 7 سم جنوبًا (USGS).
+
+وقد صعّبت الانزلاقات الأرضية وانقطاعات الكهرباء الوصول إلى القرى الجبلية (USGS).
 
 ## 7. الدروس المستخلصة
 
-[À COMPLÉTER : enseignements : construction en terre et en pierre, accès aux zones de montagne, reconstruction — traduction arabe]
+- **البناء التقليدي هش جدًا.** حسب هيئة المسح الجيولوجي الأمريكية، يعيش سكان المنطقة أساسًا في مبانٍ شديدة الهشاشة أمام الاهتزازات: الطوب الطيني والآجر غير المسلح المربوط بالطين.
+- **الزلزال النادر ليس زلزالًا مستحيلًا.** لا يمنع ضعف النشاط الزلزالي في الأطلس الكبير حدوث زلازل كبرى، كما أن الصدع المسؤول لم يكن ظاهرًا على السطح.
+- **إعادة الإعمار ورش يمتد لسنوات.** أطلقت الدولة برنامجًا لإعادة البناء والتأهيل تُقدَّر كلفته بـ120 مليار درهم على مدى خمس سنوات (مؤسسة هاينريش بول، 2024). وإلى غاية 10 نونبر 2025، أُعيد بناء أكثر من 53000 مسكن (البوابة الوطنية للمغرب).
+
+لمعرفة كيفية التصرف أثناء الزلزال، بما في ذلك داخل منزل طيني، راجع [دليل السلامة](/ar/safety-guide/).

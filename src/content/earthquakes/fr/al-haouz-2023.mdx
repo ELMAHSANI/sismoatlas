@@ -1,7 +1,8 @@
 ---
 title: "Séisme d'Al Haouz (2023)"
-description: "Fiche sur le séisme d'Al Haouz du 8 septembre 2023, dans le Haut Atlas."
+description: "Le séisme de magnitude 6,8 du 8 septembre 2023 dans le Haut Atlas : ce qui s'est passé, la faille en cause, les répliques, le bilan et les enseignements."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "fr"
 translationKey: "al-haouz-2023"
@@ -9,13 +10,31 @@ category: "major-earthquake"
 tags:
   - "Haut Atlas"
   - "Al Haouz"
+  - "Taroudant"
+  - "Marrakech"
 references:
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.8, 08/09/2023 (us7000kufc)."
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.8, Al Haouz, Morocco, 08/09/2023 (us7000kufc) : paramètres, ShakeMap, PAGER et résumé d'impact."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/us7000kufc"
+  - citation: "U.S. Geological Survey, PAGER — M 6.8, Al Haouz, Morocco (version 12) : estimation des pertes et vulnérabilité du bâti."
+    url: "https://earthquake.usgs.gov/product/losspager/us7000kufc/us/1699242710774/onepager.pdf"
+  - citation: "Yeck W. L., Hatem A. E., Goldberg D. E., Barnhart W. D. et al. (2023). Rapid Source Characterization of the 2023 Mw 6.8 Al Haouz, Morocco, Earthquake. The Seismic Record 3(4), 357–366."
+    doi: "10.1785/0320230040"
+  - citation: "Cheloni D., Famiglietti N., Tolomei C., Caputo R. et al. (2024). The 8 September 2023, Mw 6.8, Morocco Earthquake: A Deep Transpressive Faulting Along the Active High Atlas Mountain Belt. Geophysical Research Letters 51(2)."
+    doi: "10.1029/2023GL106992"
+  - citation: "Malusà M. G., Ellero A., Ottria G. (2024). Tectonics of the Mw 6.8 Al Haouz earthquake (Morocco) reveals minor role of asthenospheric upwelling. Tectonophysics 891, 230533."
+    doi: "10.1016/j.tecto.2024.230533"
+  - citation: "Ouammou H., Aoudia A., Javed F., Ram Thapa H. et al. (2026). The 2023 Mw 6.8 Al Haouz Lower Crustal Earthquake Buried in a Thick Crust Within a Thin Lithosphere Beneath the High Atlas Mountain Range (Morocco). Seismological Research Letters 97(2A), 730–742."
+    doi: "10.1785/0220250299"
+  - citation: "Le Matin (13 sept. 2023). Séisme d'Al Haouz : le bilan passe à 2 946 morts et 5 674 blessés (communiqué du ministère de l'Intérieur)."
+    url: "https://lematin.ma/express/2023/seisme-al-haouz-bilan-passe-2946-morts-5674-blesses/394154/amp"
+  - citation: "Portail national du Maroc (2025). Séisme d'Al Haouz : plus de 53 000 habitations reconstruites au 10 novembre."
+    url: "https://maroc.ma/fr/actualites/seisme-dal-haouz-plus-de-53000-habitations-reconstruites-au-10-novembre-courant"
+  - citation: "Fondation Heinrich Böll, bureau de Rabat (janv. 2024). Un hiver sans sursis (programme de reconstruction de 120 milliards de dirhams sur cinq ans)."
+    url: "https://ma.boell.org/sites/default/files/2024-01/un-hiver-sans-sursis-3e-propo.pdf"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:us7000kufc"
 ---
@@ -23,20 +42,25 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Résumé
 
-[À COMPLÉTER : résumé grand public en 5 lignes, bilan humain officiel sourcé]
+Le vendredi 8 septembre 2023 à 23 h 11, heure du Maroc (22 h 11 UTC), un séisme de magnitude 6,8 a frappé le Haut Atlas occidental, dans la province d'Al Haouz, à environ 70 km au sud-ouest de Marrakech (USGS ; Cheloni et al., 2024).
+
+Selon le ministère de l'Intérieur, il a fait **2 946 morts et 5 674 blessés** (bilan du 13 septembre 2023), dont 1 684 morts dans la province d'Al Haouz et 980 dans celle de Taroudant. L'USGS recense aussi **59 674 logements endommagés ou détruits** et 585 écoles endommagées dans sept provinces.
+
+Les villages de montagne, bâtis surtout en terre (adobe) et en briques liées à la terre, ont été les plus touchés (USGS, PAGER). Le séisme a été ressenti jusqu'à Casablanca et Agadir.
 
 <EventParams event="al-haouz-2023" shock="2023" />
 
 ## 2. Contexte tectonique
 
-[À COMPLÉTER : contexte du Haut Atlas : chaîne intracontinentale, failles inverses (dont le système de Tizi n'Test), sismicité historique ; références]
+Le Haut Atlas est une chaîne de montagnes **intracontinentale** : elle ne se trouve pas sur la limite entre les plaques africaine et eurasienne, mais à l'intérieur de la plaque africaine, où se répercute lentement leur rapprochement (Ouammou et al., 2026). La déformation y est lente : les mesures GPS indiquent moins de 1 mm par an (Ouammou et al., 2026).
 
-<FigureTodo>Coupe ou schéma tectonique du Haut Atlas occidental avec l'épicentre (source à citer)</FigureTodo>
+C'est pourquoi l'USGS décrit une région de failles actives mais de **faible sismicité**, où un séisme de cette taille est rare (Yeck et al., 2023).
+
+La chaîne est traversée par de grandes failles orientées ouest-sud-ouest – est-nord-est, dont l'alignement de **Tizi n'Test** et la faille nord-atlasique (Cheloni et al., 2024 ; base de failles actives GEM).
 
 ## 3. Carte interactive
 
@@ -46,22 +70,38 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="al-haouz-2023" shock="2023" />
 
-[À COMPLÉTER : interprétation : faille inverse à composante oblique, plan de faille retenu par les études publiées ; références]
+Le séisme est dû à une **faille inverse à composante oblique** : les deux blocs se sont rapprochés et chevauchés, avec un léger coulissement latéral (Yeck et al., 2023).
 
-<FigureTodo>Sphère focale du séisme d'après la solution USGS (Mww)</FigureTodo>
+Deux particularités :
+
+- **Il est profond pour ce type de région.** Le glissement s'est produit entre 15 et 35 km de profondeur, dans la croûte inférieure, avec un centre vers 25 km (Yeck et al., 2023). Les modèles indiquent jusqu'à 2,2 m de glissement sur la faille (Cheloni et al., 2024).
+- **La faille n'a pas atteint la surface.** Aucune rupture n'a été observée au sol, si bien que la faille responsable n'est pas identifiée avec certitude (Yeck et al., 2023).
+
+Deux hypothèses sont débattues :
+
+- une faille très inclinée plongeant vers le nord, liée à l'alignement de **Tizi n'Test** (Malusà et al., 2024 ; Ouammou et al., 2026) ;
+- une faille peu inclinée plongeant vers le sud, liée à la **faille nord-atlasique**, que privilégient Cheloni et al. (2024).
 
 ## 5. Séquence de répliques
 
 <AftershockChart event="al-haouz-2023" shock="2023" days={60} />
 
-[À COMPLÉTER : description de la séquence de répliques ; parties du catalogue manquantes ; paramètres d'Omori si calculés]
+Les répliques ont été nombreuses les premiers jours, puis leur nombre a diminué rapidement, comme après la plupart des grands séismes. La plus forte a atteint la magnitude **4,9** (USGS).
+
+Le 11 septembre 2023, l'USGS estimait à environ 98 % la probabilité qu'aucune réplique ne dépasse la magnitude 6 dans le mois suivant, tout en avertissant que des répliques de magnitude 5 restaient possibles et pouvaient endommager les bâtiments fragilisés.
 
 ## 6. Intensités et dégâts
 
-[À COMPLÉTER : intensité maximale, douars et communes touchés, bilan humain et matériel, déformation mesurée (InSAR) avec sources]
+L'USGS estime l'intensité maximale à **IX** près de l'épicentre. Selon l'estimation PAGER, les localités d'Amizmiz, d'Azgour, d'Adassil et de Tizguine ont subi une intensité VIII, et Marrakech une intensité VI.
 
-<FigureTodo>Carte des intensités et/ou de la déformation InSAR (Copernicus EMS, publications ; source à citer)</FigureTodo>
+Les images radar des satellites (InSAR) montrent que le sol s'est **soulevé d'environ 20 cm** près de l'épicentre et s'est affaissé d'environ 7 cm plus au sud (USGS).
+
+Des glissements de terrain et des coupures d'électricité ont compliqué l'accès aux villages de montagne (USGS).
 
 ## 7. Enseignements
 
-[À COMPLÉTER : enseignements : construction en terre et en pierre, accès aux zones de montagne, reconstruction]
+- **Le bâti traditionnel est très vulnérable.** Selon l'USGS, la population de la région vit surtout dans des constructions très vulnérables aux secousses : blocs de terre (adobe) et briques non armées liées à la terre.
+- **Un séisme rare n'est pas un séisme impossible.** La faible sismicité du Haut Atlas n'empêche pas les grands séismes, et la faille responsable n'était pas visible en surface.
+- **La reconstruction est un chantier de plusieurs années.** L'État a lancé un programme de reconstruction et de réhabilitation estimé à 120 milliards de dirhams sur cinq ans (Fondation Heinrich Böll, 2024). Au 10 novembre 2025, plus de 53 000 habitations avaient été reconstruites (portail national du Maroc).
+
+Pour savoir comment réagir pendant un séisme, y compris dans une maison en terre, consultez notre [guide de sécurité](/fr/safety-guide/).
