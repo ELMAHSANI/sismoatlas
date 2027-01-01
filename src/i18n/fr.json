@@ -1,7 +1,7 @@
 {
   "site.name": "SismoAtlas",
-  "site.tagline": "L'activité sismique au Maroc et dans le monde",
-  "site.description": "Séismes au Maroc en direct, grands séismes mondiaux, analyses et vulgarisation, avec un focus sur le Rif.",
+  "site.tagline": "Séismes au Maroc, au Maghreb et dans le monde",
+  "site.description": "Séismes en direct au Maroc et au Maghreb, grands séismes mondiaux, rapports sourcés et explications simples, en français, en arabe et en anglais.",
 
   "a11y.skipToContent": "Aller au contenu",
   "a11y.mainNav": "Navigation principale",

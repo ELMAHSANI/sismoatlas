@@ -1,7 +1,7 @@
 {
   "site.name": "SismoAtlas",
-  "site.tagline": "Earthquake activity in Morocco and worldwide",
-  "site.description": "Live earthquakes in Morocco, major earthquakes worldwide, analyses and explainers, with a focus on the Rif.",
+  "site.tagline": "Earthquakes in Morocco, the Maghreb and worldwide",
+  "site.description": "Live earthquakes in Morocco and the Maghreb, major earthquakes worldwide, sourced reports and plain-language explainers, in Arabic, French and English.",
 
   "a11y.skipToContent": "Skip to content",
   "a11y.mainNav": "Main navigation",

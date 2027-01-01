@@ -5,8 +5,15 @@
 
 ## 1. Le projet en bref
 
-**SismoAtlas** est un site web scientifique et grand public sur l'activité sismique au Maroc,
-avec un focus sur la région du **Rif**, et un suivi des grands séismes mondiaux.
+**SismoAtlas** est un site web scientifique et grand public sur les séismes au Maroc et au
+**Maghreb**, et un suivi des grands séismes mondiaux.
+
+- **Positionnement (décidé le 01/01/2027, « séismes d'abord »)** : devenir la référence de
+  l'information sismique fiable en arabe, français et anglais. Slogan : « Séismes au Maroc, au
+  Maghreb et dans le monde ». Les séismes et les tsunamis sont la spécialité du site.
+  Les autres catastrophes (crues, tempêtes, avalanches…) restent possibles dans « Actualités »,
+  mais ne sont jamais mises en avant sur l'accueil : tout article sur un autre aléa doit porter
+  le champ `hazard` (`flood`, `storm`, `avalanche`, `landslide`, `volcano`, `drought`, `wildfire`, `other`).
 
 - **Ce n'est pas seulement une plateforme de visualisation** : c'est d'abord un site de contenu
   (analyses de séismes majeurs, articles, vulgarisation) avec cartes et données intégrées.

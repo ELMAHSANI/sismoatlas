@@ -36,6 +36,12 @@ const articleSchema = z.object({
    */
   eventIds: z.array(z.string()).default([]),
   /**
+   * Aléa traité (facultatif). Positionnement du site : les séismes et les tsunamis d'abord.
+   * Un article sur un autre aléa (crue, tempête, avalanche…) reste dans « Actualités »
+   * mais n'est pas mis en avant sur la page d'accueil. Sans valeur : considéré comme sismique.
+   */
+  hazard: z.enum(['earthquake', 'tsunami', 'volcano', 'flood', 'storm', 'avalanche', 'landslide', 'drought', 'wildfire', 'other']).optional(),
+  /**
    * Mise en avant dans « À la une » de la page Actualités (facultatif), en tête du carrousel jusqu'à `until`.
    * `place` : lieu affiché sous le titre ; `lat` / `lon` : point de la carte de localisation (image de la une).
    */

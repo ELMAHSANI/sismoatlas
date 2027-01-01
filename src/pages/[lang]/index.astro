@@ -27,6 +27,8 @@ const latest = (
 )
   .flat()
   .filter(({ entry }) => !entry.data.draft) // la page d'accueil ne met jamais un brouillon en avant
+  // Positionnement « séismes d'abord » : les autres aléas restent dans Actualités, pas sur l'accueil
+  .filter(({ entry }) => !('hazard' in entry.data) || !entry.data.hazard || ['earthquake', 'tsunami'].includes(entry.data.hazard))
   .sort((a, b) => b.entry.data.date.getTime() - a.entry.data.date.getTime())
   .slice(0, 6);
 ---
