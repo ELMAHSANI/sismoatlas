@@ -1,7 +1,8 @@
 ---
 title: "Agadir earthquake (1960)"
-description: "Page on the Agadir earthquake of 29 February 1960."
+description: "The earthquake of 29 February 1960, the deadliest in Morocco's history: why a moderate magnitude destroyed a city, and what has changed since."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "en"
 translationKey: "agadir-1960"
@@ -10,16 +11,24 @@ tags:
   - "Agadir"
   - "Souss"
 references:
+  - citation: "Falconer B. H. (1968). Agadir, Morocco, reconstruction work six years after the earthquake of February 1960. Bulletin of the New Zealand Society for Earthquake Engineering 1(2), 72–91."
+    doi: "10.5459/bnzsee.1.2.72-91"
+  - citation: "Williford D. (2017). Seismic Politics: Risk and Reconstruction after the 1960 Earthquake in Agadir, Morocco. Technology and Culture 58(4), 982–1016."
+    doi: "10.1353/tech.2017.0111"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
   - citation: "Storchak D. A. et al. (2013). Public Release of the ISC–GEM Global Instrumental Earthquake Catalogue (1900–2009). Seismological Research Letters 84(5), 810–815."
     doi: "10.1785/0220130034"
   - citation: "U.S. Geological Survey, ANSS ComCat — M 5.9, 29/02/1960 (ISC-GEM) (iscgem878424)."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem878424"
+  - citation: "Banque mondiale (2020). Des bâtiments sûrs et durables pour renforcer la résilience urbaine : évaluation du cadre réglementaire marocain pour la prévention des risques dans l'aménagement du territoire et la construction (p. 8–10, 26–27, 50, 77)."
+    url: "https://documents1.worldbank.org/curated/en/817371608754266923/pdf/Des-B%C3%A2timents-S%C3%BBrs-et-Durables-pour-Renforcer-la-R%C3%A9silience-Urbaine-%C3%89valuation-du-Cadre-R%C3%A9glementaire-Marocain-pour-la-Pr%C3%A9vention-des-Risques-dans-l-Am%C3%A9nagement-du-Territoire-et-la-Construction.pdf"
+  - citation: "Le Matin (2012). Réglementation parasismique : pour une meilleure sécurité dans les bâtiments."
+    url: "https://lematin.ma/journal/2012/Reglementation-parasismique_Pour-une-meilleure-securite-dans-les-batiments-/163273.html"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:iscgem878424"
 ---
@@ -27,20 +36,21 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Summary
 
-[À COMPLÉTER : résumé grand public en 5 lignes, bilan humain sourcé ; expliquer qu'une magnitude modérée a pu causer une catastrophe — traduction anglaise]
+On 29 February 1960, at about 23:40, an earthquake struck the city of Agadir, then home to about 35,000 people (Falconer, 1968; ISC-GEM catalogue). It is the deadliest earthquake in Morocco's history: it killed **between 10,000 and 15,000 people**, Moroccans and Europeans, and damaged most of the city's buildings (Williford, 2017).
+
+Yet its magnitude was **moderate**, around 5.7 to 5.9 depending on the estimate (Falconer, 1968; ISC-GEM). Two reasons explain the disaster: the focus was **shallow and located right beneath the city**, and the buildings, made of brittle masonry, did not withstand the shaking (Falconer, 1968).
 
 <EventParams event="agadir-1960" shock="1960" />
 
 ## 2. Tectonic setting
 
-[À COMPLÉTER : contexte de la région d'Agadir (Anti-Atlas / Haut Atlas occidental, failles côtières) ; références — traduction anglaise]
+Along with the north of the country, the Agadir region is one of the areas of Morocco where seismic risk is highest (World Bank, 2020). Seismicity there is moderate: large earthquakes are rare, but they can be destructive when buildings do not follow earthquake-resistant standards (World Bank, 2020).
 
-<FigureTodo>Carte de localisation et contexte structural de la région d'Agadir (source à citer) (légende à traduire en anglais)</FigureTodo>
+Agadir lies at the foot of the western High Atlas, the range where the Al Haouz earthquake occurred in 2023. The known active faults of the region are listed in the GEM global database (Styron and Pagani, 2020).
 
 ## 3. Interactive map
 
@@ -50,22 +60,33 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="agadir-1960" shock="1960" />
 
-[À COMPLÉTER : mécanisme : aucune solution USGS ; citer les études publiées s'il en existe — traduction anglaise]
+USGS catalogues provide no focal mechanism for this old earthquake, recorded by the seismic networks of 1960. Published magnitudes also vary with the method: 5.75 for Falconer (1968), 5.9 in the ISC-GEM instrumental catalogue, and 6.3 in the Moroccan catalogue of Peláez et al. (2007), which converted it from another scale.
 
-<FigureTodo>Mécanisme au foyer publié dans la littérature, s'il existe (source à citer) (légende à traduire en anglais)</FigureTodo>
+What is agreed is the **shallow depth** of the focus, located directly beneath the northern, older part of the city (Falconer, 1968).
 
 ## 5. Aftershock sequence
 
 <AftershockChart event="agadir-1960" shock="1960" days={60} />
 
-[À COMPLÉTER : répliques : aucune donnée dans les catalogues en ligne ; citer les témoignages et études historiques si disponibles — traduction anglaise]
+Online catalogues contain no aftershocks for this earthquake: the networks of 1960 did not detect small tremors. The chart above is therefore empty.
 
 ## 6. Intensities and damage
 
-[À COMPLÉTER : intensité maximale (le catalogue de référence indique X EMS-98 — à confirmer), quartiers détruits, bilan humain sourcé — traduction anglaise]
+The catalogue of Moroccan earthquakes gives this earthquake a maximum intensity of **X** on the European EMS-98 scale, which corresponds to very heavy destruction (Peláez et al., 2007).
 
-<FigureTodo>Photo historique ou carte des destructions (droits à vérifier, source à citer) (légende à traduire en anglais)</FigureTodo>
+According to the New Zealand engineer Falconer, who studied the city six years later:
+
+- about **one third of the inhabitants died** and another third were injured;
+- direct property losses reached about **60%** of the value of all property in the city, excluding land;
+- the damage and casualties were due mainly to **brittle masonry**, in old and new buildings alike.
+
+The poorest neighbourhoods were hit hardest (Williford, 2017).
 
 ## 7. Lessons learned
 
-[À COMPLÉTER : enseignements : naissance de la réglementation parasismique marocaine, reconstruction de la ville — traduction anglaise]
+- **Magnitude is not everything.** A moderate but shallow earthquake beneath a poorly built city can be deadlier than a much stronger one far from homes. The quality of buildings makes the difference: read our page on [earthquake-resistant building](/en/understand/earthquake-resistant-building/).
+- **The start of risk management in Morocco.** Moroccan disaster policy was first built around emergency response, after the Agadir earthquake (World Bank, 2020). Earthquake-resistant rules were imposed on the reconstruction, but only in Agadir (Le Matin, 2012).
+- **A national code much later.** The first earthquake-resistant building code for the whole country, **RPS 2000**, was approved by decree in 2002, applied from 2004 after the Al Hoceima earthquake, then revised in 2011 with a map of 5 seismic zones instead of 3 (World Bank, 2020).
+- **Work still in progress.** In 2020, the World Bank noted that seismic microzoning of the Agadir region, which details the risk neighbourhood by neighbourhood, had not yet been completed.
+
+To learn how to react during an earthquake, see our [safety guide](/en/safety-guide/).
