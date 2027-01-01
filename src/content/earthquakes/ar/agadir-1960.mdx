@@ -1,25 +1,34 @@
 ---
 title: "زلزال أكادير (1960)"
-description: "بطاقة حول زلزال أكادير في 29 فبراير 1960."
+description: "زلزال 29 فبراير 1960، الأشد فتكًا في تاريخ المغرب: لماذا دمّر زلزال متوسط القوة مدينة بأكملها، وما الذي تغيّر منذ ذلك الحين."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "ar"
 translationKey: "agadir-1960"
 category: "major-earthquake"
 tags:
-  - "Agadir"
-  - "Souss"
+  - "أكادير"
+  - "سوس"
 references:
+  - citation: "Falconer B. H. (1968). Agadir, Morocco, reconstruction work six years after the earthquake of February 1960. Bulletin of the New Zealand Society for Earthquake Engineering 1(2), 72–91."
+    doi: "10.5459/bnzsee.1.2.72-91"
+  - citation: "Williford D. (2017). Seismic Politics: Risk and Reconstruction after the 1960 Earthquake in Agadir, Morocco. Technology and Culture 58(4), 982–1016."
+    doi: "10.1353/tech.2017.0111"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
   - citation: "Storchak D. A. et al. (2013). Public Release of the ISC–GEM Global Instrumental Earthquake Catalogue (1900–2009). Seismological Research Letters 84(5), 810–815."
     doi: "10.1785/0220130034"
   - citation: "U.S. Geological Survey, ANSS ComCat — M 5.9, 29/02/1960 (ISC-GEM) (iscgem878424)."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem878424"
+  - citation: "Banque mondiale (2020). Des bâtiments sûrs et durables pour renforcer la résilience urbaine : évaluation du cadre réglementaire marocain pour la prévention des risques dans l'aménagement du territoire et la construction (p. 8–10, 26–27, 50, 77)."
+    url: "https://documents1.worldbank.org/curated/en/817371608754266923/pdf/Des-B%C3%A2timents-S%C3%BBrs-et-Durables-pour-Renforcer-la-R%C3%A9silience-Urbaine-%C3%89valuation-du-Cadre-R%C3%A9glementaire-Marocain-pour-la-Pr%C3%A9vention-des-Risques-dans-l-Am%C3%A9nagement-du-Territoire-et-la-Construction.pdf"
+  - citation: "Le Matin (2012). Réglementation parasismique : pour une meilleure sécurité dans les bâtiments."
+    url: "https://lematin.ma/journal/2012/Reglementation-parasismique_Pour-une-meilleure-securite-dans-les-batiments-/163273.html"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:iscgem878424"
 ---
@@ -27,20 +36,21 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. ملخص
 
-[À COMPLÉTER : résumé grand public en 5 lignes, bilan humain sourcé ; expliquer qu'une magnitude modérée a pu causer une catastrophe — traduction arabe]
+في 29 فبراير 1960، قرابة الساعة 23:40، ضرب زلزال مدينة أكادير التي كان يسكنها آنذاك نحو 35 ألف نسمة (Falconer، 1968؛ كتالوج ISC-GEM). وهو الزلزال الأشد فتكًا في تاريخ المغرب: إذ خلّف **ما بين 10 آلاف و15 ألف قتيل**، من المغاربة والأوروبيين، وألحق أضرارًا بمعظم مباني المدينة (Williford، 2017).
+
+ومع ذلك كانت قوته **متوسطة**، بين 5,7 و5,9 درجات حسب التقديرات (Falconer، 1968؛ ISC-GEM). ويفسّر الكارثةَ سببان: كانت البؤرة **قليلة العمق وتقع تحت المدينة مباشرة**، ولم تصمد المباني المشيدة بمواد بناء هشة (Falconer، 1968).
 
 <EventParams event="agadir-1960" shock="1960" />
 
 ## 2. السياق التكتوني
 
-[À COMPLÉTER : contexte de la région d'Agadir (Anti-Atlas / Haut Atlas occidental, failles côtières) ; références — traduction arabe]
+تُعدّ منطقة أكادير، إلى جانب شمال البلاد، من أكثر مناطق المغرب عرضة للخطر الزلزالي (البنك الدولي، 2020). والنشاط الزلزالي فيها متوسط: فالزلازل الكبرى نادرة، لكنها قد تكون مدمّرة حين لا تحترم المباني معايير البناء المضاد للزلازل (البنك الدولي، 2020).
 
-<FigureTodo>Carte de localisation et contexte structural de la région d'Agadir (source à citer) (légende à traduire en arabe)</FigureTodo>
+تقع أكادير عند سفح الأطلس الكبير الغربي، وهي السلسلة التي وقع فيها زلزال الحوز سنة 2023. والصدوع النشطة المعروفة في المنطقة مدرجة في قاعدة البيانات العالمية GEM (Styron وPagani، 2020).
 
 ## 3. خريطة تفاعلية
 
@@ -50,22 +60,33 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="agadir-1960" shock="1960" />
 
-[À COMPLÉTER : mécanisme : aucune solution USGS ; citer les études publiées s'il en existe — traduction arabe]
+لا تقدّم كتالوجات هيئة المسح الجيولوجي الأمريكية آلية بؤرية لهذا الزلزال القديم الذي سجّلته الشبكات الزلزالية لسنة 1960. كما تختلف القوة المنشورة حسب طريقة الحساب: 5,75 لدى Falconer (1968)، و5,9 في الكتالوج الآلي ISC-GEM، و6,3 في الكتالوج المغربي لـPeláez وآخرين (2007)، الذي حوّلها انطلاقًا من سلّم آخر.
 
-<FigureTodo>Mécanisme au foyer publié dans la littérature, s'il existe (source à citer) (légende à traduire en arabe)</FigureTodo>
+أما ما يُجمع عليه الباحثون فهو **قلة عمق** البؤرة، الواقعة مباشرة تحت الجزء الشمالي القديم من المدينة (Falconer، 1968).
 
 ## 5. تسلسل الهزات الارتدادية
 
 <AftershockChart event="agadir-1960" shock="1960" days={60} />
 
-[À COMPLÉTER : répliques : aucune donnée dans les catalogues en ligne ; citer les témoignages et études historiques si disponibles — traduction arabe]
+لا تتضمن الكتالوجات المتاحة على الإنترنت هزات ارتدادية لهذا الزلزال، لأن شبكات 1960 لم تكن ترصد الهزات الصغيرة. لذلك يظهر الرسم البياني أعلاه فارغًا.
 
 ## 6. الشدة والأضرار
 
-[À COMPLÉTER : intensité maximale (le catalogue de référence indique X EMS-98 — à confirmer), quartiers détruits, bilan humain sourcé — traduction arabe]
+يمنح كتالوج الزلازل المغربية هذا الزلزالَ شدة قصوى تبلغ **X** على السلّم الأوروبي EMS-98، وهو ما يوافق دمارًا بالغًا (Peláez وآخرون، 2007).
 
-<FigureTodo>Photo historique ou carte des destructions (droits à vérifier, source à citer) (légende à traduire en arabe)</FigureTodo>
+وحسب المهندس النيوزيلندي Falconer، الذي درس المدينة بعد ست سنوات:
+
+- لقي نحو **ثلث السكان حتفهم** وأصيب ثلث آخر؛
+- بلغت الخسائر المادية المباشرة نحو **60 %** من قيمة جميع ممتلكات المدينة، باستثناء الأراضي؛
+- تعود الأضرار والضحايا أساسًا إلى **هشاشة البناء**، في المباني القديمة والحديثة على السواء.
+
+وكانت الأحياء الأكثر فقرًا الأكثر تضررًا (Williford، 2017).
 
 ## 7. الدروس المستخلصة
 
-[À COMPLÉTER : enseignements : naissance de la réglementation parasismique marocaine, reconstruction de la ville — traduction arabe]
+- **القوة ليست كل شيء.** قد يكون زلزال متوسط لكنه قليل العمق، تحت مدينة سيئة البناء، أشد فتكًا من زلزال أقوى بكثير بعيد عن المساكن. فجودة البناء هي التي تصنع الفرق: اقرأ صفحتنا حول [البناء المضاد للزلازل](/ar/understand/earthquake-resistant-building/).
+- **بداية تدبير المخاطر في المغرب.** بُنيت السياسة المغربية لتدبير الكوارث في البداية حول الإغاثة الاستعجالية، بعد زلزال أكادير (البنك الدولي، 2020). وفُرضت قواعد مضادة للزلازل على إعادة الإعمار، لكن في أكادير وحدها (Le Matin، 2012).
+- **ضابط وطني بعد سنوات طويلة.** أول ضابط للبناء المضاد للزلازل يشمل البلاد كلها، **RPS 2000**، صودق عليه بمرسوم سنة 2002، وطُبّق ابتداءً من 2004 بعد زلزال الحسيمة، ثم رُوجع سنة 2011 بخريطة من 5 مناطق زلزالية بدل 3 (البنك الدولي، 2020).
+- **ورش ما زال مفتوحًا.** سنة 2020، لاحظ البنك الدولي أن التقسيم الزلزالي الدقيق لمنطقة أكادير، الذي يحدّد الخطر حيًّا بحي، لم يكتمل بعد.
+
+لمعرفة كيفية التصرف أثناء الزلزال، راجع [دليل السلامة](/ar/safety-guide/).

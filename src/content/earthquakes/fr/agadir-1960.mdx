@@ -1,7 +1,8 @@
 ---
 title: "Séisme d'Agadir (1960)"
-description: "Fiche sur le séisme d'Agadir du 29 février 1960."
+description: "Le séisme du 29 février 1960, le plus meurtrier de l'histoire du Maroc : pourquoi une magnitude modérée a détruit une ville, et ce qui a changé depuis."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "fr"
 translationKey: "agadir-1960"
@@ -10,16 +11,24 @@ tags:
   - "Agadir"
   - "Souss"
 references:
+  - citation: "Falconer B. H. (1968). Agadir, Morocco, reconstruction work six years after the earthquake of February 1960. Bulletin of the New Zealand Society for Earthquake Engineering 1(2), 72–91."
+    doi: "10.5459/bnzsee.1.2.72-91"
+  - citation: "Williford D. (2017). Seismic Politics: Risk and Reconstruction after the 1960 Earthquake in Agadir, Morocco. Technology and Culture 58(4), 982–1016."
+    doi: "10.1353/tech.2017.0111"
   - citation: "Peláez J. A., Chourak M., Tadili B. A., Aït Brahim L., Hamdache M., López Casado C., Martínez Solares J. M. (2007). A Catalog of Main Moroccan Earthquakes from 1045 to 2005. Seismological Research Letters 78(6), 614–621."
     doi: "10.1785/gssrl.78.6.614"
   - citation: "Storchak D. A. et al. (2013). Public Release of the ISC–GEM Global Instrumental Earthquake Catalogue (1900–2009). Seismological Research Letters 84(5), 810–815."
     doi: "10.1785/0220130034"
   - citation: "U.S. Geological Survey, ANSS ComCat — M 5.9, 29/02/1960 (ISC-GEM) (iscgem878424)."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem878424"
+  - citation: "Banque mondiale (2020). Des bâtiments sûrs et durables pour renforcer la résilience urbaine : évaluation du cadre réglementaire marocain pour la prévention des risques dans l'aménagement du territoire et la construction (p. 8–10, 26–27, 50, 77)."
+    url: "https://documents1.worldbank.org/curated/en/817371608754266923/pdf/Des-B%C3%A2timents-S%C3%BBrs-et-Durables-pour-Renforcer-la-R%C3%A9silience-Urbaine-%C3%89valuation-du-Cadre-R%C3%A9glementaire-Marocain-pour-la-Pr%C3%A9vention-des-Risques-dans-l-Am%C3%A9nagement-du-Territoire-et-la-Construction.pdf"
+  - citation: "Le Matin (2012). Réglementation parasismique : pour une meilleure sécurité dans les bâtiments."
+    url: "https://lematin.ma/journal/2012/Reglementation-parasismique_Pour-une-meilleure-securite-dans-les-batiments-/163273.html"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:iscgem878424"
 ---
@@ -27,20 +36,21 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Résumé
 
-[À COMPLÉTER : résumé grand public en 5 lignes, bilan humain sourcé ; expliquer qu'une magnitude modérée a pu causer une catastrophe]
+Le 29 février 1960, vers 23 h 40, un séisme a frappé la ville d'Agadir, alors peuplée d'environ 35 000 habitants (Falconer, 1968 ; catalogue ISC-GEM). C'est le séisme le plus meurtrier de l'histoire du Maroc : il a fait **entre 10 000 et 15 000 morts**, Marocains et Européens, et endommagé la majorité des bâtiments de la ville (Williford, 2017).
+
+Sa magnitude était pourtant **modérée**, autour de 5,7 à 5,9 selon les estimations (Falconer, 1968 ; ISC-GEM). Deux raisons expliquent la catastrophe : le foyer était **peu profond et situé juste sous la ville**, et les constructions, en maçonnerie fragile, n'ont pas résisté (Falconer, 1968).
 
 <EventParams event="agadir-1960" shock="1960" />
 
 ## 2. Contexte tectonique
 
-[À COMPLÉTER : contexte de la région d'Agadir (Anti-Atlas / Haut Atlas occidental, failles côtières) ; références]
+La région d'Agadir fait partie, avec le nord du pays, des zones du Maroc où le risque sismique est le plus élevé (Banque mondiale, 2020). La sismicité y est modérée : les grands séismes sont rares, mais ils peuvent être destructeurs lorsque les bâtiments ne respectent pas les normes parasismiques (Banque mondiale, 2020).
 
-<FigureTodo>Carte de localisation et contexte structural de la région d'Agadir (source à citer)</FigureTodo>
+Agadir se trouve au pied du Haut Atlas occidental, la chaîne où s'est produit le séisme d'Al Haouz en 2023. Les failles actives connues de la région sont répertoriées dans la base de données mondiale GEM (Styron et Pagani, 2020).
 
 ## 3. Carte interactive
 
@@ -50,22 +60,33 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="agadir-1960" shock="1960" />
 
-[À COMPLÉTER : mécanisme : aucune solution USGS ; citer les études publiées s'il en existe]
+Les catalogues de l'USGS ne proposent pas de mécanisme au foyer pour ce séisme ancien, enregistré par les réseaux sismiques de 1960. Les magnitudes publiées varient d'ailleurs selon les méthodes : 5,75 pour Falconer (1968), 5,9 dans le catalogue instrumental ISC-GEM, et 6,3 dans le catalogue marocain de Peláez et al. (2007), qui l'a convertie à partir d'une autre échelle.
 
-<FigureTodo>Mécanisme au foyer publié dans la littérature, s'il existe (source à citer)</FigureTodo>
+Ce qui fait consensus, c'est la **faible profondeur** du foyer, situé directement sous la partie nord et ancienne de la ville (Falconer, 1968).
 
 ## 5. Séquence de répliques
 
 <AftershockChart event="agadir-1960" shock="1960" days={60} />
 
-[À COMPLÉTER : répliques : aucune donnée dans les catalogues en ligne ; citer les témoignages et études historiques si disponibles]
+Les catalogues en ligne ne contiennent pas de répliques pour ce séisme : les réseaux de 1960 ne détectaient pas les petites secousses. Le graphique ci-dessus est donc vide.
 
 ## 6. Intensités et dégâts
 
-[À COMPLÉTER : intensité maximale (le catalogue de référence indique X EMS-98 — à confirmer), quartiers détruits, bilan humain sourcé]
+Le catalogue des séismes marocains attribue à ce séisme une intensité maximale de **X** sur l'échelle européenne EMS-98, ce qui correspond à des destructions très importantes (Peláez et al., 2007).
 
-<FigureTodo>Photo historique ou carte des destructions (droits à vérifier, source à citer)</FigureTodo>
+D'après l'ingénieur néo-zélandais Falconer, qui a étudié la ville six ans plus tard :
+
+- environ **un tiers des habitants ont péri** et un autre tiers ont été blessés ;
+- les pertes matérielles directes ont atteint environ **60 %** de la valeur de tous les biens de la ville, hors terrains ;
+- les dégâts et les victimes s'expliquent surtout par la **fragilité de la maçonnerie**, dans les bâtiments anciens comme dans les récents.
+
+Les quartiers les plus pauvres ont été les plus touchés (Williford, 2017).
 
 ## 7. Enseignements
 
-[À COMPLÉTER : enseignements : naissance de la réglementation parasismique marocaine, reconstruction de la ville]
+- **La magnitude ne dit pas tout.** Un séisme modéré mais peu profond, sous une ville mal construite, peut être plus meurtrier qu'un séisme bien plus fort loin des habitations. C'est la qualité des constructions qui fait la différence : lisez notre page sur la [construction parasismique](/fr/understand/earthquake-resistant-building/).
+- **Le début de la gestion des risques au Maroc.** La politique marocaine de gestion des catastrophes s'est d'abord construite autour des secours d'urgence, après le séisme d'Agadir (Banque mondiale, 2020). Des règles antisismiques ont été imposées à la reconstruction, mais uniquement à Agadir (Le Matin, 2012).
+- **Une règle nationale bien plus tard.** Le premier règlement parasismique valable pour tout le pays, le **RPS 2000**, a été approuvé par décret en 2002, appliqué à partir de 2004 après le séisme d'Al Hoceïma, puis révisé en 2011 avec une carte de 5 zones sismiques au lieu de 3 (Banque mondiale, 2020).
+- **Un chantier encore ouvert.** En 2020, la Banque mondiale notait que le microzonage sismique de la région d'Agadir, qui précise le risque quartier par quartier, n'était pas encore achevé.
+
+Pour savoir comment réagir pendant un séisme, consultez notre [guide de sécurité](/fr/safety-guide/).
