@@ -1,7 +1,8 @@
 ---
 title: "Alboran earthquake (2016)"
-description: "Page on the Alboran Sea earthquake of 25 January 2016, felt in northern Morocco."
+description: "The magnitude 6.3 earthquake of 25 January 2016 in the Alboran Sea, felt across northern Morocco: the Al-Idrissi fault, the seismic crisis and its links with Al Hoceima."
 date: "2026-11-12"
+updated: "2027-01-01"
 author: "SismoAtlas"
 lang: "en"
 translationKey: "alboran-2016"
@@ -9,13 +10,22 @@ category: "major-earthquake"
 tags:
   - "Alboran"
   - "Rif"
+  - "Al Hoceima"
 references:
-  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.3, 25/01/2016 (us10004gy9)."
+  - citation: "U.S. Geological Survey, ANSS ComCat — M 6.3, mer d'Alboran, 25/01/2016 (us10004gy9) : paramètres, mécanismes, répliques et résumé d'impact."
     url: "https://earthquake.usgs.gov/earthquakes/eventpage/us10004gy9"
+  - citation: "Gràcia E., Grevemeyer I., Bartolomé R., Perea H. et al. (2019). Earthquake crisis unveils the growth of an incipient continental fault system. Nature Communications 10, 3482."
+    doi: "10.1038/s41467-019-11064-5"
+  - citation: "Stich D., Martín R., Morales J., López-Comino J. Á. et al. (2020). Slip Partitioning in the 2016 Alboran Sea Earthquake Sequence (Western Mediterranean). Frontiers in Earth Science 8, 587356."
+    doi: "10.3389/feart.2020.587356"
+  - citation: "Kariche J., Meghraoui M., Timoulali Y., Çetin E. et al. (2017). The Al Hoceima earthquake sequence of 1994, 2004 and 2016: Stress transfer and poroelasticity in the Rif and Alboran Sea region. Geophysical Journal International 212(1), 42–53."
+    doi: "10.1093/gji/ggx385"
+  - citation: "Medina F., Cherkaoui T.-E. (2017). The South-Western Alboran Earthquake Sequence of January-March 2016 and Its Associated Coulomb Stress Changes. Open Journal of Earthquake Research 6(1), 35–54."
+    doi: "10.4236/ojer.2017.61002"
   - citation: "Styron R., Pagani M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160–180."
     doi: "10.1177/8755293020944182"
 license: "CC BY 4.0"
-draft: true
+draft: false
 eventIds:
   - "usgs:us10004gy9"
 ---
@@ -23,20 +33,25 @@ import EventParams from '../../../components/quake/EventParams.astro';
 import EventMap from '../../../components/quake/EventMap.astro';
 import FocalMechanisms from '../../../components/quake/FocalMechanisms.astro';
 import AftershockChart from '../../../components/quake/AftershockChart.astro';
-import FigureTodo from '../../../components/FigureTodo.astro';
 
 
 ## 1. Summary
 
-[À COMPLÉTER : résumé grand public en 5 lignes : séisme en mer, ressenti à Al Hoceima, Nador, Melilla et dans le sud de l'Espagne — traduction anglaise]
+On 25 January 2016 at 4:22 a.m. Morocco time, a magnitude 6.3 earthquake occurred **in the Alboran Sea**, about fifty kilometres north-north-east of Al Hoceima (USGS). It is the largest earthquake ever recorded in this area (Gràcia et al., 2019).
+
+Because it occurred offshore, its effects were limited. In Morocco, one person died of a heart attack in Al Hoceima and some buildings were slightly damaged in Nador. In Melilla, at least 26 people were injured (USGS).
+
+The earthquake was felt from El Jadida to Oujda, from Tangier to Fes, and in southern Spain (USGS).
 
 <EventParams event="alboran-2016" shock="2016" />
 
 ## 2. Tectonic setting
 
-[À COMPLÉTER : contexte de la mer d'Alboran : système de failles d'Al Idrissi, crise sismique 2016 ; références — traduction anglaise]
+The Alboran Sea, between Morocco and Spain, lies on the **contact zone between the African and Eurasian plates**. Deformation there is spread over several faults, many of them under the sea (Gràcia et al., 2019).
 
-<FigureTodo>Carte bathymétrique d'Alboran avec les failles et la séquence 2016 (source à citer) (légende à traduire en anglais)</FigureTodo>
+The 2016 earthquake occurred on the **Al-Idrissi fault system**, which extends towards the Moroccan coast (Gràcia et al., 2019; Medina and Cherkaoui, 2017). Seafloor surveys show that this system is **young and still growing**: its segments are lengthening and linking up (Gràcia et al., 2019).
+
+This earthquake is part of a series: Al Hoceima 1994, Al Hoceima 2004 and Alboran 2016, three earthquakes of magnitude 6 to 6.4 in 22 years, about 25 km apart (Kariche et al., 2017). See our page on the [Al Hoceima earthquakes](/en/major-earthquakes/al-hoceima-2004/).
 
 ## 3. Interactive map
 
@@ -46,22 +61,38 @@ import FigureTodo from '../../../components/FigureTodo.astro';
 
 <FocalMechanisms event="alboran-2016" shock="2016" />
 
-[À COMPLÉTER : interprétation : décrochement sénestre, faille d'Al Idrissi ; références — traduction anglaise]
+The main earthquake was **left-lateral strike-slip**: the two blocks slid horizontally past each other along the Al-Idrissi fault (Gràcia et al., 2019; Stich et al., 2020).
 
-<FigureTodo>Sphère focale du séisme d'après la solution USGS (Mww) (légende à traduire en anglais)</FigureTodo>
+It started where the fault bends, which also locally compressed the crust (Stich et al., 2020). The focus was **shallow**, around 12 km according to the USGS.
+
+The mechanism resembles that of the 1994 Al Hoceima earthquake: same north-north-east to south-south-west orientation, same left-lateral slip (Kariche et al., 2017).
 
 ## 5. Aftershock sequence
 
 <AftershockChart event="alboran-2016" shock="2016" days={60} />
 
-[À COMPLÉTER : description de la crise sismique (séismes précurseurs de 2016, répliques), paramètres d'Omori si calculés — traduction anglaise]
+This was a real **seismic crisis**:
+
+- it began on **21 January 2016** with a magnitude 5.1 earthquake, four days before the main shock (Stich et al., 2020);
+- the main shock of 25 January was followed by many aftershocks, several above magnitude 5. The largest, magnitude 5.3, occurred twelve minutes after the main shock (USGS);
+- the crisis continued with moderate earthquakes **until March** (Stich et al., 2020).
+
+Unlike the main shock, the largest aftershocks were mostly **reverse faulting**, where one block rides over the other (Stich et al., 2020).
 
 ## 6. Intensities and damage
 
-[À COMPLÉTER : intensités ressenties au Maroc et en Espagne, dégâts éventuels, sources — traduction anglaise]
+According to the USGS, the earthquake was felt with an intensity of:
 
-<FigureTodo>Carte des témoignages « L'avez-vous ressenti ? » (EMSC) ou des intensités (source à citer) (légende à traduire en anglais)</FigureTodo>
+- **VI** in Imzouren;
+- **V** in Fes, Nador and Melilla;
+- **III** in Casablanca, Tetouan and Gibraltar.
+
+In Melilla, buildings were damaged, and telephone and electricity were cut off (USGS).
 
 ## 7. Lessons learned
 
-[À COMPLÉTER : enseignements : séismes en mer, réseau d'observation, risque tsunami en Alboran — traduction anglaise]
+- **Danger can also come from the sea.** Northern Morocco can be shaken by earthquakes with an offshore epicentre. The Al-Idrissi fault, still growing, can produce large earthquakes (Gràcia et al., 2019).
+- **Earthquakes influence each other.** Several studies suggest that the 1994 and 2004 earthquakes built up stress that may have favoured the 2016 one (Medina and Cherkaoui, 2017; Kariche et al., 2017).
+- **An earthquake can herald a stronger one.** In 2016, the magnitude 5.1 earthquake of 21 January came four days before the main shock. There is no way to know at the time: after a felt earthquake, stay alert in the following days.
+
+To learn how to react during an earthquake, see our [safety guide](/en/safety-guide/).
