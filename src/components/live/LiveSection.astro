@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import MagnitudeScale from '../MagnitudeScale.astro';
 import MapPreview from '../MapPreview.astro';
+import TelegramIcon from '../TelegramIcon.astro';
+import { SITE } from '../../site.config';
 import type { Lang } from '../../i18n/config';
 import { localizePath, useTranslations, type UIKey } from '../../i18n/utils';
 import fr from '../../i18n/fr.json';
@@ -149,6 +151,14 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
     <div class="live-footer">
       <MagnitudeScale lang={lang} />
       <div class="live-notes">
+        <aside class="live-tg" aria-labelledby="live-tg-title">
+          <p class="live-tg-title" id="live-tg-title">{t('alerts.ctaTitle')}</p>
+          <p class="live-tg-text">{t('alerts.ctaText')}</p>
+          <a class="live-tg-btn" href={SITE.telegramChannel} rel="noopener">
+            <TelegramIcon />
+            <span>{t('alerts.ctaButton')}</span>
+          </a>
+        </aside>
         <p>{t('live.usual')}</p>
         <p class="muted small">
           <strong>{t('footer.disclaimer')}</strong>
@@ -617,6 +627,40 @@ const minLabel = formatMag(DEFAULT_MIN_MAG, lang);
   }
   .live-notes p {
     margin-block-end: var(--space-2);
+  }
+  /* Encadré « Alertes Telegram » */
+  .live-tg {
+    margin-block-end: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+    border-inline-start: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+  }
+  .live-notes .live-tg-title {
+    margin-block-end: var(--space-1);
+    font-weight: 700;
+  }
+  .live-notes .live-tg-text {
+    margin-block-end: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+  }
+  .live-tg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .live-tg-btn:hover,
+  .live-tg-btn:focus-visible {
+    background: color-mix(in srgb, var(--color-primary) 85%, #000);
+    color: var(--color-on-primary);
   }
   .small {
     font-size: var(--fs-sm);
