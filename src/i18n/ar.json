@@ -279,6 +279,12 @@
   "footer.copyright": "© {year} SismoAtlas",
   "footer.contentLicense": "النصوص مرخّصة بموجب {license}، ما لم يُذكر خلاف ذلك.",
   "footer.contact": "للاتصال:",
+  "alerts.telegram": "تنبيهات تيليغرام",
+  "alerts.short": "تنبيهات",
+  "alerts.hint": "تابع الزلازل الجديدة على تيليغرام",
+  "alerts.ctaTitle": "تابع الزلازل الجديدة على تيليغرام",
+  "alerts.ctaText": "تنشر قناتنا كل زلزال جديد تلقائيًا بالعربية والفرنسية: في المغرب والمناطق المجاورة ابتداءً من قوة 3، وفي باقي العالم ابتداءً من قوة 5.",
+  "alerts.ctaButton": "انضم إلى القناة",
 
   "theme.light": "فاتح",
   "theme.dark": "داكن",

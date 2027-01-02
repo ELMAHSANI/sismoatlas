@@ -279,6 +279,12 @@
   "footer.copyright": "© {year} SismoAtlas",
   "footer.contentLicense": "Texts licensed under {license} unless otherwise stated.",
   "footer.contact": "Contact:",
+  "alerts.telegram": "Telegram alerts",
+  "alerts.short": "Alerts",
+  "alerts.hint": "Get new earthquakes on Telegram",
+  "alerts.ctaTitle": "Get new earthquakes on Telegram",
+  "alerts.ctaText": "Our channel automatically posts every new earthquake, in French and Arabic: in and around Morocco from magnitude 3, elsewhere in the world from magnitude 5.",
+  "alerts.ctaButton": "Join the channel",
 
   "theme.light": "Light",
   "theme.dark": "Dark",

@@ -279,6 +279,12 @@
   "footer.copyright": "© {year} SismoAtlas",
   "footer.contentLicense": "Textes sous licence {license}, sauf mention contraire.",
   "footer.contact": "Contact :",
+  "alerts.telegram": "Alertes Telegram",
+  "alerts.short": "Alertes",
+  "alerts.hint": "Recevoir les nouveaux séismes sur Telegram",
+  "alerts.ctaTitle": "Recevez les nouveaux séismes sur Telegram",
+  "alerts.ctaText": "Notre canal publie automatiquement chaque nouveau séisme, en français et en arabe : au Maroc et alentours dès magnitude 3, dans le reste du monde dès magnitude 5.",
+  "alerts.ctaButton": "Rejoindre le canal",
 
   "theme.light": "Clair",
   "theme.dark": "Sombre",
