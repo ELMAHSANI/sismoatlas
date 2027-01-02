@@ -2,10 +2,12 @@
 import Logo from './Logo.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import TelegramIcon from './TelegramIcon.astro';
 import { MAIN_NAV, type Lang } from '../i18n/config';
 import { routePath, useTranslations } from '../i18n/utils';
 import { getByLang, type ArticleCollection } from '../lib/content';
 import { SECTIONS } from '../lib/sections';
+import { SITE } from '../site.config';
 
 interface Props {
   lang: Lang;
@@ -38,6 +40,11 @@ const items = MAIN_NAV.filter((key) => !emptyRoutes.has(key)).map((key) => {
     </a>
 
     <div class="header-tools">
+      <a class="tg-alerts" href={SITE.telegramChannel} rel="noopener" title={t('alerts.hint')}>
+        <TelegramIcon />
+        <span>{t('alerts.short')}</span>
+        <span class="visually-hidden"> · Telegram</span>
+      </a>
       <LangSwitcher lang={lang} altPaths={altPaths} />
       <ThemeToggle lang={lang} />
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
@@ -61,6 +68,12 @@ const items = MAIN_NAV.filter((key) => !emptyRoutes.has(key)).map((key) => {
           </li>
         ))
       }
+      <li class="nav-alerts">
+        <a href={SITE.telegramChannel} rel="noopener">
+          <TelegramIcon />
+          <span>{t('alerts.telegram')}</span>
+        </a>
+      </li>
     </ul>
   </nav>
 </header>
@@ -168,6 +181,41 @@ const items = MAIN_NAV.filter((key) => !emptyRoutes.has(key)).map((key) => {
       overflow: hidden;
       clip-path: inset(50%);
     }
+  }
+  /* Bouton « Alertes Telegram » : dans la barre à partir de la tablette, dans le menu sur téléphone */
+  .tg-alerts {
+    display: none;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.5rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tg-alerts:hover,
+  .tg-alerts:focus-visible {
+    background: color-mix(in srgb, var(--color-primary) 85%, #000);
+  }
+  @media (min-width: 48rem) {
+    .tg-alerts {
+      display: inline-flex;
+    }
+    .main-nav .nav-alerts {
+      display: none;
+    }
+  }
+  .main-nav .nav-alerts a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-primary);
+    font-weight: 650;
   }
   .menu-toggle {
     display: inline-grid;
