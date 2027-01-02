@@ -30,6 +30,8 @@ export const SITE = {
   indexNowKey: '72ff3ba9dbf9d6135db43bafb99154b2',
   /** Adresse de contact publique du site. */
   contactEmail: 'sismoatlas@gmail.com',
+  /** Canal Telegram public : chaque nouveau séisme y est publié automatiquement (Worker sismoatlas-telegram). */
+  telegramChannel: 'https://t.me/sismoatlas',
   /** Licence des contenus éditoriaux. */
   contentLicense: 'CC BY 4.0',
   contentLicenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
